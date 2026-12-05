@@ -237,6 +237,20 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .fl-dot.cur{background:#ffd84d;border-color:#ffd84d;transform:scale(1.35);box-shadow:0 0 8px rgba(255,216,77,.8)}
 .fl-dot.ok{background:#12b981;border-color:#12b981}
 .fl-dot.no{background:#e0655a;border-color:#e0655a}
+.fl-dot.na{background:#f0b429;border-color:#f0b429}
+.fl-verdict.warn{background:linear-gradient(135deg,#8a6d00,#b98a00 60%,#d9a400);box-shadow:0 10px 24px rgba(138,109,0,.35)}
+.np-sec{margin:16px 0 4px;padding:12px 14px;background:linear-gradient(90deg,#e9faf0,#f6fffa);border-left:3px solid #0a7a4b;border-radius:0 12px 12px 0}
+.np-sec h3{font-size:16.5px;color:#0c2b1e;margin-bottom:4px}
+.np-sec .np-sec-q{font-size:15px;line-height:1.7;color:#14402e}
+.np-part{margin-top:14px;padding-top:12px;border-top:1px dashed #cfe8d8}
+.np-part .np-ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.np-part .np-pl{font-weight:800;color:#0a7a4b;font-size:15px}
+.np-marks{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #f0d47a;background:#fff7d6;color:#8a6d00}
+.np-ans{background:#e9faf0;border:1px solid #bfe6cf;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.7;color:#0c2b1e}
+.np-ans .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;color:#0a7a4b;margin-bottom:3px}
+.np-warn{margin-top:10px;font-size:12.5px;line-height:1.6;color:#8a6d00;background:#fff7d6;border:1px dashed #e8c95a;border-radius:10px;padding:8px 11px}
+.np-sol{font-size:15.5px;line-height:1.85;color:#22392e}
+.np-sol .katex-display{margin:.5em 0}
 .fl-foot{display:flex;align-items:center;gap:10px;margin-top:12px;color:#eafff3;font-size:13px;font-weight:600;max-width:680px;margin-left:auto;margin-right:auto}
 .fl-bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;position:relative}
 .fl-bar i{display:block;height:100%;border-radius:99px;transition:width .4s ease;background:linear-gradient(90deg,#ffd84d,#f5b800,#ffd84d);background-size:200% 100%;animation:flShimmer 2.2s linear infinite}
@@ -264,7 +278,8 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
   <div class="hstat"><b>১৭</b><span>BdPhO সংস্করণ</span></div>
   <div class="hstat"><b>৪</b><span>ক্যাটাগরি (A–D)</span></div>
   <div class="hstat"><b>৩</b><span>অলিম্পিয়াড</span></div>
-  <div class="hstat"><b>৪৩৫</b><span>ফ্লিপ-কার্ড প্রশ্ন (২২ সেট)</span></div>
+  <div class="hstat"><b>৪৭০</b><span>ফ্লিপ-কার্ড প্রশ্ন (২৪ সেট)</span></div>
+  <div class="hstat"><b>১৩</b><span>জাতীয় রাউন্ডের সমস্যা (সমাধানসহ)</span></div>
 </div>
 </div></header>
 
@@ -566,7 +581,8 @@ function renderSetChips(){
     b.type = 'button';
     b.className = 'ol-pick ghost' + (state.set === i ? ' on' : '');
     var hasCards = !!flipSetFor(state.ed, state.cat, state.round, i);
-    b.innerHTML = '<span>' + esc(s.title) + '</span><small>' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + (hasCards ? ' • 🃏 কার্ড' : '') + '</small>';
+    var hasNat = (state.round === 'national' && s.kind === 'question' && !!natSetFor(state.ed, state.cat));
+    b.innerHTML = '<span>' + esc(s.title) + '</span><small>' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + (hasCards ? ' • 🃏 কার্ড' : '') + (hasNat ? ' • 📖 সমাধান' : '') + '</small>';
     b.addEventListener('click', function(){ setState({set: i}, true); });
     host.appendChild(b);
   });
@@ -612,6 +628,7 @@ function flRenderDots(){
     var cls = 'fl-dot';
     if(FLIP.results[i] === 'ok') cls += ' ok';
     else if(FLIP.results[i] === 'no') cls += ' no';
+    else if(FLIP.results[i] === 'na') cls += ' na';
     if(i === FLIP.idx) cls += ' cur';
     return '<span class="' + cls + '"></span>';
   }).join('');
@@ -621,9 +638,11 @@ function flShow(i){
   var card = document.getElementById('flCard');
   var front = document.getElementById('flFront');
   if(!fs || !card || !front) return;
+  FLIP.idx = i;
   FLIP.answered = false;
   card.classList.remove('flipped');
   var q = fs.questions[i];
+  var unans = (q.answer === null || q.answer === undefined);
   front.innerHTML = '<div class="fl-toprow"><span class="fl-qnum">প্রশ্ন ' + bn(i + 1) + '</span>' +
     '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + roundLabel(state.round) + ' • Set ' + bn(state.set + 1) + '</span></span></div>' +
     '<div class="fl-q-en">' + q.q_en + '</div>' +
@@ -632,7 +651,8 @@ function flShow(i){
     '<div class="fl-opts">' + q.options.map(function(o, j){
       return '<button type="button" class="fl-opt" data-j="' + j + '"><span class="fl-badge">' + FL_LETTERS[j] + '</span><span>' + o + '</span></button>';
     }).join('') + '</div>' +
-    '<div class="fl-hint">উত্তর বেছে নিলেই কার্ডটি উল্টে যাবে</div>';
+    (unans ? '<div class="fl-hint">⚠️ এই প্রশ্নের ছাপা অপশনগুলোতে সঠিক উত্তর নেই — যেকোনোটি বেছে সঠিক উত্তরটি দেখো</div>'
+           : '<div class="fl-hint">উত্তর বেছে নিলেই কার্ডটি উল্টে যাবে</div>');
   front.querySelectorAll('.fl-opt').forEach(function(b){
     b.addEventListener('click', function(){ flPick(parseInt(b.getAttribute('data-j'), 10)); });
   });
@@ -655,23 +675,35 @@ function flPick(j){
   var card = document.getElementById('flCard');
   if(!fs || !front || !back || !card) return;
   var q = fs.questions[FLIP.idx];
-  var correct = j === q.answer;
-  FLIP.results[FLIP.idx] = correct ? 'ok' : 'no';
+  var unans = (q.answer === null || q.answer === undefined);
+  var correct = !unans && j === q.answer;
+  FLIP.results[FLIP.idx] = unans ? 'na' : (correct ? 'ok' : 'no');
   if(correct) FLIP.score++;
   var sc = document.getElementById('flScore');
   if(sc) sc.textContent = 'স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length);
   front.querySelectorAll('.fl-opt').forEach(function(b){
     b.disabled = true;
-    var bj = parseInt(b.getAttribute('data-j'), 10);
-    if(bj === q.answer) b.classList.add('picked-correct');
-    if(bj === j && bj !== q.answer) b.classList.add('picked-wrong');
+    if(!unans){
+      var bj = parseInt(b.getAttribute('data-j'), 10);
+      if(bj === q.answer) b.classList.add('picked-correct');
+      if(bj === j && bj !== q.answer) b.classList.add('picked-wrong');
+    }
   });
   flRenderDots();
   var last = FLIP.idx === fs.questions.length - 1;
-  back.innerHTML = '<div class="fl-verdict ' + (correct ? 'good' : 'bad') + '">' +
-    '<span class="mark">' + (correct ? '✓' : '✕') + '</span>' +
-    '<span><h2>' + (correct ? 'সঠিক উত্তর!' : 'ভুল উত্তর') + '</h2><p>' + (correct ? 'দারুণ! এভাবেই এগিয়ে যাও।' : 'চিন্তা নেই — ব্যাখ্যাটা দেখে নাও।') + '</p></span></div>' +
-    '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর</div><div class="txt">' + FL_LETTERS[q.answer] + ') ' + q.options[q.answer] + '</div></div>' +
+  var verdictHtml, ansHtml;
+  if(unans){
+    verdictHtml = '<div class="fl-verdict warn">' +
+      '<span class="mark">⚠</span>' +
+      '<span><h2>ছাপা অপশনে সঠিক উত্তর নেই</h2><p>প্রশ্নপত্রে ভুল ছাপা হয়েছে — সঠিক উত্তরটি নিচে দেখো।</p></span></div>';
+    ansHtml = '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর (প্রশ্নপত্রের অপশনে নেই)</div><div class="txt">' + q.trueAnswer + '</div></div>';
+  } else {
+    verdictHtml = '<div class="fl-verdict ' + (correct ? 'good' : 'bad') + '">' +
+      '<span class="mark">' + (correct ? '✓' : '✕') + '</span>' +
+      '<span><h2>' + (correct ? 'সঠিক উত্তর!' : 'ভুল উত্তর') + '</h2><p>' + (correct ? 'দারুণ! এভাবেই এগিয়ে যাও।' : 'চিন্তা নেই — ব্যাখ্যাটা দেখে নাও।') + '</p></span></div>';
+    ansHtml = '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর</div><div class="txt">' + FL_LETTERS[q.answer] + ') ' + q.options[q.answer] + '</div></div>';
+  }
+  back.innerHTML = verdictHtml + ansHtml +
     '<div class="fl-whybox"><div class="lbl">কেন?</div><div class="txt">' + q.why + '</div></div>' +
     (q.notes ? '<div class="fl-note">' + esc(q.notes) + '</div>' : '') +
     '<div class="fl-btnrow"><button type="button" class="fl-btn ghost" id="flBackBtn">প্রশ্নটি আবার দেখো</button>' +
@@ -694,9 +726,11 @@ function flDone(){
   var host = document.getElementById('flHost');
   if(!fs || !host) return;
   var pct = Math.round(FLIP.score / fs.questions.length * 100);
+  var unansCount = fs.questions.filter(function(q){ return q.answer === null || q.answer === undefined; }).length;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
     '<div class="ring">🏆</div><h2>সেট শেষ!</h2><div class="big">' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</div>' +
-    '<p>' + bn(pct) + '% সঠিক • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1) + '</p>' +
+    '<p>' + bn(pct) + '% সঠিক • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1) +
+    (unansCount ? '<br>এই সেটের ' + bn(unansCount) + 'টি প্রশ্নের ছাপা অপশনে সঠিক উত্তর নেই — সেগুলো স্কোরের বাইরে' : '') + '</p>' +
     '<button type="button" class="fl-btn primary" id="flAgainBtn">আবার চেষ্টা করো</button></div></div>' +
     '<div class="fl-foot"><span>প্রশ্ন ' + bn(fs.questions.length) + ' / ' + bn(fs.questions.length) + '</span><span class="fl-bar"><i style="width:100%"></i></span><span class="fl-score">স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</span></div>';
   document.getElementById('flAgainBtn').addEventListener('click', function(){
@@ -717,6 +751,147 @@ function flBuildDeck(){
     '<span class="fl-bar"><i id="flBar" style="width:5%"></i></span>' +
     '<span class="fl-score" id="flScore">স্কোর: ০ / ' + bn(fs.questions.length) + '</span></div>';
   flShow(0);
+}
+
+/* ---- national problems (problem/solution cards, no options/scoring) ---- */
+var NP = { key:null, idx:0 };
+function natKey(ed, cat){ return ed + '|' + cat; }
+function natSetFor(ed, cat){
+  return (D && D.nationalSets) ? (D.nationalSets[natKey(ed, cat)] || null) : null;
+}
+function npSyncHeight(){
+  var card = document.getElementById('npCard');
+  if(!card) return;
+  var face = card.classList.contains('flipped') ? document.getElementById('npBack') : document.getElementById('npFront');
+  if(face) card.style.height = face.scrollHeight + 'px';
+}
+function npPartsOf(prob){
+  var out = [];
+  if(prob.sections && prob.sections.length){
+    prob.sections.forEach(function(sec){
+      (sec.parts || []).forEach(function(p){ out.push({sec: sec, part: p}); });
+    });
+  } else {
+    (prob.parts || []).forEach(function(p){ out.push({sec: null, part: p}); });
+  }
+  return out;
+}
+function npMarksChip(m){ return (m === null || m === undefined) ? '' : '<span class="np-marks">' + bn(m) + ' নম্বর</span>'; }
+function npFigHtml(fig){ return fig ? '<a class="fl-figlink" href="' + esc(fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(fig) + '" alt="সমস্যার চিত্র"></a>' : ''; }
+function npPartFront(p){
+  return '<div class="np-part"><div class="np-ph"><span class="np-pl">(' + esc(p.label) + ')</span>' + npMarksChip(p.marks) + '</div>' +
+    '<div class="fl-q-en">' + p.q_en + '</div>' +
+    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + p.q_bn + '</div>' +
+    npFigHtml(p.fig) + '</div>';
+}
+function npPartBack(p){
+  return '<div class="np-part"><div class="np-ph"><span class="np-pl">(' + esc(p.label) + ')</span>' + npMarksChip(p.marks) + '</div>' +
+    '<div class="np-sol">' + p.solution + '</div>' +
+    '<div class="np-ans"><div class="lbl">উত্তর</div><div>' + p.answer + '</div></div>' +
+    (p.verifiedAgainstSolution === false ? '<div class="np-warn">⚠️ অফিসিয়াল সমাধানের সাথে এখানে মতভেদ আছে — উপরের ব্যাখ্যায় দেখো।</div>' : '') +
+    (p.notes ? '<div class="fl-note">' + esc(p.notes) + '</div>' : '') + '</div>';
+}
+function npRenderDots(){
+  var host = document.getElementById('npDots');
+  if(!host) return;
+  var ns = natSetFor(state.ed, state.cat);
+  if(!ns) return;
+  host.innerHTML = ns.problems.map(function(_, i){
+    return '<span class="fl-dot' + (i === NP.idx ? ' cur' : '') + '"></span>';
+  }).join('');
+}
+function npBackHtml(prob, last){
+  var html = '<div class="fl-toprow"><span class="fl-qnum">সমাধান</span>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">জাতীয় রাউন্ড</span></span></div>' +
+    '<div class="fl-q-en">' + prob.title_en + '</div>' +
+    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.title_bn + '</div>';
+  var seenSecs = [];
+  npPartsOf(prob).forEach(function(sp){
+    if(sp.sec && seenSecs.indexOf(sp.sec) < 0){
+      seenSecs.push(sp.sec);
+      html += '<div class="np-sec"><h3>' + esc(sp.sec.label) + '. ' + sp.sec.title_en + '</h3></div>';
+    }
+    html += npPartBack(sp.part);
+  });
+  html += '<div class="fl-btnrow"><button type="button" class="fl-btn ghost" id="npBackBtn">সমস্যাটি আবার দেখো</button>' +
+    '<button type="button" class="fl-btn primary" id="npNextBtn">' + (last ? 'সব সমস্যা শেষ' : 'পরের সমস্যা') + '</button></div>';
+  return html;
+}
+function npShow(i){
+  var ns = natSetFor(state.ed, state.cat);
+  var card = document.getElementById('npCard');
+  var front = document.getElementById('npFront');
+  if(!ns || !card || !front) return;
+  card.classList.remove('flipped');
+  var prob = ns.problems[i];
+  var html = '<div class="fl-toprow"><span class="fl-qnum">সমস্যা ' + bn(i + 1) + '</span>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">জাতীয় রাউন্ড</span>' + npMarksChip(prob.marks) + '</span></div>' +
+    '<div class="fl-q-en">' + prob.title_en + '</div>' +
+    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.title_bn + '</div>' +
+    '<div class="fl-q-en" style="margin-top:12px">' + prob.q_en + '</div>' +
+    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.q_bn + '</div>' +
+    npFigHtml(prob.fig);
+  var seenSecs = [];
+  npPartsOf(prob).forEach(function(sp){
+    if(sp.sec && seenSecs.indexOf(sp.sec) < 0){
+      seenSecs.push(sp.sec);
+      html += '<div class="np-sec"><h3>' + esc(sp.sec.label) + '. ' + sp.sec.title_en + '</h3>' +
+        '<div class="np-sec-q">' + sp.sec.q_en + '</div>' +
+        '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + sp.sec.q_bn + '</div></div>';
+    }
+    html += npPartFront(sp.part);
+  });
+  html += '<div class="fl-btnrow"><button type="button" class="fl-btn primary" id="npSolBtn">সমাধান দেখো →</button></div>' +
+    '<div class="fl-hint">সমাধান দেখতে কার্ডটি উল্টে যাবে</div>';
+  front.innerHTML = html;
+  var cnt = document.getElementById('npCnt');
+  if(cnt) cnt.textContent = 'সমস্যা ' + bn(i + 1) + ' / ' + bn(ns.problems.length);
+  var bar = document.getElementById('npBar');
+  if(bar) bar.style.width = (i / ns.problems.length * 100) + '%';
+  npRenderDots();
+  olMath(front);
+  var figImg = front.querySelector('.fl-fig');
+  if(figImg) figImg.addEventListener('load', function(){ npSyncHeight(); });
+  document.getElementById('npSolBtn').addEventListener('click', function(){
+    var back = document.getElementById('npBack');
+    var last = i >= ns.problems.length - 1;
+    back.innerHTML = npBackHtml(prob, last);
+    olMath(back);
+    card.classList.add('flipped');
+    requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
+    document.getElementById('npBackBtn').addEventListener('click', function(){
+      card.classList.remove('flipped');
+      requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
+    });
+    document.getElementById('npNextBtn').addEventListener('click', function(){
+      if(last){ npDone(); } else { NP.idx++; npShow(NP.idx); }
+    });
+  });
+  requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
+}
+function npBuildDeck(){
+  var ns = natSetFor(state.ed, state.cat);
+  var host = document.getElementById('npHost');
+  if(!ns || !host) return;
+  NP.idx = 0;
+  host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="npCard">' +
+    '<div class="fl-face front" id="npFront"></div><div class="fl-face back" id="npBack"></div>' +
+    '</div></div>' +
+    '<div class="fl-dots" id="npDots"></div>' +
+    '<div class="fl-foot"><span id="npCnt">সমস্যা ১ / ' + bn(ns.problems.length) + '</span>' +
+    '<span class="fl-bar"><i id="npBar" style="width:5%"></i></span>' +
+    '<span class="fl-score">📖 সমাধানসহ</span></div>';
+  npShow(0);
+}
+function npDone(){
+  var ns = natSetFor(state.ed, state.cat);
+  var host = document.getElementById('npHost');
+  if(!ns || !host) return;
+  host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
+    '<div class="ring">📖</div><h2>সব সমস্যা দেখা শেষ!</h2>' +
+    '<p>' + bn(ns.problems.length) + 'টি সমস্যা • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', জাতীয় রাউন্ড</p>' +
+    '<button type="button" class="fl-btn primary" id="npAgainBtn">আবার দেখো</button></div></div>';
+  document.getElementById('npAgainBtn').addEventListener('click', function(){ NP.idx = 0; npBuildDeck(); });
 }
 
 /* ---- PDF stage ---- */
@@ -764,21 +939,33 @@ function renderStage(){
     }
     /* PDF / flip-cards mode toggle (only when this set has card data) */
     var fs = flipSetFor(state.ed, state.cat, state.round, idx);
+    var nat = (state.round === 'national') ? natSetFor(state.ed, state.cat) : null;
     var pdfOnly = [];
     var deckHost = null;
-    var pdfBtn = null, cardBtn = null;
+    var natHost = null;
+    var pdfBtn = null, cardBtn = null, natBtn = null;
     function setFlMode(m){
       FLIP.mode = m;
       if(pdfBtn) pdfBtn.classList.toggle('on', m === 'pdf');
       if(cardBtn) cardBtn.classList.toggle('on', m === 'cards');
-      pdfOnly.forEach(function(el){ el.style.display = (m === 'cards') ? 'none' : ''; });
+      if(natBtn) natBtn.classList.toggle('on', m === 'nat');
+      pdfOnly.forEach(function(el){ el.style.display = (m === 'cards' || m === 'nat') ? 'none' : ''; });
       if(deckHost) deckHost.style.display = (m === 'cards') ? '' : 'none';
+      if(natHost) natHost.style.display = (m === 'nat') ? '' : 'none';
       if(m === 'cards'){
         if(FLIP.key !== flipKey(state.ed, state.cat, state.round, idx)){
           FLIP.key = flipKey(state.ed, state.cat, state.round, idx);
           flBuildDeck();
         } else {
           flSyncHeight();
+        }
+      }
+      if(m === 'nat'){
+        if(NP.key !== natKey(state.ed, state.cat)){
+          NP.key = natKey(state.ed, state.cat);
+          npBuildDeck();
+        } else {
+          npSyncHeight();
         }
       }
     }
@@ -798,6 +985,25 @@ function renderStage(){
       deckHost.className = 'fl-host';
       deckHost.style.display = 'none';
       inner.appendChild(deckHost);
+    }
+    /* national problems toggle (only in national rounds that have problem data) */
+    if(nat){
+      var tog2 = document.createElement('div');
+      tog2.className = 'fl-toggle';
+      var pdfBtn2 = document.createElement('button');
+      pdfBtn2.type = 'button'; pdfBtn2.className = 'fl-mode on'; pdfBtn2.textContent = '📄 PDF দেখো';
+      natBtn = document.createElement('button');
+      natBtn.type = 'button'; natBtn.className = 'fl-mode'; natBtn.textContent = '📖 সমাধানসহ সমস্যা (' + bn(nat.problems.length) + 'টি)';
+      pdfBtn2.addEventListener('click', function(){ setFlMode('pdf'); });
+      natBtn.addEventListener('click', function(){ setFlMode('nat'); });
+      tog2.appendChild(pdfBtn2); tog2.appendChild(natBtn);
+      inner.appendChild(tog2);
+      pdfBtn = pdfBtn2;
+      natHost = document.createElement('div');
+      natHost.id = 'npHost';
+      natHost.className = 'fl-host';
+      natHost.style.display = 'none';
+      inner.appendChild(natHost);
     }
     var pdfWrap = document.createElement('div');
     pdfOnly.push(pdfWrap);
@@ -922,7 +1128,7 @@ if(D) document.getElementById('stPdf').textContent = bn(totalVerified());
 if(!D){
   document.getElementById('stageHost').innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">⚠️ olympiads-data.js লোড হয়নি — পাতাটি রিফ্রেশ করে দেখুন।</p></div>';
 }
-window.addEventListener('resize', flSyncHeight);
+window.addEventListener('resize', function(){ flSyncHeight(); npSyncHeight(); });
 readQuery();
 renderAll();
 });

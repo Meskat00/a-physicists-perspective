@@ -16,12 +16,17 @@
    - 237 of 239 rows verified (16th: 21/23). 1st + 17th BdPhO are empty.
    URL pattern: https://www.bdpho.org/past-paper/<edition>/<cat-id>
    where cat-id 4=A, 5=B, 6=C, 7=D.
-   - flipSets: 22 sets (15th BdPhO regional) ALSO have per-question flip-card data, transcribed
+   - flipSets: 24 sets (15th BdPhO regional) ALSO have per-question flip-card data, transcribed
      bilingual (English + Bengali) exactly as printed, with KaTeX \(...\) /
      $$...$$ math (DOUBLE backslashes in these JS string literals — see the
      2026-10-29 KaTeX audit rule). Every answer verified against the set's
      official solution PDF and independently re-solved. Key:
-     "<edition>|<category>|<round>|<setIndex>". */
+     "<edition>|<category>|<round>|<setIndex>". Three questions have answer
+     null + trueAnswer (no printed option is correct — solved from first
+     principles; see their notes).
+   - nationalSets: 4 sets (15th BdPhO national, key "<edition>|<category>") with
+     problem/solution cards — written problems, full worked solutions, no
+     options, no scoring. */
 (function () {
 "use strict";
 
@@ -2112,7 +2117,7 @@ window.OLYMPIAD_DATA = {
   ],
   "set": "bdpho-15b-regional-set1",
   "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795240853_Set-1%20Details%20Solution%202025-Cat-B.pdf",
-  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF (Bogra regional), cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). Where the solution PDF restates options in a different order, the solution's conclusion was mapped by answer text to the question paper's own option and the difference is flagged in notes. Q1 (football paths), Q2 (p-t graph), Q8 (circuit), Q9 (metal plates), Q11 (well), Q15 (plate pairs) and Q16 (cylinders) have figures cropped from the question PDF. Q9 and Q15 could NOT be verified against the official solution (see their notes) - their answers are left null. All other 18 answers verified against the solution PDF and independently re-solved. All 20 questions have 5 options (Q19's labels are misprinted as A, B, B, C, D - see its note).",
+  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF (Bogra regional), cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). Where the solution PDF restates options in a different order, the solution's conclusion was mapped by answer text to the question paper's own option and the difference is flagged in notes. Q1 (football paths), Q2 (p-t graph), Q8 (circuit), Q9 (metal plates), Q11 (well), Q15 (plate pairs) and Q16 (cylinders) have figures cropped from the question PDF. Q9 and Q15 could NOT be verified against the official solution (see their notes) - the official solution's figure reading is demonstrably wrong vs its own figure, so both were solved from first principles against the printed figure: Q9 -> (D), Q15 -> (C), recorded with verifiedAgainstSolution false. All other 18 answers verified against the solution PDF and independently re-solved. All 20 questions have 5 options (Q19's labels are misprinted as A, B, B, C, D - see its note).",
   "title": "15th BdPhO (2025) — Category B, Regional Round, Question Set 1"
 },
   "15|B|regional|1": {
@@ -7734,7 +7739,1588 @@ window.OLYMPIAD_DATA = {
     "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795187156_Set-1%20Details%20Solution%202025-Cat-A.pdf",
     "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF, cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). Where the printed Bengali differs from the English, the solution PDF's version is used and the difference is flagged in notes. All 20 answers verified against the solution PDF and independently re-solved.",
     "title": "15th BdPhO (2025) — Category A, Regional Round (Bogra), Question Set 1"
-  }
+  },
+  "15|A|regional|4": {
+  "questionCount": 20,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1740149088_Cat-A%20Set-5.pdf",
+  "questions": [
+    {
+      "answer": 2,
+      "n": 1,
+      "notes": "",
+      "options": [
+        "Distance is always shorter than displacement. (দূরত্ব সর্বদা স্থানচ্যুতির চেয়ে ছোট হয়।)",
+        "Displacement depends on the path, while distance does not. (স্থানচ্যুতি পথের উপর নির্ভর করে, কিন্তু দূরত্ব নির্ভর করে না।)",
+        "Distance is the length of the path traveled, while displacement is the straight-line distance from start to finish. (দূরত্ব হলো অতিক্রান্ত পথের দৈর্ঘ্য, আর স্থানচ্যুতি হলো শুরু থেকে শেষ পর্যন্ত সোজা লাইনের দূরত্ব।)",
+        "Displacement and distance are always equal if you move north. (উত্তরের দিকে গেলে স্থানচ্যুতি এবং দূরত্ব সবসময় সমান হয়।)",
+        "Distance includes direction, while displacement does not. (দূরত্বে দিক অন্তর্ভুক্ত থাকে, কিন্তু স্থানচ্যুতিতে থাকে না।)"
+      ],
+      "q_bn": "একজন পর্বতারোহী একটি জঙ্গল দিয়ে আঁকাবাঁকা পথ ধরে পয়েন্ট A থেকে পয়েন্ট B-তে হাঁটে। যদিও পথটি লম্বা এবং বাঁকানো, পর্বতারোহী শেষ পর্যন্ত পয়েন্ট A-এর সরাসরি উত্তরে পৌঁছে যায়। পর্বতারোহীর চলার মোট দূরত্ব এবং স্থানচ্যুতির মধ্যে মূল পার্থক্য কী?",
+      "q_en": "A hiker walks from Point A to Point B following a zigzag path through a forest. Although the path taken is long and winding, the hiker ends up directly north of Point A. What is the key difference between the total distance the hiker traveled and the displacement?",
+      "verifiedAgainstSolution": true,
+      "why": "দূরত্ব হলো অতিক্রান্ত পথের মোট দৈর্ঘ্য — একটি স্কেলার রাশি; সরণ হলো আদি অবস্থান থেকে শেষ অবস্থানের সরলরৈখিক ন্যূনতম দূরত্ব ও নির্দিষ্ট দিক — একটি ভেক্টর রাশি। আঁকাবাঁকা পথে দূরত্ব সরণের চেয়ে বড় হয়।"
+    },
+    {
+      "answer": 4,
+      "n": 2,
+      "notes": "",
+      "options": [
+        "If it's standing still. (যদি এটি স্থির থাকে।)",
+        "If it's moving in a straight line. (যদি এটি সোজা পথে চলে।)",
+        "If it's speeding up gradually. (যদি এটি ধীরে ধীরে গতি বাড়ায়।)",
+        "If it's slowing down. (যদি এটি ধীরে ধীরে গতি কমায়।)",
+        "If it's changing direction while maintaining the same speed. (যদি এটি একই দ্রুতি বজায় রেখে দিক পরিবর্তন করে।)"
+      ],
+      "q_bn": "কীভাবে একটি বস্তু ত্বরান্বিত হতে পারে যদিও তার দ্রুতি ধ্রুবক থাকে?",
+      "q_en": "How can an object be accelerating even if its speed remains constant?",
+      "verifiedAgainstSolution": true,
+      "why": "বেগ একটি ভেক্টর রাশি — মান (দ্রুতি) ও দিক উভয়ই আছে। ত্বরণ \\(\\vec{a} = \\frac{d\\vec{v}}{dt}\\)। ধ্রুব দ্রুতিতে বৃত্তাকার পথে চললেও বেগের দিক নিরন্তর বদলায়, তাই বস্তুটি ত্বরান্বিত হয় (যেমন সুষম বৃত্তীয় গতিতে কেন্দ্রমুখী ত্বরণ)।"
+    },
+    {
+      "answer": 3,
+      "n": 3,
+      "notes": "অফিসিয়াল সমাধানপত্রে বিকল্পগুলো ভিন্ন ক্রমে সাজানো — সেখানে 'ধ্রুব ধনাত্মক ত্বরণ' (C) হিসেবে চিহ্নিত, যা প্রশ্নপত্রের (D)-এর সমান।",
+      "options": [
+        "Constant velocity (ধ্রুবক বেগ)",
+        "Constant negative acceleration (ধ্রুবক ঋণাত্মক ত্বরণ)",
+        "No motion (কোনো গতি নেই)",
+        "Constant positive acceleration (ধ্রুবক ধনাত্মক ত্বরণ)",
+        "Decreasing speed (গতি কমছে)"
+      ],
+      "q_bn": "একটি বেগ-সময় গ্রাফে, ধনাত্মক ঢালযুক্ত সোজা একটি রেখা নির্দেশ করে:",
+      "q_en": "In a velocity-time graph, a straight line with a positive slope indicates:",
+      "verifiedAgainstSolution": true,
+      "why": "বেগ-সময় লেখচিত্রের ঢাল ত্বরণ নির্দেশ করে \\(a = \\frac{\\Delta v}{\\Delta t}\\)। সরলরেখার ঢাল ধ্রুবক এবং ধনাত্মক হওয়ায় এটি ধ্রুব ধনাত্মক ত্বরণ প্রকাশ করে।"
+    },
+    {
+      "answer": 1,
+      "n": 4,
+      "notes": "প্রশ্নপত্রে ৫ নম্বর প্রশ্নের হুবহু পুনরাবৃত্তি — প্রশ্ন একই, বিকল্পের ক্রম ভিন্ন; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "Zero (শূন্য)",
+        "Twice the speed of one object (একটি বস্তুর দ্রুতির দ্বিগুণ)",
+        "Equal to the speed of one object (একটি বস্তুর দ্রুতির সমান)",
+        "Half the speed of one object (একটি বস্তুর দ্রুতির অর্ধেক)",
+        "The difference between their speeds (তাদের দ্রুতির পার্থক্য)"
+      ],
+      "q_bn": "যদি দুটি বস্তু একই গতি নিয়ে একে অপরের দিকে এগিয়ে আসে, তবে তাদের আপেক্ষিক বেগ কত হবে?",
+      "q_en": "If two objects move towards each other with the same speed, what is their relative velocity?",
+      "verifiedAgainstSolution": true,
+      "why": "পরস্পরের বিপরীতমুখী হয়ে একে অপরের দিকে অগ্রসর হলে তাদের মধ্যবর্তী আপেক্ষিক দ্রুতি হবে উভয়ের দ্রুতির যোগফল: \\(v_{rel} = v - (-v) = 2v\\) — যেকোনো একটি বস্তুর দ্রুতির দ্বিগুণ।"
+    },
+    {
+      "answer": 4,
+      "n": 5,
+      "notes": "৪ নম্বর প্রশ্নের হুবহু পুনরাবৃত্তি — প্রশ্ন একই, বিকল্পের ক্রম ভিন্ন; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "Zero (শূন্য)",
+        "Equal to the speed of one object (একটি বস্তুর দ্রুতির সমান)",
+        "The difference between their speeds (তাদের দ্রুতির পার্থক্য)",
+        "Half the speed of one object (একটি বস্তুর দ্রুতির অর্ধেক)",
+        "Twice the speed of one object (একটি বস্তুর দ্রুতির দ্বিগুণ)"
+      ],
+      "q_bn": "যদি দুটি বস্তু একই গতি নিয়ে একে অপরের দিকে এগিয়ে আসে, তবে তাদের আপেক্ষিক বেগ কত হবে?",
+      "q_en": "If two objects move towards each other with the same speed, what is their relative velocity?",
+      "verifiedAgainstSolution": true,
+      "why": "পরস্পরের বিপরীতমুখী হয়ে একে অপরের দিকে অগ্রসর হলে তাদের মধ্যবর্তী আপেক্ষিক দ্রুতি হবে উভয়ের দ্রুতির যোগফল: \\(v_{rel} = v - (-v) = 2v\\) — যেকোনো একটি বস্তুর দ্রুতির দ্বিগুণ।"
+    },
+    {
+      "answer": 2,
+      "n": 6,
+      "notes": "",
+      "options": [
+        "The force remains the same. (বল একই থাকে।)",
+        "The force doubles. (বল দ্বিগুণ হয়।)",
+        "The force quadruples. (বল চার গুণ হয়।)",
+        "The force is halved. (বল অর্ধেক হয়।)",
+        "The force becomes zero. (বল শূন্য হয়ে যায়।)"
+      ],
+      "q_bn": "যদি একটি বস্তুর ভর এবং ত্বরণ উভয়ই দ্বিগুণ করা হয়, তবে বস্তুটির উপর ক্রিয়াশীল বলের কী ঘটবে?",
+      "q_en": "What must happen to the force acting on an object if its mass and acceleration both double?",
+      "verifiedAgainstSolution": true,
+      "why": "নিউটনের দ্বিতীয় সূত্র \\(F = ma\\)। ভর দ্বিগুণ (\\(m' = 2m\\)) ও ত্বরণ দ্বিগুণ (\\(a' = 2a\\)) হলে নতুন বল \\(F' = m'a' = (2m)(2a) = 4ma = 4F\\) — বল চারগুণ হয়।"
+    },
+    {
+      "answer": 3,
+      "n": 7,
+      "notes": "অফিসিয়াল সমাধানপত্রে বিকল্পগুলো ভিন্ন ক্রমে সাজানো — সেখানে 'আপাত ওজন বেশি' (C) হিসেবে চিহ্নিত, যা প্রশ্নপত্রের (D)-এর সমান।",
+      "options": [
+        "Apparent weight is less than actual weight. (আপেক্ষিক ওজন প্রকৃত ওজনের চেয়ে কম হয়।)",
+        "Apparent weight is equal to actual weight. (আপেক্ষিক ওজন প্রকৃত ওজনের সমান হয়।)",
+        "Apparent weight becomes zero. (আপেক্ষিক ওজন শূন্য হয়ে যায়।)",
+        "Apparent weight is greater than actual weight. (আপেক্ষিক ওজন প্রকৃত ওজনের চেয়ে বেশি হয়।)",
+        "Apparent weight doubles. (আপেক্ষিক ওজন দ্বিগুণ হয়ে যায়।)"
+      ],
+      "q_bn": "যখন একটি এলিভেটর উপরের দিকে ত্বরান্বিত হয়, তখন তোমার আপেক্ষিক ওজন প্রকৃত ওজনের সাথে কীভাবে তুলনা করা যায়?",
+      "q_en": "When an elevator accelerates upward, how does your apparent weight compare to your actual weight?",
+      "verifiedAgainstSolution": true,
+      "why": "লিফট \\(a\\) ত্বরণে উপরে উঠলে মেঝের ঊর্ধ্বমুখী অভিলম্ব প্রতিক্রিয়া (আপাত ওজন) \\(N = m(g+a) > mg\\) — আপাত ওজন প্রকৃত ওজনের চেয়ে বেশি।"
+    },
+    {
+      "answer": 0,
+      "n": 8,
+      "notes": "অফিসিয়াল সমাধানপত্রে (E) বিকল্প হিসেবে 'It becomes negative' ছাপা হয়েছে, প্রশ্নপত্রে (E) 'It doubles' — উত্তর (A) দুটোতেই একই।",
+      "options": [
+        "It becomes zero. (এটি শূন্য হয়ে যায়।)",
+        "It decreases slightly. (এটি সামান্য কমে যায়।)",
+        "It stays the same. (এটি একই থাকে।)",
+        "It increases. (এটি বৃদ্ধি পায়।)",
+        "It doubles. (এটি দ্বিগুণ হয়ে যায়।)"
+      ],
+      "q_bn": "তুমি এলিভেটরের ভিতরে থাকা অবস্থায় তারের ত্রুটির কারণে তার ছিঁড়ে এলিভেটর পতিত হতে শুরু করলে তোমার আপেক্ষিক ওজনের কী হবে?",
+      "q_en": "What would happen to your apparent weight if the elevator you are in starts falling freely due to a cable failure?",
+      "verifiedAgainstSolution": true,
+      "why": "মুক্তভাবে পতনের ক্ষেত্রে লিফটের নিম্নমুখী ত্বরণ অভিকর্ষজ ত্বরণের সমান (\\(a = g\\))। \\(N = m(g-a) = m(g-g) = 0\\) — মেঝের উপর কোনো প্রতিক্রিয়া বল থাকে না, ব্যক্তি সম্পূর্ণ ওজনহীনতা অনুভব করেন।"
+    },
+    {
+      "answer": 4,
+      "n": 9,
+      "notes": "",
+      "options": [
+        "It increases by a factor of 3. (এটি ৩ গুণ বৃদ্ধি পায়।)",
+        "It increases by a factor of 6. (এটি ৬ গুণ বৃদ্ধি পায়।)",
+        "It remains unchanged. (এটি অপরিবর্তিত থাকে।)",
+        "It decreases by a factor of 3. (এটি ৩ গুণ কমে যায়।)",
+        "It increases by a factor of 9. (এটি ৯ গুণ বৃদ্ধি পায়।)"
+      ],
+      "q_bn": "যদি একটি বস্তুর বেগ তিন গুণ করা হয়, তবে এর গতিশক্তির কী পরিবর্তন ঘটে?",
+      "q_en": "If the velocity of an object is tripled, what happens to its kinetic energy?",
+      "verifiedAgainstSolution": true,
+      "why": "গতিশক্তি বেগের বর্গের সমানুপাতিক: \\(K = \\frac{1}{2}mv^2 \\Rightarrow K \\propto v^2\\)। বেগ তিনগুণ (\\(v' = 3v\\)) হলে \\(K' = \\frac{1}{2}m(3v)^2 = 9K\\) — ৯ গুণ বৃদ্ধি।"
+    },
+    {
+      "answer": 2,
+      "n": 10,
+      "notes": "প্রশ্নপত্রে 'সম্পূর্ণরূপে নিমজ্জিত' বলা হয়নি; অফিসিয়াল সমাধান সম্পূর্ণ নিমজ্জন ধরে নিয়ে (C) চিহ্নিত করেছে — সেই অনুযায়ী (C) ধরা হয়েছে।",
+      "options": [
+        "Object A will displace more fluid. (বস্তু A বেশি তরল স্থানচ্যুত করবে।)",
+        "Object B will displace more fluid. (বস্তু B বেশি তরল স্থানচ্যুত করবে।)",
+        "Both objects will displace the same amount of fluid. (উভয় বস্তু একই পরিমাণ তরল স্থানচ্যুত করবে।)",
+        "Object A will displace less fluid. (বস্তু A কম তরল স্থানচ্যুত করবে।)",
+        "The displacement cannot be determined without knowing the density of the fluid. (তরলের ঘনত্ব না জেনে স্থানচ্যুতি নির্ধারণ করা সম্ভব নয়।)"
+      ],
+      "q_bn": "দুটি বস্তুর আয়তন একই কিন্তু ভর ভিন্ন। বস্তু A-এর ভর ৬০ গ্রাম, এবং বস্তু B-এর ভর ৯০ গ্রাম। যদি তাদের একই তরলে রাখা হয়, তাহলে কোন বস্তুটি বেশি তরল স্থানচ্যুত করবে?",
+      "q_en": "Two objects have the same volume but different masses. Object A has a mass of 60 g, and Object B has a mass of 90 g. If they are placed in the same fluid, which object will displace more fluid?",
+      "verifiedAgainstSolution": true,
+      "why": "আর্কিমিডিসের নীতি অনুসারে, কোনো বস্তু তরলে সম্পূর্ণরূপে নিমজ্জিত হলে তা ঠিক তার নিজস্ব আয়তনের সমান আয়তনের তরল অপসারিত করে (\\(V_{displaced} = V_{object}\\))। উভয় বস্তুর আয়তন সমান, তাই তারা সমান পরিমাণ তরল অপসারিত করবে।"
+    },
+    {
+      "answer": null,
+      "n": 11,
+      "notes": "অফিসিয়াল সমাধানপত্রের ১১ নম্বর সমস্যায় (C) বিকল্প হিসেবে 'পরিবহন, পরিচলন ও বিকিরণ — তিন পদ্ধতিতেই তাপ স্থানান্তর কমানো' চিহ্নিত হয়েছে, কিন্তু এই পাঠ প্রশ্নপত্রের কোনো বিকল্পেই নেই (প্রশ্নপত্রের (C) 'মুক্ত ইলেকট্রন কার্যকরভাবে তাপ স্থানান্তর করে' — ভুল বক্তব্য; (A) ও (D) প্রত্যেকে আংশিক সত্য মাত্র; (B) ও (E) ভুল)। তাই সঠিক উত্তর কোনো ছাপা বিকল্পের সাথে মেলানো যায় না — answer: null, সঠিক উত্তর trueAnswer-এ দেওয়া হয়েছে।",
+      "options": [
+        "To prevent conduction by isolating the surfaces from each other. (পৃষ্ঠগুলিকে একে অপরের থেকে আলাদা করে পরিবহন প্রতিরোধ করার জন্য।)",
+        "To allow convection to occur and distribute heat evenly. (সংবহন ঘটিয়ে তাপ সমানভাবে বিতরণ করার জন্য।)",
+        "To enable the free electrons in the material to transfer heat efficiently. (উপাদানের মুক্ত ইলেকট্রনগুলিকে কার্যকরভাবে তাপ স্থানান্তর করতে সক্ষম করার জন্য।)",
+        "To reduce radiation from the contents to the outside environment. (উপাদান থেকে বাইরের পরিবেশে বিকিরণ কমানোর জন্য।)",
+        "To increase the heat transfer rate from inside to outside. (ভেতর থেকে বাইরে তাপ স্থানান্তরের হার বাড়ানোর জন্য।)"
+      ],
+      "q_bn": "একটি থার্মোস বোতলে সাধারণত দুটি প্রতিফলক পৃষ্ঠের মধ্যে নিরোধক উপাদান কেন রাখা হয়?",
+      "q_en": "Why is the insulating material in a thermos bottle usually placed between two reflective surfaces?",
+      "trueAnswer": "To minimize heat transfer by conduction, convection and radiation — the vacuum/insulation blocks conduction and convection, and the silvered reflective surfaces reflect radiation. (পরিবহন, পরিচলন ও বিকিরণ — তিন পদ্ধতিতেই তাপ স্থানান্তর কমানো; বায়ুশূন্য স্থান/নিরোধক পরিবহন ও পরিচলন বন্ধ করে এবং চকচকে প্রতিফলক তল বিকিরণ প্রতিফলিত করে।)",
+      "verifiedAgainstSolution": false,
+      "why": "তাপ তিন পদ্ধতিতে স্থানান্তরিত হয় — পরিবহন, পরিচলন ও বিকিরণ। থার্মোস ফ্লাস্কে ভেতরের তরল ও বাইরের পরিবেশের মধ্যে তাপের আদান-প্রদান তিন পদ্ধতিতেই আটকানো হয়: (১) দুই দেয়ালের মধ্যবর্তী বায়ুশূন্য স্থান (ভ্যাকুয়াম) — শূন্যস্থানে কোনো মাধ্যম নেই, তাই পরিবহন ও পরিচলন কোনোটাই ঘটতে পারে না; (২) নিরোধক উপাদান — দেয়াল দুটির মধ্যে তাপ পরিবহনের পথ আরও বন্ধ করে; (৩) দুটি চকচকে রৌপ্য প্রতিফলক তল — বিকিরণ পদ্ধতিতে আসা তাপ শোষণ না করে প্রতিফলিত করে ফিরিয়ে দেয়। তাই সঠিক উত্তর: তিন পদ্ধতিতেই তাপ স্থানান্তর কমানো। এবার বিকল্পগুলো যাচাই করা যাক: (A) শুধু পরিবহন প্রতিরোধের কথা বলে — আংশিক সত্য, পূর্ণ উত্তর নয়; (B) ভুল — পরিচলন ঘটানো থার্মোসের উদ্দেশ্য নয়, বরং পরিচলন বন্ধ করাই উদ্দেশ্য; (C) ভুল — মুক্ত ইলেকট্রন তাপ স্থানান্তর করলে তাপ আরও বেড়ে যেত, আর নিরোধক উপাদানে মুক্ত ইলেকট্রন থাকেই না; (D) শুধু বিকিরণ কমানোর কথা বলে — আংশিক সত্য; (E) সম্পূর্ণ উল্টো — তাপ স্থানান্তর বাড়ানো নয়, কমানোই থার্মোসের কাজ। সুতরাং সঠিক উত্তরটি প্রশ্নপত্রের কোনো বিকল্পেই নেই — অফিসিয়াল সমাধানের সঠিক পাঠটিই ('তিন পদ্ধতিতেই তাপ স্থানান্তর কমানো') কোনো বিকল্পে ছাপা হয়নি।"
+    },
+    {
+      "answer": 1,
+      "n": 12,
+      "notes": "অফিসিয়াল সমাধানপত্রে (B) বিকল্পটি 'উত্তপ্ত বাতাস প্রসারিত হওয়ায় ঘনত্ব কমে' হিসেবে পুনঃউক্ত হয়েছে, যা প্রশ্নপত্রের (B) 'অণুগুলি দূরে সরে যায়'-এর সমতুল্য।",
+      "options": [
+        "The density of the air decreases because the air molecules move closer together, causing it to rise. (বাতাসের ঘনত্ব কমে যায় কারণ বায়ু অণুগুলি একে অপরের কাছাকাছি চলে আসে, ফলে এটি উপরে ওঠে।)",
+        "The density of the air decreases because the air molecules spread apart, causing it to rise. (বাতাসের ঘনত্ব কমে যায় কারণ বায়ু অণুগুলি দূরে সরে যায়, ফলে এটি উপরে ওঠে।)",
+        "The air becomes more viscous, allowing it to float. (বাতাস আরও সান্দ্র (viscous) হয়ে যায়, যা এটি ভেসে থাকতে সাহায্য করে।)",
+        "The hot air cools as it rises, becoming denser and causing the balloon to stay in place. (গরম বাতাস উপরে ওঠার সাথে সাথে ঠান্ডা হয়ে ঘন হয়, ফলে বেলুনটি একই জায়গায় স্থির থাকে।)",
+        "The heated air conducts heat to the surrounding air, causing it to rise. (গরম বাতাস আশেপাশের বাতাসে তাপ পরিবাহিত করে, ফলে এটি উপরে ওঠে।)"
+      ],
+      "q_bn": "একটি গরম বাতাসের বেলুনে, বেলুনের ভিতরের বাতাসকে গরম করা হয়। তখন বেলুনের ভিতরের বাতাসের কী ঘটে এবং এটি কেন উপরে ওঠে?",
+      "q_en": "In a hot air balloon, the air inside the balloon is heated. What happens to the air inside the balloon and why does it rise?",
+      "verifiedAgainstSolution": true,
+      "why": "বাতাস উত্তপ্ত হলে তা তাপীয় প্রসারণের মাধ্যমে প্রসারিত হয় এবং ঘনত্ব (\\(\\rho = \\frac{m}{V}\\)) কমে যায়। বেলুনের ভিতরের বাতাসের ঘনত্ব চারপাশের ঠান্ডা বায়ুমণ্ডলের ঘনত্বের চেয়ে কম হওয়ায় বেলুনের উপর বায়ুমণ্ডলের প্লবতা বল বেলুন ও তার ভিতরের বাতাসের মোট ওজনের চেয়ে বেশি হয়, ফলে বেলুনটি উপরে ভেসে ওঠে।"
+    },
+    {
+      "answer": 4,
+      "n": 13,
+      "notes": "অফিসিয়াল সমাধানপত্রে বিকল্পগুলো ভিন্ন ক্রমে সাজানো — সেখানে −40° (C) হিসেবে চিহ্নিত, যা প্রশ্নপত্রের (E)-এর সমান। বিকল্পগুলো প্রশ্নপত্রে ইংরেজিতেই ছাপা হয়েছে, বাংলা অনুবাদ ছাড়া; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "\\(40^\\circ\\text{C}\\)",
+        "\\(0^\\circ\\text{C}\\)",
+        "\\(32^\\circ\\text{C}\\)",
+        "\\(100^\\circ\\text{C}\\)",
+        "\\(-40^\\circ\\text{C}\\)"
+      ],
+      "q_bn": "কোন তাপমাত্রায় সেলসিয়াস এবং ফারেনহাইট স্কেল দুটি একই মান প্রদর্শন করে?",
+      "q_en": "At what temperature do both the Celsius and Fahrenheit scales show the same value?",
+      "verifiedAgainstSolution": true,
+      "why": "স্কেল রূপান্তরের সমীকরণ \\(\\frac{C}{5} = \\frac{F-32}{9}\\)। ধরি \\(C = F = T\\): $\\frac{T}{5} = \\frac{T-32}{9} \\Rightarrow 9T = 5T - 160 \\Rightarrow 4T = -160 \\Rightarrow T = -40^\\circ$"
+    },
+    {
+      "answer": null,
+      "n": 14,
+      "notes": "অফিসিয়াল সমাধানপত্রের ১৪ নম্বর সমস্যাটি ভিন্ন প্রশ্ন — সেখানে দূরত্ব তিনগুণ করা হয়েছে এবং (E) 'বল ৯ গুণ দুর্বল' চিহ্নিত, যা এই প্রশ্নের উত্তর নয়। প্রশ্নপত্রে দূরত্ব দ্বিগুণ এবং উভয় চার্জ ৩ গুণ — সঠিক মান \\(\\frac{9}{4}F = 2.25F\\) কোনো বিকল্পেই নেই। তাই answer: null, সঠিক উত্তর trueAnswer-এ দেওয়া হয়েছে।",
+      "options": [
+        "The force will be 9 times stronger. (বল ৯ গুণ বেশি হবে।)",
+        "The force will be 6 times weaker. (বল ৬ গুণ কম হবে।)",
+        "The force will be 3 times weaker. (বল ৩ গুণ কম হবে।)",
+        "The force will remain the same. (বল একই থাকবে।)",
+        "The force will be 6 times stronger. (বল ৬ গুণ বেশি হবে।)"
+      ],
+      "q_bn": "যদি দুটি বিন্দু চার্জের মধ্যে দূরত্ব দ্বিগুণ করা হয় এবং উভয় চার্জকে ৩ গুণ বৃদ্ধি করা হয়, তবে তাদের মধ্যে বৈদ্যুতিক বল কত গুণ পরিবর্তিত হবে?",
+      "q_en": "If the distance between two point charges is doubled, and the charges are both increased by a factor of 3, by what factor does the electrostatic force between them change?",
+      "trueAnswer": "The force becomes 9/4 times as strong — 2.25 times stronger. (বল ৯/৪ গুণ, অর্থাৎ ২.২৫ গুণ শক্তিশালী হয়।)",
+      "verifiedAgainstSolution": false,
+      "why": "কুলম্বের সূত্র অনুযায়ী দুটি বিন্দু আধানের মধ্যে স্থিরতড়িৎ বল \\(F = k\\frac{q_1 q_2}{r^2}\\), অর্থাৎ \\(F \\propto \\frac{q_1 q_2}{r^2}\\)। ধাপ ১ — আধান: উভয় আধান ৩ গুণ করা হলে \\(q_1' = 3q_1\\), \\(q_2' = 3q_2\\), তাই লব \\(q_1' q_2' = 9 q_1 q_2\\) — বল ৯ গুণ বাড়ার দিকে যায়। ধাপ ২ — দূরত্ব: দূরত্ব দ্বিগুণ করা হলে \\(r' = 2r\\), তাই হর \\(r'^2 = 4r^2\\) — বল ৪ গুণ কমার দিকে যায়। ধাপ ৩ — একত্রে: $F' = k\\frac{(3q_1)(3q_2)}{(2r)^2} = \\frac{9}{4}k\\frac{q_1 q_2}{r^2} = \\frac{9}{4}F = 2.25F$ অর্থাৎ বল ২.২৫ গুণ শক্তিশালী হয়। প্রশ্নপত্রের কোনো বিকল্পেই এই মান নেই: (A) ৯ গুণ শক্তিশালী হতো শুধু দূরত্ব অপরিবর্তিত থাকলে; (E) ৬ গুণ শক্তিশালী হতো যদি \\(3 \\times 2\\) গুণ করা হতো — দূরত্বের বর্গের প্রভাব ভুলে গেলে এই ভুল হয়; (B), (C) ও (D) — দুর্বল বা একই — কোনোটিই নয়, কারণ আধানের ৯ গুণ বৃদ্ধি দূরত্বের ৪ গুণ হ্রাসকে ছাড়িয়ে যায়। আরও লক্ষণীয়: অফিসিয়াল সমাধানপত্রের ১৪ নম্বর সমস্যাটি ভিন্ন প্রশ্ন (দূরত্ব তিনগুণ) — সেখানে (E) '৯ গুণ দুর্বল' চিহ্নিত, যা এই প্রশ্নের উত্তর নয়। সুতরাং সঠিক উত্তর \\(\\frac{9}{4}F\\) কোনো ছাপা বিকল্পের সাথে মেলে না।"
+    },
+    {
+      "answer": 1,
+      "n": 15,
+      "notes": "",
+      "options": [
+        "The magnitude of the charges involved. (চার্জগুলির মান।)",
+        "The medium in which the charges are located. (যে মাধ্যমে চার্জগুলি অবস্থান করছে।)",
+        "The distance between the charges. (চার্জগুলির মধ্যে দূরত্ব।)",
+        "The temperature of the charges. (চার্জগুলির তাপমাত্রা।)",
+        "The shape of the charges. (চার্জগুলির আকার।)"
+      ],
+      "q_bn": "কুলম্বের সূত্রে, ধ্রুবক মানটি নিচের কোন ফ্যাক্টরের উপর নির্ভরশীল?",
+      "q_en": "In Coulomb's Law, the constant term is dependent on which of the following factors?",
+      "verifiedAgainstSolution": true,
+      "why": "কুলম্বের ধ্রুবক \\(k = \\frac{1}{4\\pi\\varepsilon} = \\frac{1}{4\\pi\\varepsilon_0\\varepsilon_r}\\)। এটি সরাসরি মাধ্যমের তড়িৎ প্রবেশ্যতা (\\(\\varepsilon\\)) তথা যে মাধ্যমে আধান দুটি স্থাপিত তার উপর নির্ভর করে।"
+    },
+    {
+      "answer": 1,
+      "n": 16,
+      "notes": "",
+      "options": [
+        "The acceleration must be constantly changing. (ত্বরণ ক্রমাগত পরিবর্তিত হয়।)",
+        "The acceleration must be constant. (ত্বরণ ধ্রুবক হতে হবে।)",
+        "The acceleration is zero. (ত্বরণ শূন্য।)",
+        "The acceleration is negative. (ত্বরণ ঋণাত্মক।)",
+        "Never, this is impossible. (কখনই না, এটা অসম্ভব।)"
+      ],
+      "q_bn": "কোন শর্তে গড়বেগ বস্তুর প্রারম্ভিক বেগ \\(\\vec{v}_i\\) এবং চূড়ান্ত বেগ \\(\\vec{v}_f\\) এর গড় এর সমান হয়, যখন \\(\\vec{v}_i \\neq \\vec{v}_f\\)?",
+      "q_en": "Under what condition is average velocity equal to the average of the object's initial velocity \\(\\vec{v}_i\\) and final velocity \\(\\vec{v}_f\\), where \\(\\vec{v}_i \\neq \\vec{v}_f\\)?",
+      "verifiedAgainstSolution": true,
+      "why": "ত্বরণ ধ্রুব থাকলে (\\(a = \\text{const}\\)) বেগ সময়ের সাথে রৈখিকভাবে বৃদ্ধি বা হ্রাস পায় (\\(v(t) = v_i + at\\))। তখন গড় বেগ $\\vec{v}_{avg} = \\frac{\\Delta\\vec{x}}{\\Delta t} = \\frac{\\vec{v}_i + \\vec{v}_f}{2}$"
+    },
+    {
+      "answer": 1,
+      "n": 17,
+      "notes": "বিকল্পগুলো প্রশ্নপত্রে ইংরেজিতেই ছাপা হয়েছে, বাংলা অনুবাদ ছাড়া; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "\\(40\\ \\text{km/hr}\\)",
+        "\\(45\\ \\text{km/hr}\\)",
+        "\\(75\\ \\text{km/hr}\\)",
+        "\\(30\\ \\text{km/hr}\\)",
+        "\\(15\\ \\text{km/hr}\\)"
+      ],
+      "q_bn": "দুটি গাড়ি একই দিকে ৩০ কিমি/ঘণ্টা বেগে চলছে। তারা ৫ কিমি দূরত্ব ব্যবধানে আছে। বিপরীত দিক থেকে আগত তৃতীয় একটি গাড়ি ৪ মিনিটের ব্যবধানে এই দুটি গাড়িকে অতিক্রম করে। তৃতীয় গাড়ির দ্রুতি হলো:",
+      "q_en": "Two cars are moving in the same direction at a speed of 30 km/hr. They are separated by a distance of 5 km. A third car that is moving in the opposite direction, meets these two cars at an interval of 4 minutes. The speed of the third car is:",
+      "verifiedAgainstSolution": true,
+      "why": "ধরি প্রথম দুটি গাড়ি একই দিকে \\(v_1 = 30\\ \\text{km/hr}\\) বেগে চলছে এবং তাদের পারস্পরিক দূরত্ব \\(d = 5\\ \\text{km}\\)। তৃতীয় গাড়ির সাপেক্ষে আপেক্ষিক বেগ \\(v_{rel} = v_1 + v_3 = 30 + v_3\\)। সময় ব্যবধান \\(\\Delta t = 4\\ \\text{min} = \\frac{1}{15}\\ \\text{h}\\)। \\(d = v_{rel}\\Delta t \\Rightarrow 5 = (30+v_3)\\times\\frac{1}{15} \\Rightarrow 30+v_3 = 75 \\Rightarrow v_3 = 45\\ \\text{km/hr}\\)।"
+    },
+    {
+      "answer": 1,
+      "n": 18,
+      "notes": "",
+      "options": [
+        "Mass is less, and weight is the same. (ভর কম, এবং ওজন একই।)",
+        "Mass is the same, weight is less. (ভর একই, ওজন কম।)",
+        "Both mass and weight are less. (ভর ও ওজন উভয়ই কম।)",
+        "Both mass and weight are the same as those on the Earth. (ভর এবং ওজন উভয়ই পৃথিবীর ক্ষেত্রের সমান।)",
+        "Mass is the same, but weight is more. (ভর একই, কিন্তু ওজন বেশি।)"
+      ],
+      "q_bn": "অভিকর্ষজ ত্বরণ পৃথিবীর তুলনায় চাঁদে কম। পৃথিবীর তুলনায় চাঁদের পৃষ্ঠে একজন নভোচারীর ভর এবং ওজন সম্পর্কে নিচের কোনটি সত্য?",
+      "q_en": "The acceleration due to gravity is lower on the Moon than on Earth. Which of the following is true about the mass and weight of an astronaut on the Moon's surface, compared to Earth?",
+      "verifiedAgainstSolution": true,
+      "why": "ভর হলো বস্তুতে পদার্থের পরিমাণের মৌলিক পরিমাপ, যা স্থান বা মহাকর্ষের উপর নির্ভর করে না — সর্বদা ধ্রুবক থাকে (\\(m_{Moon} = m_{Earth}\\))। কিন্তু ওজন হলো মহাকর্ষীয় আকর্ষণ বল (\\(W = mg\\))। চাঁদে \\(g_{Moon} \\approx \\frac{1}{6}g_{Earth}\\) হওয়ায় চাঁদে নভোচারীর ওজন কম হবে।"
+    },
+    {
+      "answer": 4,
+      "n": 19,
+      "notes": "বিকল্পগুলো প্রশ্নপত্রে ইংরেজিতেই ছাপা হয়েছে, বাংলা অনুবাদ ছাড়া; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "\\(\\text{N}\\cdot\\text{m}/\\text{C}\\)",
+        "\\(\\text{N}/\\text{C}\\)",
+        "\\(\\text{N}^2\\cdot\\text{m}/\\text{C}^2\\)",
+        "\\(\\text{N}^2\\cdot\\text{m}^2/\\text{C}^2\\)",
+        "\\(\\text{N}\\cdot\\text{m}^2/\\text{C}^2\\)"
+      ],
+      "q_bn": "কুলম্বের সূত্র \\(F = k\\frac{q_1 q_2}{d^2}\\)-এ অবস্থিত কুলম্ব ধ্রুবক \\(k\\)-এর একক কী?",
+      "q_en": "What are the units of the Coulomb constant \\(k\\), which appears in Coulomb's law \\(F = k\\frac{q_1 q_2}{d^2}\\)?",
+      "verifiedAgainstSolution": true,
+      "why": "কুলম্বের সূত্র থেকে \\(k = \\frac{Fr^2}{q_1 q_2}\\)। SI একক বসালে $[k] = \\frac{\\text{N}\\cdot\\text{m}^2}{\\text{C}\\cdot\\text{C}} = \\text{N}\\cdot\\text{m}^2/\\text{C}^2$"
+    },
+    {
+      "answer": 3,
+      "n": 20,
+      "notes": "বিকল্পগুলো প্রশ্নপত্রে ইংরেজিতেই ছাপা হয়েছে, বাংলা অনুবাদ ছাড়া; যেমন ছাপা তেমনই রাখা হয়েছে।",
+      "options": [
+        "\\(16F\\)",
+        "\\(24F\\)",
+        "\\(\\frac{3}{8}F\\)",
+        "\\(96F\\)",
+        "\\(6F\\)"
+      ],
+      "q_bn": "দুটি আধানযুক্ত বস্তু একে অপরকে \\(F\\) বল দ্বারা আকর্ষণ করে। একটি চার্জ দ্বিগুণ এবং অন্য চার্জ তিনগুণ করা হয় এবং তাদের কেন্দ্রগুলির মধ্যে বিচ্ছেদ দূরত্ব তার আদি মানের এক-চতুর্থাংশে কমানো হয়। পরিবর্তিত বলের মান হলো:",
+      "q_en": "Two charged objects attract each other with a force \\(F\\). One charge is doubled, the other charge is tripled, and the separation distance between their centers is reduced to one-fourth of its original value. The force is now equal to:",
+      "verifiedAgainstSolution": true,
+      "why": "প্রাথমিক বল \\(F = k\\frac{|q_1 q_2|}{r^2}\\)। নতুন চার্জদ্বয় \\(q_1' = 2q_1\\), \\(q_2' = 3q_2\\) এবং দূরত্ব \\(r' = \\frac{r}{4}\\)। নতুন বল $F' = k\\frac{(2|q_1|)(3|q_2|)}{(r/4)^2} = \\frac{6}{1/16}F = 96F$"
+    }
+  ],
+  "set": "bdpho-15a-regional-set5",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795187275_Set-5%20Details%20Solution%202025-Cat-A.pdf",
+  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF (Dhaka-South regional), cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). Where the solution PDF restates options in a different order, the solution's conclusion was mapped to the question paper's own option and the difference is flagged in notes. Questions 4 and 5 are the same question printed twice with shuffled options. Q11 and Q14 could not be verified: Q11's official answer text appears in no paper option, and Q14's official solution answers a different question (distance tripled) while the paper asks distance doubled with charges tripled — correct value 9/4 F is in no option. All other 18 answers verified against the solution PDF and independently re-solved.",
+  "title": "15th BdPhO (2025) — Category A, Regional Round, Question Set 5"
+},
+  "15|D|regional|4": {
+  "questionCount": 15,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1740149609_Cat-D%20Set-5.pdf",
+  "questions": [
+    {
+      "answer": 3,
+      "fig": "olympiads-figs/bdpho-15d-regional-set5-q1-fig.png",
+      "n": 1,
+      "notes": "",
+      "options": [
+        "\\(R/13\\)",
+        "\\(\\frac{5R}{52}\\)",
+        "\\(\\frac{3R}{26}\\)",
+        "\\(\\frac{7R}{52}\\)",
+        "\\(\\frac{2R}{13}\\)"
+      ],
+      "q_bn": "চিত্রে দেখানো \\(R\\)- ব্যাসার্ধের একটি সুষম বৃত্তাকার ডিস্ক থেকে \\(R/2\\) ব্যাসার্ধের একটি বৃত্তাকার গর্ত কেটে তৈরী করা হলো। একই সুষম ঘনত্বের \\(R/4\\) ব্যাসার্ধের একটি ছোট ডিস্ক গর্তের ভিতরে দৃঢ়ভাবে সংযুক্ত করা হলো। পুরো সিস্টেমের ভরকেন্দ্র মূলবিন্দু থেকে \\(d\\) দূরত্বে অবস্থিত। \\(d\\) এর মান হলো:",
+      "q_en": "A circular hole with radius \\(R/2\\) is carved from a uniform circular disk of radius \\(R\\). A smaller disk with a radius \\(R/4\\) with the same uniform density is then connected rigidly inside the hole, as shown in the figure. The center of mass of the whole system is located at a distance \\(d\\) from the origin. The value of \\(d\\) is:",
+      "verifiedAgainstSolution": true,
+      "why": "ঘনত্ব সমান বলে ভর ক্ষেত্রফলের সমানুপাতিক। পূর্ণ ডিস্কের ভর 1 ধরলে কাটা অংশের ভর \\((R/2)^2/R^2 = 1/4\\), কেন্দ্র \\(x = -R/2\\)-এ; বসানো ছোট ডিস্কের ভর \\((R/4)^2/R^2 = 1/16\\), কেন্দ্র \\(x = -R/4\\)-এ। গর্তকে ঋণাত্মক ভর ধরে মোট ভর \\(M_{tot} = 1 - \\frac{1}{4} + \\frac{1}{16} = \\frac{13}{16}\\)। তাই \\(x_{cm} = \\frac{1(0) - \\frac{1}{4}(-R/2) + \\frac{1}{16}(-R/4)}{13/16} = \\frac{R/8 - R/64}{13/16} = \\frac{7R}{52}\\)। ধনাত্মক চিহ্ন মানে ভরকেন্দ্র মূলবিন্দুর ডান দিকে, চিত্র অনুযায়ী।"
+    },
+    {
+      "answer": 0,
+      "fig": "olympiads-figs/bdpho-15d-regional-set5-q2-fig.png",
+      "n": 2,
+      "notes": "বিকল্প (A) ও (D) প্রশ্নপত্রে একই ছাপা হয়েছে — উভয়ই \\(\\frac{\\omega M}{M+2m}\\); সমাধানে (A) চিহ্নিত। সত্যিকারের সুষম ডিস্ক হলে \\(I_i = Mr^2/2\\) হতো এবং উত্তর হতো \\(\\frac{M\\omega}{M+4m}\\), যা কোনো বিকল্পে নেই — তাই চিত্র অনুযায়ী বলয় ধরেই উত্তর নির্ণয় করতে হয়।",
+      "options": [
+        "\\(\\frac{\\omega M}{M+2m}\\)",
+        "\\(\\frac{\\omega(M-4m)}{M+m}\\)",
+        "\\(\\frac{\\omega(M+4m)}{M}\\)",
+        "\\(\\frac{\\omega M}{M+2m}\\)",
+        "\\(\\frac{\\omega m}{M+2m}\\)"
+      ],
+      "q_bn": "\\(M\\) ভরের এবং \\(r\\) ব্যাসার্ধের একটি সুষম বৃত্তাকার চাকতি (ডিস্ক) ধ্রুব কৌণিক বেগ \\(\\omega\\)-তে বলয়ের অক্ষের চারপাশে ঘুরছে। দুটি বস্তু, প্রতিটি \\(m\\) ভরের, বলয়ের ব্যাসের বিপরীত প্রান্তে আলতোভাবে বসিয়ে দেয়া হলো। চাকতিটি যে নতুন কৌণিক বেগ \\(\\omega'\\) নিয়ে ঘুরবে তা হলো:",
+      "q_en": "A flat uniform disk of mass \\(M\\) and radius \\(r\\) is rotating about its axis with a constant angular velocity \\(\\omega\\). Two objects, each of mass \\(m\\), are now attached gently to the opposite ends of a diameter of the ring while the disk was spinning. The disk will now be rotating with a new angular velocity \\(\\omega'\\) equal to:",
+      "verifiedAgainstSolution": true,
+      "why": "বস্তু দুটি লাগানোর সময় ঘূর্ণন অক্ষের সাপেক্ষে কোনো বাহ্যিক টর্ক নেই, তাই কৌণিক ভরবেগ সংরক্ষিত: \\(I_i \\omega = I_f \\omega'\\)। চিত্র ও বিকল্প অনুযায়ী ঘূর্ণায়মান বস্তুটিকে পাতলা বলয় ধরলে \\(I_i = Mr^2\\); যোগ করা প্রতিটি বস্তু অক্ষ থেকে \\(r\\) দূরে, তাই \\(I_f = Mr^2 + 2mr^2 = (M+2m)r^2\\)। সুতরাং \\(\\omega' = \\frac{M\\omega}{M+2m}\\)।"
+    },
+    {
+      "answer": 0,
+      "n": 3,
+      "notes": "",
+      "options": [
+        "\\(\\left(\\frac{2\\pi^2 R}{gT^2}\\right) \\sin 2L\\)",
+        "\\(\\left(\\frac{2\\pi^2 R}{gT^2}\\right) \\sin L\\)",
+        "\\(\\left(\\frac{2\\pi^2 R}{gT^2}\\right) \\cos 2L\\)",
+        "\\(\\left(\\frac{2\\pi^2 R}{gT^2}\\right) \\cos L\\)",
+        "\\(\\left(\\frac{2\\pi^2 R}{gT^2}\\right) \\sin \\frac{L}{2}\\)"
+      ],
+      "q_bn": "পৃথিবীর (যার ব্যাসার্ধ \\(R\\)) ঘূর্ণনের (ঘূর্ণনকাল \\(T\\)) কারণে স্থির অবস্থায় সরল দোলকের ববটি উলম্ব না থেকে \\(L\\) অক্ষাংশে যে কোণে বিচ্যুত থাকে তার মান হল",
+      "q_en": "Due to the rotation of the Earth (Radius \\(R\\) and period of rotation \\(T\\)), the bob of a pendulum at rest is not exactly vertical but at latitude \\(L\\) it rather deflects at an angle",
+      "verifiedAgainstSolution": true,
+      "why": "\\(L\\) অক্ষাংশে ববটির পৃথিবীর ঘূর্ণন অক্ষ থেকে দূরত্ব \\(R \\cos L\\)। তাই ঘূর্ণন-ফ্রেমে অপকেন্দ্র ত্বরণের মান \\(a_c = \\omega^2 R \\cos L\\), যেখানে \\(\\omega = 2\\pi/T\\)। এর অনুভূমিক, বিষুবের দিকে নির্দেশিত উপাংশ \\(a_h = \\omega^2 R \\cos L \\sin L\\)। অপকেন্দ্র ত্বরণ \\(g\\)-এর তুলনায় অনেক ছোট, তাই বিচ্যুতির ক্ষুদ্র কোণ \\(\\tan \\alpha \\simeq \\alpha \\simeq a_h/g\\)। ফলে \\(\\alpha \\simeq \\frac{\\omega^2 R \\sin L \\cos L}{g} = \\frac{2\\pi^2 R}{gT^2} \\sin 2L\\)।"
+    },
+    {
+      "answer": 2,
+      "n": 4,
+      "notes": "",
+      "options": [
+        "\\(g_0\\left(1-\\frac{R}{D}\\right)\\)",
+        "\\(\\frac{g_0}{2}\\)",
+        "\\(g_0\\left(1-\\frac{D}{R}\\right)\\)",
+        "\\(g_0\\left(1-\\frac{D^2}{R^2}\\right)\\)",
+        "\\(g_0\\left(1-\\frac{D^{3/2}}{R^{3/2}}\\right)\\)"
+      ],
+      "q_bn": "একটি উল্লম্বভাবে খোঁড়া খনির \\(D\\) গভীরতায় পাওয়া \\(g\\) এর মান, পৃথিবীপৃষ্ঠে পাওয়া মান \\(g_0\\) ও পৃথিবীর ব্যাসার্ধ \\(R\\) এর সাপেক্ষে প্রকাশ করলে তা হবে:",
+      "q_en": "At the bottom of a vertical mine shaft dug to depth \\(D\\), the measured value of \\(g\\) will be given in terms of the surface value \\(g_0\\) and the radius of earth \\(R\\)",
+      "verifiedAgainstSolution": true,
+      "why": "পৃথিবীপৃষ্ঠ থেকে \\(D\\) গভীরতায় কেন্দ্র থেকে দূরত্ব \\(r = R - D\\)। পৃথিবীর ঘনত্ব সমান ধরা হলে, গোলীয় খোলক উপপাদ্য অনুযায়ী ঐ বিন্দুতে কেবল \\(r\\) ব্যাসার্ধের ভেতরের ভরই মহাকর্ষীয় ক্ষেত্র তৈরি করে। ভর আয়তনের সমানুপাতিক, তাই \\(M_r = M(r/R)^3\\)। অতএব \\(g(r) = \\frac{GM_r}{r^2} = \\frac{GMr}{R^3} = g_0 \\frac{r}{R}\\)। এখন \\(r = R - D\\) বসালে \\(g = g_0\\left(1 - \\frac{D}{R}\\right)\\)।"
+    },
+    {
+      "answer": 1,
+      "n": 5,
+      "notes": "",
+      "options": [
+        "\\(\\frac{E}{1+c^2m}\\)",
+        "\\(\\frac{E^2}{E+\\frac{1}{2}c^2m}\\)",
+        "\\(\\frac{E^2}{E+c^2m}\\)",
+        "\\(\\frac{E^2}{c^2m}\\)",
+        "\\(\\frac{(mc^2)^2}{E}\\)"
+      ],
+      "q_bn": "\\(E\\) শক্তির একটি ফোটন কণা স্থির অবস্থায় থাকা একটি মুক্ত ইলেকট্রনকে আঘাত করলে এর পরবর্তীতে ইলেকট্রনের সর্বোচ্চ গতিশক্তির মান হবে,",
+      "q_en": "When a photon of energy \\(E\\) scatters from a free electron at rest, the maximum kinetic energy of the electron after the collision is given by",
+      "verifiedAgainstSolution": true,
+      "why": "আপতিত ও বিক্ষিপ্ত ফোটনের মধ্যবর্তী কোণ \\(\\phi\\) হলে কম্পটন তরঙ্গদৈর্ঘ্য সরণ \\(\\lambda' - \\lambda = \\frac{h}{mc}(1 - \\cos\\phi)\\)। \\(E = hc/\\lambda\\) ব্যবহার করলে বিক্ষিপ্ত ফোটনের শক্তি \\(E' = \\frac{E}{1 + \\frac{E}{mc^2}(1-\\cos\\phi)}\\)। শক্তির সংরক্ষণ থেকে ইলেকট্রনের গতিশক্তি \\(K = E - E' = \\frac{E^2(1-\\cos\\phi)}{mc^2 + E(1-\\cos\\phi)}\\)। \\(1-\\cos\\phi\\) যত বড় হয়, \\(K\\)-ও তত বড় হয়; এর সর্বোচ্চ মান পাওয়া যায় পিছন দিকে বিক্ষেপণে, অর্থাৎ \\(\\phi = 180^\\circ\\) হলে। সুতরাং \\(K_{max} = \\frac{2E^2}{mc^2+2E} = \\frac{E^2}{E + \\frac{1}{2}mc^2}\\)।"
+    },
+    {
+      "answer": 4,
+      "n": 6,
+      "notes": "",
+      "options": [
+        "\\(\\frac{1}{x^{3/2}}\\)",
+        "\\(\\frac{1}{x^{1/2}}\\)",
+        "\\(\\frac{1}{x}\\)",
+        "\\(\\frac{1}{x^3}\\)",
+        "\\(\\frac{1}{x^2}\\)"
+      ],
+      "q_bn": "x-অক্ষ বরাবর চলমান একটি কণার উপর প্রযুক্ত বলের মান \\(F(x) = \\frac{k}{(x+l)^2} - \\frac{k}{(x-l)^2}\\)। কণাটির স্থিতিশক্তি \\(U(x)\\) এবং \\(x >> l\\) হলে, \\(U(x)\\) কার সমানুপাতিক :",
+      "q_en": "The force on a particle moving along the x axis is given by \\(F(x) = \\frac{k}{(x+l)^2} - \\frac{k}{(x-l)^2}\\). If the potential energy of the particle is given by \\(U(x)\\) and \\(x >> l\\), then \\(U(x)\\) is proportional to:",
+      "verifiedAgainstSolution": true,
+      "why": "\\(x >> l\\) হলে \\(l/x\\)-এর প্রথম ঘাত পর্যন্ত দ্বিপদী বিস্তার ব্যবহার করি: \\(\\frac{k}{(x+l)^2} \\simeq \\frac{k}{x^2}\\left(1 - \\frac{2l}{x}\\right)\\), \\(\\frac{k}{(x-l)^2} \\simeq \\frac{k}{x^2}\\left(1 + \\frac{2l}{x}\\right)\\)। ফলে \\(F(x) \\simeq -\\frac{4kl}{x^3}\\)। যেহেতু \\(F = -\\frac{dU}{dx}\\), তাই \\(\\frac{dU}{dx} \\simeq \\frac{4kl}{x^3}\\) থেকে \\(U(x) \\simeq -\\frac{2kl}{x^2} + C\\)। অসীমে বিভব শক্তি শূন্য নিলে \\(C = 0\\); তাই বিভব শক্তি \\(1/x^2\\)-এর সমানুপাতিক।"
+    },
+    {
+      "answer": 1,
+      "n": 7,
+      "notes": "",
+      "options": [
+        "\\(\\frac{1}{\\sqrt{2}}\\)",
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{\\sqrt{3}}{2}\\)",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "q_bn": "ইয়ং-এর দ্বি-চির পরীক্ষায় দুটি চির সমানভাবে আলোকিত। পর্দার একটি বিন্দুতে চির দুইটি থেকে আগত তরঙ্গ দুইটির মধ্যে পথের পার্থক্য হলো \\(\\lambda/6\\) এবং তীব্রতা হলো \\(I\\)। সর্বোচ্চ তীব্রতা \\(I_0\\) হলে, \\(I/I_0\\) এর মান হলো:",
+      "q_en": "In Young's double-slit experiment two slits are equally illuminated. The intensity at a point on the screen is given by \\(I\\) where the path difference between the waves coming from the two slits is \\(\\lambda/6\\). If \\(I_0\\) denotes the maximum intensity then \\(I/I_0\\) is equal to:",
+      "verifiedAgainstSolution": true,
+      "why": "পথ পার্থক্য \\(\\Delta = \\lambda/6\\) থেকে দশা পার্থক্য \\(\\delta = \\frac{2\\pi\\Delta}{\\lambda} = \\frac{\\pi}{3}\\)। সমানভাবে আলোকিত দুটি চির থেকে সমান বিস্তারের তরঙ্গ আসে। তাদের লব্ধি বিস্তার \\(2\\cos(\\delta/2)\\)-এর সমানুপাতিক, তাই তীব্রতা \\(4\\cos^2(\\delta/2)\\)-এর সমানুপাতিক। সর্বোচ্চ তীব্রতা \\(I_0\\)-তে এই গুণক 4 হওয়ায় \\(\\frac{I}{I_0} = \\cos^2(\\delta/2) = \\cos^2\\left(\\frac{\\pi}{6}\\right) = \\frac{3}{4}\\)।"
+    },
+    {
+      "answer": 4,
+      "n": 8,
+      "notes": "এই রূপটি তার-জোড়ার বাইরের বিন্দুর জন্য (\\(|x| > D\\)); তার দুটির মাঝখানে (\\(|x| < D\\)) ক্ষেত্র দুটি বিপরীতমুখী হয়; সেখানে মান \\(\\frac{\\mu_0 I x}{\\pi(D^2-x^2)}\\)।",
+      "options": [
+        "\\(\\frac{\\mu_0 I x}{\\pi D^2}\\)",
+        "\\(\\frac{\\mu_0 I}{2\\pi D}\\)",
+        "\\(\\frac{\\mu_0 I D}{\\pi(x^2-D^2)}\\)",
+        "\\(\\frac{\\mu_0 I}{2\\pi x}\\)",
+        "\\(\\frac{\\mu_0 I x}{\\pi(x^2-D^2)}\\)"
+      ],
+      "q_bn": "অসীম ও সমান্তরাল দু'টি তারে, যাদের মাঝে দূরত্ব \\(2D\\), একই দিকে \\(I\\) পরিমাণ বিদ্যুৎ প্রবাহিত হচ্ছে। তার দু'টি যে তলে অবস্থান করে তাতে অবস্থিত কোনো বিন্দুর দূরত্ব তারগুলির মাঝামাঝি কোনো সমান্তরাল রেখা হতে \\(x\\) হলে, সেই বিন্দুতে চৌম্বক ক্ষেত্রের মান হবে :",
+      "q_en": "Two long infinite parallel wires at a distance \\(2D\\) apart carry equal current \\(I\\) in the same direction. If a point lying on the plane containing the two wires is at a distance \\(x\\) from the midline between wires, the magnetic field there is given by",
+      "verifiedAgainstSolution": true,
+      "why": "তার দুটিকে \\(x = -D\\) ও \\(x = +D\\) অবস্থানে ধরি। \\(x > D\\) বাইরের বিন্দুতে তার দুটির দূরত্ব যথাক্রমে \\(x + D\\) ও \\(x - D\\)। দীর্ঘ সরল তার থেকে \\(r\\) দূরত্বে চৌম্বক ক্ষেত্রের মান \\(\\frac{\\mu_0 I}{2\\pi r}\\)। ডানহাতি নিয়মে বাইরের ঐ বিন্দুতে দুই তারের ক্ষেত্র একই দিকে, তাই তাদের মান যোগ হয়: \\(B = \\frac{\\mu_0 I}{2\\pi}\\left(\\frac{1}{x-D} + \\frac{1}{x+D}\\right) = \\frac{\\mu_0 I x}{\\pi(x^2-D^2)}\\)।"
+    },
+    {
+      "answer": 3,
+      "n": 9,
+      "notes": "",
+      "options": [
+        "\\(\\sin \\theta\\)",
+        "\\(\\sin 2\\theta\\)",
+        "\\(\\tan \\theta\\)",
+        "\\(\\frac{1}{2} \\tan \\theta\\)",
+        "\\(\\tan 2\\theta\\)"
+      ],
+      "q_bn": "একটি রিং একটি আনত তল বরাবর গড়িয়ে পড়ছে এবং একই গতি বজায় রেখে একটি ব্লকও ঐ আনত তল বেয়ে নেমে আসছে, তলটি ভূমির সাথে \\(\\theta\\) কোণে আনত রয়েছে। তল ও ব্লকটির মাঝে গতি ঘর্ষণ গুণাঙ্কের মান :",
+      "q_en": "A ring rolls down a plane surface, keeping pace with a block sliding the same plane with an angle of inclination \\(\\theta\\). The coefficient of kinetic friction between the block and the plane is given by",
+      "verifiedAgainstSolution": true,
+      "why": "পিছলানো ছাড়া গড়ানো রিংয়ের ভর \\(m\\) হলে, তলের সমান্তরালে বলের সমীকরণ \\(mg\\sin\\theta - f = ma\\)। কেন্দ্রের সাপেক্ষে ঘূর্ণনের জন্য \\(fr = I\\alpha\\) এবং গড়ানোর শর্তে \\(\\alpha = a/r\\)। রিংয়ের \\(I = mr^2\\), তাই \\(f = ma\\) এবং \\(mg\\sin\\theta = 2ma_{ring}\\), অর্থাৎ \\(a_{ring} = \\frac{1}{2}g\\sin\\theta\\)। পিছলে নামা ব্লকের ত্বরণ \\(a_{block} = g\\sin\\theta - \\mu_k g\\cos\\theta\\)। একই গতিতে থাকা মানে ত্বরণ দুটি সমান। ফলে \\(\\frac{1}{2}g\\sin\\theta = g\\sin\\theta - \\mu_k g\\cos\\theta\\), যা থেকে \\(\\mu_k = \\frac{1}{2}\\tan\\theta\\)।"
+    },
+    {
+      "answer": null,
+      "n": 10,
+      "notes": "অফিসিয়াল সমাধানপত্রে (C) হিসেবে \\(\\sqrt{f_1^2+f_2^2}\\) পুনঃউক্ত করে (C)-ই চিহ্নিত করা হয়েছে, কিন্তু প্রশ্নপত্রের ছাপা (C) হলো \\(\\frac{f_1^2+f_2^2}{(f_1f_2)^{1/2}}\\) — ভিন্ন মান (মাত্রাগতভাবেও ভুল)। সমাধানপত্রে এই অসঙ্গতিকে ছাপার ভুল হিসেবে উল্লেখ করা হয়নি। সঠিক মান \\(\\sqrt{f_1^2+f_2^2}\\) প্রশ্নপত্রের কোনো বিকল্পেই নেই, তাই answer: null, সঠিক উত্তর trueAnswer-এ দেওয়া হয়েছে।",
+      "options": [
+        "\\(\\frac{f_1 f_2}{(f_1^2+f_2^2)^{1/2}}\\)",
+        "\\(\\frac{f_1 f_2}{(f_1+f_2)}\\)",
+        "\\(\\frac{(f_1^2+f_2^2)}{(f_1 f_2)^{1/2}}\\)",
+        "\\(\\frac{f_1 f_2}{\\sqrt{(f_1+f_2)}}\\)",
+        "\\(f_1+f_2\\)"
+      ],
+      "q_bn": "ঘর্ষণহীন আনুভূমিক একটি তলে চলমান একটি ব্লকের দু'পাশে দু'টি স্প্রিং আলাদাভাবে লাগালে ব্লকটি \\(f_1\\) এবং \\(f_2\\) কম্পাংকে স্পন্দন করে তবে স্প্রিং দু'টি ব্লকের দু'পাশে একই সাথে লাগালে যে কম্পাংকে স্পন্দন করবে তা হলো :",
+      "q_en": "Two springs are joined to the two sides of a block of mass \\(m\\) side by side which can move horizontally on a frictionless surface. Let \\(f_1\\) and \\(f_2\\) are the frequencies at which the block would oscillate if connected to springs 1 or 2 then the oscillation frequency of the block is given by",
+      "trueAnswer": "The oscillation frequency is \\(\\sqrt{f_1^2+f_2^2}\\). (কম্পাংক \\(\\sqrt{f_1^2+f_2^2}\\), অর্থাৎ \\(f_1\\) ও \\(f_2\\)-এর বর্গের যোগফলের বর্গমূল।)",
+      "verifiedAgainstSolution": false,
+      "why": "ব্লকটিকে সাম্যাবস্থা থেকে \\(x\\) পরিমাণ সরালে একটি স্প্রিং প্রসারিত হয়, অন্যটি সংকুচিত হয়, কিন্তু দুটি স্প্রিংই ব্লককে সাম্যাবস্থার দিকে বল দেয় — তাই মোট প্রত্যায়নী বল \\(F = -(k_1+k_2)x\\), অর্থাৎ কার্যকর স্প্রিং ধ্রুবক \\(k_{eff} = k_1+k_2\\) (দুটি স্প্রিং একই বস্তুর উপর একসাথে কাজ করায় ধ্রুবক দুটি যোগ হয়; শ্রেণি সংযোগের মতো বিপরীত নয়)। স্প্রিং ১ একা লাগানো থাকলে কম্পাংক \\(f_1 = \\frac{1}{2\\pi}\\sqrt{\\frac{k_1}{m}}\\), অর্থাৎ \\(k_1 = 4\\pi^2 m f_1^2\\); একইভাবে \\(k_2 = 4\\pi^2 m f_2^2\\)। দুটি একসাথে লাগানো অবস্থায় \\(f = \\frac{1}{2\\pi}\\sqrt{\\frac{k_1+k_2}{m}} = \\sqrt{f_1^2+f_2^2}\\) — এটাই সঠিক উত্তর। এবার প্রতিটি ছাপা বিকল্প যাচাই করি। প্রথমে মাত্রা-যাচাই: \\(f_1\\) ও \\(f_2\\)-এর মাত্রা কম্পাংকের, তাই সঠিক উত্তরের মাত্রাও কম্পাংক হতে হবে। (C) \\(\\frac{f_1^2+f_2^2}{(f_1f_2)^{1/2}}\\)-এর মাত্রা কম্পাংকের \\(3/2\\) ঘাত — মাত্রাগতভাবেই ভুল; \\(f_1=f_2=f\\) হলে এটি দেয় \\(2f\\), যেখানে সঠিক মান \\(f\\sqrt{2}\\)। (D) \\(\\frac{f_1f_2}{\\sqrt{f_1+f_2}}\\)-এর মাত্রাও কম্পাংকের \\(3/2\\) ঘাত — মাত্রাগতভাবে ভুল। এবার বিশেষ ক্ষেত্র \\(f_2 \\to 0\\) (দ্বিতীয় স্প্রিং কার্যত নেই): সঠিক মান \\(f \\to f_1\\) হওয়া উচিত, কিন্তু (A), (B) ও (D) সবাই শূন্যের দিকে যায়, (C) অসীমের দিকে যায়; কেবল (E) \\(f_1\\) দেয়। আবার \\(f_1=f_2=f\\) হলে সঠিক মান \\(f\\sqrt{2}\\), কিন্তু (A) দেয় \\(f/\\sqrt{2}\\), (B) দেয় \\(f/2\\) এবং (E) দেয় \\(2f\\)। অর্থাৎ পাঁচটি ছাপা বিকল্পের কোনোটিই সঠিক নয় — সঠিক মান \\(\\sqrt{f_1^2+f_2^2}\\) কোনো বিকল্পে ছাপা হয়নি। অফিসিয়াল সমাধানপত্রে গণনাটি ঠিকই করা হয়েছে, কিন্তু সমাধানপত্রের বিকল্পতালিকায় (C) হিসেবে \\(\\sqrt{f_1^2+f_2^2}\\) লেখা হয়েছে, যা প্রশ্নপত্রের ছাপা (C) থেকে ভিন্ন — সমাধানপত্রে এই অসঙ্গতির কথা কোথাও বলা হয়নি। তাই প্রশ্নপত্রের বিকল্পগুলোর মধ্যে কোনোটিকে সঠিক হিসেবে চিহ্নিত করা যায় না; উত্তর null রাখা হয়েছে, সঠিক উত্তর trueAnswer-এ দেওয়া হয়েছে।"
+    },
+    {
+      "answer": 3,
+      "n": 11,
+      "notes": "তৃতীয় বিকল্পটি প্রশ্নপত্রে ছোট হাতের 'c)' হিসেবে ছাপা হয়েছে।",
+      "options": [
+        "\\(13.6\\ \\text{eV}\\)",
+        "\\(25.2\\ \\text{eV}\\)",
+        "\\(3.4\\ \\text{eV}\\)",
+        "\\(6.8\\ \\text{eV}\\)",
+        "\\(20.4\\ \\text{eV}\\)"
+      ],
+      "q_bn": "হাইড্রোজেন পরমাণুর আয়োনাইজেশন শক্তি 13.6 eV (ইলেকট্রন ভোল্ট) হলে, একটি পজিট্রন ও একটি ইলেকট্রনের সমন্বয়ে গঠিত পজিট্রোনিয়ামের আয়োনাইজেশন শক্তি কত?",
+      "q_en": "If the ionization energy of Hydrogen is 13.6 eV (electron volt), what is the ionization energy of positronium made out of an electron and a positron?",
+      "verifiedAgainstSolution": true,
+      "why": "হাইড্রোজেন-সদৃশ ব্যবস্থার শক্তিস্তর এবং তাই আয়োনাইজেশন শক্তি হ্রাসকৃত ভর \\(\\mu\\)-এর সমানুপাতিক। হাইড্রোজেনে প্রোটনের ভর ইলেকট্রনের চেয়ে অনেক বেশি বলে \\(\\mu_H = \\frac{m_e m_p}{m_e+m_p} \\simeq m_e\\)। পজিট্রোনিয়ামে ইলেকট্রন ও পজিট্রনের ভর সমান, তাই \\(\\mu_{Ps} = \\frac{m_e m_e}{m_e+m_e} = \\frac{m_e}{2}\\)। অতএব পজিট্রোনিয়ামের হ্রাসকৃত ভর হাইড্রোজেনের প্রায় অর্ধেক, ফলে এর আয়োনাইজেশন শক্তিও অর্ধেক: \\(E_{Ps} = \\frac{1}{2}(13.6\\ \\text{eV}) = 6.8\\ \\text{eV}\\)।"
+    },
+    {
+      "answer": 2,
+      "n": 12,
+      "notes": "",
+      "options": [
+        "\\(2\\ \\mu\\text{F}, 16\\ \\mu\\text{F}\\)",
+        "\\(4\\ \\mu\\text{F}, 14\\ \\mu\\text{F}\\)",
+        "\\(12\\ \\mu\\text{F}, 6\\ \\mu\\text{F}\\)",
+        "\\(10\\ \\mu\\text{F}, 8\\ \\mu\\text{F}\\)",
+        "\\(15\\ \\mu\\text{F}, 3\\ \\mu\\text{F}\\)"
+      ],
+      "q_bn": "দুটি ধারক \\(C_1\\) এবং \\(C_2\\) সমান্তরালভাবে সংযুক্ত থাকলে তাদের সমতুল্য ধারকত্ব \\(18\\ \\mu\\text{F}\\) এবং তারা শ্রেণিতে সংযুক্ত থাকলে তাদের সমতুল্য ধারকত্ব \\(4\\ \\mu\\text{F}\\) হয়। ধারকদ্বয়ের স্বতন্ত্র ধারকত্ব কি?",
+      "q_en": "Two capacitors \\(C_1\\) and \\(C_2\\) are connected in parallel and their combined equivalent capacitance is measured as \\(18\\ \\mu\\text{F}\\). When they are combined in series their equivalent capacitance is \\(4\\ \\mu\\text{F}\\). What are the individual capacitances?",
+      "verifiedAgainstSolution": true,
+      "why": "সমান্তরালে ধারকত্ব যোগ হয়, তাই \\(C_1 + C_2 = 18\\ \\mu\\text{F}\\)। শ্রেণি সংযোগে \\(C_s = \\frac{C_1C_2}{C_1+C_2} = 4\\ \\mu\\text{F}\\)। যোগফলটি ব্যবহার করলে \\(C_1C_2 = 72\\ (\\mu\\text{F})^2\\)। অতএব ধারকত্ব দুটি সমীকরণের মূল: \\(C^2 - 18C + 72 = 0 = (C-12)(C-6)\\)। সুতরাং ধারকত্ব দুটি \\(12\\ \\mu\\text{F}\\) ও \\(6\\ \\mu\\text{F}\\)।"
+    },
+    {
+      "answer": 3,
+      "n": 13,
+      "notes": "সঠিক মান \\(2^{-1.75} \\approx 0.297\\) কোনো বিকল্পে নেই; অফিসিয়াল সমাধানে (D)-র \\(1/3 \\approx 0.333\\)-কে সবচেয়ে কাছাকাছি বলে (D)-ই উত্তর হিসেবে চিহ্নিত — সেই অনুযায়ী (D) ধরা হয়েছে।",
+      "options": [
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{1}{16}\\)",
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{2}{3}\\)"
+      ],
+      "q_bn": "একটি তেজস্ক্রিয় নিউক্লাইডের অর্ধায়ু হলো ৬০ ঘন্টা। আদি সক্রিয়তার যে ভগ্নাংশ যা ১০৫ ঘন্টা পরে অবশিষ্ট থাকবে তা হলো:",
+      "q_en": "The half-life of a radioactive nuclide is 60 hours. The fraction of original activity that will remain after 105 hours would be:",
+      "verifiedAgainstSolution": true,
+      "why": "তেজস্ক্রিয় ক্ষয়ে সক্রিয়তা অবক্ষয় না হওয়া নিউক্লিয়াসের সংখ্যার সমানুপাতিক, তাই অর্ধায়ুর সূত্র অনুযায়ী \\(\\frac{A(t)}{A_0} = \\left(\\frac{1}{2}\\right)^{t/T_{1/2}}\\)। \\(t = 105\\) h ও \\(T_{1/2} = 60\\) h বসালে \\(\\frac{A(t)}{A_0} = 2^{-105/60} = 2^{-1.75} \\approx 0.297\\)। সতর্কতা: এই সঠিক মান 0.297 কোনো বিকল্পেই হুবহু নেই; অফিসিয়াল সমাধানে (D)-র \\(\\frac{1}{3} \\approx 0.333\\)-কে সবচেয়ে কাছাকাছি বলে (D)-ই উদ্দেশ্যপ্রণোদিত উত্তর হিসেবে চিহ্নিত করা হয়েছে — সেই অনুযায়ী (D) ধরা হয়েছে।"
+    },
+    {
+      "answer": 2,
+      "n": 14,
+      "notes": "",
+      "options": [
+        "\\(2R\\)",
+        "\\(R/2\\)",
+        "\\(R/3\\)",
+        "\\(R\\)",
+        "\\(R/5\\)"
+      ],
+      "q_bn": "\\(m\\) ভরের একটি কণা \\(M\\) ভরের এবং \\(R\\) ব্যাসার্ধের একটি গ্রহের উপরিভাগ থেকে \\(v = \\sqrt{GM/2R}\\) বেগে উপরের দিকে নিক্ষেপ করা হয়। কণাটি গ্রহের পৃষ্ঠ থেকে উপরের দিকে সর্বোচ্চ যে উচ্চতা অর্জন করে তা হলো:",
+      "q_en": "A particle of mass \\(m\\) is fired upwards from the surface of a planet of mass \\(M\\) and radius \\(R\\) with a velocity \\(v = \\sqrt{GM/2R}\\). The maximum height above the planet's surface that the particle attains is:",
+      "verifiedAgainstSolution": true,
+      "why": "সর্বোচ্চ বিন্দুতে কণাটির বেগ শূন্য। ঐ বিন্দুতে গ্রহের কেন্দ্র থেকে দূরত্ব \\(r_{max}\\) ধরলে, নিক্ষেপবিন্দু থেকে সর্বোচ্চ বিন্দু পর্যন্ত যান্ত্রিক শক্তি সংরক্ষণ থেকে \\(\\frac{1}{2}mv^2 - \\frac{GMm}{R} = -\\frac{GMm}{r_{max}}\\)। \\(v^2 = GM/(2R)\\) বসালে প্রাথমিক শক্তি \\(\\frac{GMm}{4R} - \\frac{GMm}{R} = -\\frac{3GMm}{4R}\\)। ফলে \\(r_{max} = \\frac{4R}{3}\\)। গ্রহপৃষ্ঠ থেকে সর্বোচ্চ উচ্চতা \\(h = r_{max} - R = \\frac{R}{3}\\)।"
+    },
+    {
+      "answer": 3,
+      "n": 15,
+      "notes": "",
+      "options": [
+        "\\(\\left(A^2 + B^2 + \\frac{AB}{\\sqrt{2}}\\right)\\)",
+        "\\(A + B\\)",
+        "\\(\\left(A^2 + B^2 + AB\\right)^{1/2}\\)",
+        "\\(\\left(A^2 + B^2 + \\sqrt{2}AB\\right)^{1/2}\\)",
+        "\\(\\sqrt{A^2 + B^2}\\)"
+      ],
+      "q_bn": "যদি \\(|\\vec{A} \\times \\vec{B}| = \\vec{A} \\cdot \\vec{B}\\) হয় তাহলে \\(|\\vec{A} + \\vec{B}|\\) এর মান হলো:",
+      "q_en": "If \\(|\\vec{A} \\times \\vec{B}| = \\vec{A} \\cdot \\vec{B}\\) then the value of \\(|\\vec{A} + \\vec{B}|\\) is:",
+      "verifiedAgainstSolution": true,
+      "why": "ভেক্টরদ্বয়ের মধ্যবর্তী কোণ \\(\\theta\\) হলে প্রদত্ত শর্তটি \\(AB\\sin\\theta = AB\\cos\\theta\\)। অশূন্য ভেক্টরের জন্য \\(AB > 0\\) এবং ক্রস গুণফলের মান অঋণাত্মক নয়; তাই সমতা থেকে \\(\\cos\\theta \\ge 0\\)। অন্তর্ভুক্ত কোণ \\([0, \\pi]\\)-এর মধ্যে হওয়ায় \\(\\sin\\theta = \\cos\\theta\\) থেকে \\(\\theta = 45^\\circ\\)। ভেক্টর যোগের পরিচিতি ব্যবহার করলে \\(|\\vec{A}+\\vec{B}|^2 = A^2 + B^2 + 2AB\\cos\\theta = A^2 + B^2 + \\sqrt{2}AB\\)। মানটি ধনাত্মক হওয়ায় ধনাত্মক বর্গমূল নিলে চাওয়া উত্তর পাওয়া যায়।"
+    }
+  ],
+  "set": "bdpho-15d-regional-set5",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795244375_Set-5%20Details%20Solution%202025-Cat-D.pdf",
+  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF (Dhaka South regional), cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). Q1 (disk with hole and small disk) and Q2 (rotating ring with two masses) have figures cropped from the question PDF at 300 DPI. All 15 questions have 5 options (A-E). Q10 could NOT be verified against the official solution — the correct value sqrt(f1^2+f2^2) is in none of the printed options and the solution's option list differs from the paper's, so its answer is left null (see its notes). Q13's exact value 0.297 is in no option; the solution marks (D) 1/3 as the nearest intended answer, so (D) is recorded with the caveat in notes and why. All other 13 answers verified against the solution PDF and independently re-solved.",
+  "title": "15th BdPhO (2025) — Category D, Regional Round, Question Set 5"
+}
+},
+  nationalSets: {
+  "15|A": {
+  "questionCount": 4,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795187682_National%20round%20Cat-A.pdf",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795187866_Solution%20Cat-A%202025%20National%20question.pdf",
+  "set": "bdpho-15a-national",
+  "title": "15th BdPhO (2025) — Category A, National Round — Written Problems with Worked Solutions",
+  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF, cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). The paper prints no separate problem-level introduction, only problem titles and section introductions, so the problem-level q_en/q_bn below are brief framings of the sections; every section intro and sub-part prompt is transcribed verbatim. Cover instruction: if the two versions disagree, the data in the Bengali version prevails. All 30 sub-parts solved from first principles and cross-checked against the official solution; one disagreement is recorded (Problem 1, Section 3, part H).",
+  "problems": [
+    {
+      "n": 1,
+      "title_en": "Throwing Objects Upward Against Gravity",
+      "title_bn": "অভিকর্ষের বিপরীতে উপরের দিকে বস্তু নিক্ষেপ",
+      "marks": 42,
+      "q_en": "Throwing objects upward against gravity — studied first without air resistance, then with a constant air-resistance force, and finally as a bouncing ball whose successive heights form a geometric series.",
+      "q_bn": "অভিকর্ষের বিপরীতে উপরের দিকে বস্তু নিক্ষেপ — প্রথমে বায়ু প্রতিরোধ ছাড়া, তারপর ধ্রুবক বায়ু-প্রতিরোধী বলসহ, এবং শেষে লাফানো বল হিসেবে অধ্যয়ন করা হয়েছে, যার পরপর উচ্চতাগুলি একটি গুণোত্তর ধারা গঠন করে।",
+      "fig": "olympiads-figs/bdpho-15a-national-p1-fig.png",
+      "sections": [
+        {
+          "label": "1",
+          "title_en": "Projectile Motion Ignoring Air Resistance — Kinematics",
+          "title_bn": "বায়ু প্রতিরোধ উপেক্ষা করে প্রক্ষেপকের গতি — গতিবিদ্যা",
+          "marks": 6,
+          "q_en": "Consider a stone thrown vertically upward from an elevated point A above the ground level with an initial speed u. The only force acting on the stone is its weight w = mg, (a constant force acting downward), where g = acceleration due to gravity. In this analysis, we ignore the effects of air resistance. The stone reaches a maximum height, up to the point B, where it momentarily comes to rest before starting its downward motion. After some time, the stone reaches a point h below A, where its speed is twice the speed it had at a height h above A.",
+          "q_bn": "ভূপৃষ্ঠ থেকে উপরের দিকে একটি উঁচু বিন্দু A থেকে উল্লম্বভাবে উপরের দিকে একটি পাথর নিক্ষেপ করা হলো। পাথরটির প্রাথমিক দ্রুতি u। পাথরের উপর ক্রিয়াশীল একমাত্র বল হলো এর ওজন w = mg, (একটি ধ্রুব বল, যা নিচের দিকে কাজ করে), যেখানে g = অভিকর্ষজ ত্বরণ। এই বিশ্লেষণে, আমরা বায়ু প্রতিরোধের প্রভাব উপেক্ষা করবো। পাথরটি সর্বোচ্চ উচ্চতায় B বিন্দুতে পৌঁছায়, যেখানে এটি তাৎক্ষণিকভাবে স্থির হয়ে তার নিম্নগামী গতি শুরু করে। কিছু সময় পরে, পাথরটি A এর নীচে h দূরত্বে পৌঁছায়, যেখানে এর দ্রুতি, পাথরটির A বিন্দুর উপরে h উচ্চতায় যে দ্রুতি ছিল তার দ্বিগুণ হয়।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Determine the speed of the stone when it reaches a height h above A.",
+              "q_bn": "পাথরটি A এর উপরে h উচ্চতায় পৌঁছালে তার দ্রুতি নির্ণয় কর।",
+              "solution": "উপরের দিককে ধনাত্মক ধরি এবং নিক্ষেপণ বিন্দু A-তে y = 0 ধরি। আদি দ্রুতি u এবং অভিকর্ষজ ত্বরণ নিচের দিকে কাজ করায় ত্বরণ a = -g। গতির সমীকরণ v^2 = u^2 + 2as থেকে y = h উচ্চতায় $v_1^2 = u^2 - 2gh$ তাই $v_1 = \\sqrt{u^2 - 2gh}$ এখানে u^2 > 2gh ধরা হয়েছে, নইলে পাথরটি h উচ্চতায় পৌঁছাতেই পারত না।",
+              "answer": "\\(v_1 = \\sqrt{u^2 - 2gh}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 2,
+              "q_en": "Find the speed of the stone when it reaches a distance h below A.",
+              "q_bn": "পাথরটি A এর নীচে h দূরত্বে পৌঁছালে তার দ্রুতি নির্ণয় কর।",
+              "solution": "A-র নীচে h দূরত্বে y = -h বসিয়ে পাই $v_2^2 = u^2 - 2g(-h) = u^2 + 2gh$ তাই $v_2 = \\sqrt{u^2 + 2gh}$ নিচে নামার সময় অভিকর্ষ পাথরটিকে ত্বরান্বিত করে বলে এই দ্রুতি ছোড়ার দ্রুতি u-এর চেয়ে বেশি।",
+              "answer": "\\(v_2 = \\sqrt{u^2 + 2gh}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "প্রশ্নের বিবরণে বলা আছে A-র নীচে h-এ দ্রুতি A-র উপরে h-এ দ্রুতির দ্বিগুণ (v_2 = 2v_1); তা থেকে u^2 = 10gh/3 পাওয়া যায়। কিন্তু (A)–(C) অংশে শুধু u, g, h-এর মাধ্যমে দ্রুতি চাওয়া হয়েছে, তাই এই অতিরিক্ত শর্তটি উত্তরে ব্যবহৃত হয়নি।"
+            },
+            {
+              "label": "C",
+              "marks": 2,
+              "q_en": "Find the maximum height h_max above A reached by the stone.",
+              "q_bn": "পাথরটি A এর উপরে সর্বোচ্চ যে উচ্চতা h_max এ উঠে তা নির্ণয় কর।",
+              "solution": "সর্বোচ্চ বিন্দু B-তে পাথরটি তাৎক্ষণিকভাবে থামে, অর্থাৎ v = 0। গতির সমীকরণে v = 0 এবং y = h_max বসিয়ে পাই $0 = u^2 - 2gh_{\\max}$ তাই $h_{\\max} = \\frac{u^2}{2g}$",
+              "answer": "\\(h_{\\max} = \\frac{u^2}{2g}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "label": "2",
+          "title_en": "Modelling Projectile Motion with Air Resistance — Dynamics",
+          "title_bn": "বায়ু প্রতিরোধ বিবেচনা করে প্রক্ষেপকের গতির মডেলিং — বলবিদ্যা",
+          "marks": 12,
+          "q_en": "In this problem, we will analyze the vertical motion of an object thrown upward while accounting for air resistance. We model air resistance as a force, F_a, acting opposite to the motion. Consider another object of mass m thrown vertically upward. As always, gravity acts downward with a force equal to the object's weight i.e. w = mg. Assume that the air is heavy and that a constant resistive force F_a acts in the direction opposite to the object's motion. In reality, the resistive force depends on the object's speed and is often proportional to the square or even the fourth power of the speed, i.e. F_a is proportional to v^2 or v^4. However, for simplicity, we assume a constant resistive force in this model. Due to air resistance, the time of ascent (t_1) is no longer equal to the time of descent (t_2). This is because, during ascent, the resistive force acts in the same direction as gravity, while during descent, it acts opposite to gravity. Similarly, the initial speed (u) at which the object is thrown does not equal the final speed (v) at which the object returns to the ground.",
+          "q_bn": "এই প্রশ্নে, আমরা বায়ু প্রতিরোধ বিবেচনা করে উপরের দিকে নিক্ষিপ্ত বস্তুর উল্লম্ব গতি বিশ্লেষণ করবো। বায়ু প্রতিরোধকে আমরা গতির বিপরীতে ক্রিয়াশীল একটি বল, F_a এর দ্বারা মডেল করবো। উল্লম্বভাবে উপরে নিক্ষিপ্ত m ভরের আরেকটি বস্তু বিবেচনা কর। সবসময়ের মতো অভিকর্ষ বল বস্তুর ওজনের সমান বলের দ্বারা নীচের দিকে কাজ করে অর্থাৎ w = mg। ধরে নাও যে বায়ু ভারী এবং একটি ধ্রুবক প্রতিরোধী বল F_a বস্তুর গতির বিপরীত দিকে কাজ করে। বাস্তবে, প্রতিরোধী বল বস্তুর গতির উপর নির্ভর করে এবং প্রায়শই গতির বর্গ বা এমনকি চতুর্থ শক্তির সমানুপাতিক, অর্থাৎ F_a গতির বর্গ বা চতুর্থ শক্তির সমানুপাতিক। তবে, সরলতার জন্য, আমরা এই মডেলে একটি ধ্রুব প্রতিরোধী বল ধরে নিবো। বায়ু প্রতিরোধের কারণে, আরোহণের সময় (t_1) আর অবতরণের সময় (t_2) সমান নয়। কারণ, আরোহণের সময়, প্রতিরোধী বল অভিকর্ষ বলের দিকেই কাজ করে, অন্যদিকে অবতরণের সময়, এটি অভিকর্ষের বিপরীতে কাজ করে। একইভাবে, বস্তুটিকে যে প্রাথমিক দ্রুতিতে নিক্ষেপ করা হয় তা চূড়ান্ত দ্রুতি (v) এর সমান নয় যা নিয়ে বস্তুটি মাটিতে ফিরে আসে।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Set up the equations of motion using Newton's second law of motion for both the upward and downward motion of the object.",
+              "q_bn": "বস্তুর ঊর্ধ্বমুখী এবং নিম্নমুখী উভয় গতির জন্য নিউটনের দ্বিতীয় গতিসূত্র ব্যবহার করে গতির সমীকরণগুলি লিখ।",
+              "solution": "বস্তুর ভর m, অভিকর্ষজ ত্বরণ g এবং ধ্রুবক প্রতিরোধী বল F_a। উপরে ওঠার সময় অভিকর্ষ এবং বাতাসের বাধা দুটোই নিচের দিকে কাজ করে। উপরের দিককে ধনাত্মক ধরলে নিউটনের দ্বিতীয় সূত্র থেকে $ma = -mg - F_a$ অর্থাৎ $a_{\\uparrow} = -\\left(g + \\frac{F_a}{m}\\right)$ নিচে নামার সময় অভিকর্ষ নিচের দিকে কাজ করে, কিন্তু বাতাসের বাধা উপরের দিকে কাজ করে। নিচের দিককে ধনাত্মক ধরলে $ma = mg - F_a$ অর্থাৎ $a_{\\downarrow} = g - \\frac{F_a}{m}$ বস্তুটি নিচে নামতে হলে F_a < mg হতে হবে, যাতে নিম্নমুখী লব্ধি বল ধনাত্মক থাকে।",
+              "answer": "\\(a_{\\uparrow} = -(g + F_a/m)\\) (উপরের দিক ধনাত্মক); \\(a_{\\downarrow} = g - F_a/m\\) (নিচের দিক ধনাত্মক)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 2,
+              "q_en": "Identify the speed (v_1) of the object at the maximum position and hence express the time of ascent (t_1) and the initial speed (u) in terms of F_a, m, g and h.",
+              "q_bn": "সর্বোচ্চ অবস্থানে বস্তুর দ্রুতি (v_1) কী তা চিন্তা করে দেখো এবং এর মান ব্যবহার করে, F_a, m, g এবং h এর মাধ্যমে আরোহণের সময় (t_1) এবং প্রাথমিক দ্রুতি (u) কে প্রকাশ কর।",
+              "fig": "olympiads-figs/bdpho-15a-national-p1s2-fig.png",
+              "solution": "সর্বোচ্চ উচ্চতায় বস্তুটি মুহূর্তের জন্য থেমে যায়, তাই সেখানে দ্রুতি $v_1 = 0$ v = u + at সমীকরণে শেষ বেগ শূন্য এবং ওঠার সময়ের মন্দন g + F_a/m বসিয়ে পাই $0 = u - \\left(g + \\frac{F_a}{m}\\right) t_1$ তাই $t_1 = \\frac{u}{g + F_a/m} = \\frac{mu}{mg + F_a}$ আবার v^2 = u^2 + 2as সমীকরণে শেষ দ্রুতি শূন্য এবং সরণ h বসিয়ে পাই $0 = u^2 - 2\\left(g + \\frac{F_a}{m}\\right)h$ তাই $u = \\sqrt{2h\\left(g + \\frac{F_a}{m}\\right)}$ এই u-এর মান t_1-এর সমীকরণে বসিয়ে পাই $t_1 = \\sqrt{\\frac{2hm}{mg + F_a}}$",
+              "answer": "\\(v_1 = 0\\); \\(u = \\sqrt{2h(g + F_a/m)}\\); \\(t_1 = \\sqrt{2hm/(mg + F_a)}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "C",
+              "marks": 2,
+              "q_en": "For the descent, the initial speed is the speed at the maximum height (v_1). The final speed is v. Find v in terms of F_a, m, g and h.",
+              "q_bn": "অবতরণের জন্য, প্রাথমিক দ্রুতি হলো সর্বোচ্চ উচ্চতায় দ্রুতি (v_1)। চূড়ান্ত দ্রুতি হলো v। F_a, m, g এবং h এর মাধ্যমে চূড়ান্ত দ্রুতি v কে প্রকাশ কর।",
+              "solution": "বস্তুটি সর্বোচ্চ বিন্দু থেকে স্থির অবস্থা থেকে যাত্রা শুরু করে h দূরত্ব নিচে নামে। নিচের দিকের ত্বরণ g - F_a/m। আদিবেগ শূন্য ধরে v^2 = u^2 + 2as সূত্র ব্যবহার করলে পাই $v^2 = 2\\left(g - \\frac{F_a}{m}\\right)h$ তাই $v = \\sqrt{2h\\left(g - \\frac{F_a}{m}\\right)}$ বায়ুর বাধার কারণে এই চূড়ান্ত দ্রুতি v ছোড়ার দ্রুতি u-এর চেয়ে কম হয়।",
+              "answer": "\\(v = \\sqrt{2h(g - F_a/m)}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "D",
+              "marks": 3,
+              "q_en": "Hence, find the ratio of the time of descent to the time of ascent i.e. t_2:t_1 in terms of F_a, m, and g.",
+              "q_bn": "উপরের ফলাফলের ভিত্তিতে অবতরণের সময় এবং আরোহণের সময় অনুপাত অর্থাৎ t_2:t_1 কে F_a, m, এবং g এর মাধ্যমে প্রকাশ কর।",
+              "solution": "ধরি নিচে নামার সময় t_2। বস্তুটি স্থির অবস্থা থেকে নামতে শুরু করে, তাই h = (1/2)a t_2^2 থেকে $h = \\frac{1}{2}\\left(g - \\frac{F_a}{m}\\right) t_2^2$ তাই $t_2 = \\sqrt{\\frac{2hm}{mg - F_a}}$ (B) অংশ থেকে $t_1 = \\sqrt{\\frac{2hm}{mg + F_a}}$ ভাগ করে পাই $\\frac{t_2}{t_1} = \\sqrt{\\frac{mg + F_a}{mg - F_a}}$ অর্থাৎ $t_2 : t_1 = \\sqrt{mg + F_a} : \\sqrt{mg - F_a}$ উপরে ওঠার সময়ের মন্দনের তুলনায় নিচে নামার সময়ের ত্বরণ কম হওয়ায় নামতে বেশি সময় লাগে, তাই অনুপাতটি 1-এর বেশি।",
+              "answer": "\\(t_2:t_1 = \\sqrt{(mg + F_a)/(mg - F_a)}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "E",
+              "marks": 3,
+              "q_en": "Check the validity of your result by putting F_a = 0 and explain your answer.",
+              "q_bn": "F_a = 0 বসিয়ে তোমার ফলাফলের বৈধতা পরীক্ষা কর এবং তোমার উত্তর ব্যাখ্যা কর।",
+              "solution": "(D)-এর অনুপাতে F_a = 0 বসালে পাই $\\frac{t_2}{t_1} = \\sqrt{\\frac{mg}{mg}} = 1$ অর্থাৎ $t_2 = t_1$ একইভাবে (B) ও (C) থেকে F_a = 0 হলে u = sqrt(2gh) এবং v = sqrt(2gh), অর্থাৎ v = u। বাতাসের বাধা না থাকলে সর্বোচ্চ বিন্দুর সাপেক্ষে গতিটি প্রতিসম হয়: একই উল্লম্ব দূরত্ব উঠতে এবং নামতে বস্তুটির সমান সময় লাগে এবং ফিরে আসার দ্রুতি ছোড়ার দ্রুতির সমান হয়। ফলাফলটি প্রত্যাশিত সীমার সাথে মিলে যায়, তাই বৈধ।",
+              "answer": "\\(F_a = 0\\) হলে \\(t_2 = t_1\\) এবং \\(v = u\\) — গতি প্রতিসম",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [1+2]."
+            }
+          ]
+        },
+        {
+          "label": "3",
+          "title_en": "Summing the Series — Bouncing Ball",
+          "title_bn": "সিরিজ সমষ্টি — লাফানো বল",
+          "marks": 24,
+          "q_en": "A ball is thrown straight upward, reaching a maximum height of h. It then falls back to ground level and bounces repeatedly. With each bounce, some energy is lost due to its partial conversion into sound and heat. As a result, the ball does not have enough energy to return to its original height. After each bounce, the ball reaches a fraction f of its previous height i.e., the new height is yf where y is the previous height. Since 0 < f < 1, the ball continues bouncing but eventually stops after a long time. It is given that for x < 1, 1 + x + x^2 + x^3 + ... = 1/(1 - x).",
+          "q_bn": "একটি বলকে সোজা উপরের দিকে ছুঁড়ে ফেলা হলে এটি সর্বোচ্চ h উচ্চতায় পৌঁছায়। তারপর এটি মাটিতে ফিরে আসে এবং বারবার লাফ দেয়। প্রতিটি লাফ বা বাউন্সে, আংশিকভাবে শব্দ এবং তাপে রূপান্তরিত হওয়ার কারণে কিছু শক্তি নষ্ট হয়। ফলস্বরূপ, বলটি তার পূর্বের উচ্চতায় ফিরে যাওয়ার জন্য এর পর্যাপ্ত শক্তি থাকে না। প্রতিটি বাউন্সের পরে, বলটি তার পূর্ববর্তী উচ্চতার একটি ভগ্নাংশ f এ পৌঁছায় অর্থাৎ, নতুন উচ্চতা হল yf যেখানে y হল পূর্ববর্তী উচ্চতা। যেহেতু 0 < f < 1, বলটি বাউন্স বা লাফ দিতে থাকবে এবং অবশেষে দীর্ঘ সময় পরে থেমে যাবে। দেওয়া আছে যে x < 1 এর জন্য 1 + x + x^2 + x^3 + ... = 1/(1 - x)।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Calculate the total path or distance traveled by the ball in up-down journey in its first bounce.",
+              "q_bn": "প্রথম বাউন্সে বলের দ্বারা ভ্রমণ করা উপর-নিচ যাত্রার মোট পথ বা দূরত্ব নির্ণয় কর।",
+              "fig": "olympiads-figs/bdpho-15a-national-p1s3-fig.png",
+              "solution": "বলটি শুরুতে h উচ্চতায় ওঠে, তারপর মাটিতে ফিরে আসে। প্রথম বাউন্সের উপর-নিচ যাত্রায় এটি h দূরত্ব উপরে ওঠে এবং h দূরত্ব নিচে নামে, তাই মোট পথ $D_1 = h + h = 2h$",
+              "answer": "\\(D_1 = 2h\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 3,
+              "q_en": "Calculate the total path or distance traveled by the ball in the second bounce, the third bounce, etc.",
+              "q_bn": "দ্বিতীয় বাউন্স, তৃতীয় বাউন্স ইত্যাদিতে বলের দ্বারা ভ্রমণ করা উপর-নিচ যাত্রার মোট পথ বা দূরত্ব নির্ণয় কর।",
+              "solution": "প্রতিটি বাউন্সের পর সর্বোচ্চ উচ্চতা আগের উচ্চতার f ভগ্নাংশ হয়, তাই ধারাবাহিক সর্বোচ্চ উচ্চতাগুলি হল h, hf, hf^2, hf^3, ... দ্বিতীয় যাত্রায় বলটি hf উচ্চতায় পৌঁছায়, তাই $D_2 = 2hf$ তৃতীয় যাত্রায় hf^2 উচ্চতায় পৌঁছায়, তাই $D_3 = 2hf^2$ সাধারণভাবে, n-তম উপর-নিচ যাত্রায় অতিক্রান্ত দূরত্ব $D_n = 2hf^{n-1}$",
+              "answer": "\\(D_2 = 2hf\\); \\(D_3 = 2hf^2\\); \\(D_n = 2hf^{n-1}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+1]."
+            },
+            {
+              "label": "C",
+              "marks": 4,
+              "q_en": "Now sum all the round-trip distances to find the total path length traveled by the ball. Although the number of terms in the series is infinite, each successive term decreases, and hence the sum will be finite.",
+              "q_bn": "এখন সম্পূর্ণ গতিকালে বল দ্বারা ভ্রমণ করা মোট পথ বা দূরত্ব বের করার জন্য সমস্ত রাউন্ড-ট্রিপ দূরত্ব যোগ কর। যদিও এই যোগের সিরিজে পদের সংখ্যা অসীম কিন্তু প্রতিটি ধারাবাহিক পদ ক্রমশ হ্রাস পায়, এবং তাই যোগফল সসীম হবে।",
+              "solution": "সমস্ত যাত্রার দূরত্ব যোগ করে মোট অতিক্রান্ত দূরত্ব পাই $D_{\\text{total}} = 2h + 2hf + 2hf^2 + \\cdots = 2h(1 + f + f^2 + \\cdots)$ 0 < f < 1 বলে প্রদত্ত গুণোত্তর ধারার সূত্র থেকে $1 + f + f^2 + \\cdots = \\frac{1}{1 - f}$ তাই $D_{\\text{total}} = \\frac{2h}{1 - f}$ পদের সংখ্যা অসীম হলেও প্রতিটি পদ আগেরটির f গুণ (f < 1) হওয়ায় ধারাটি অভিসারী হয় এবং সমষ্টি সসীম থাকে।",
+              "answer": "\\(D_{\\text{total}} = 2h/(1 - f)\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+2]."
+            },
+            {
+              "label": "D",
+              "marks": 2,
+              "q_en": "Calculate the time taken for the ball's up-and-down journey during the first bounce.",
+              "q_bn": "প্রথম বাউন্সে বলের উপর-নিচ যাত্রার সময়কাল নির্ণয় কর।",
+              "solution": "বাতাসের বাধা ছাড়া h উচ্চতায় উঠতে আদি দ্রুতি u = sqrt(2gh) লাগে। উপরে ওঠার সময় t_up = u/g, অর্থাৎ $t_{\\text{up}} = \\sqrt{\\frac{2h}{g}}$ নিচে নামতেও একই সময় লাগে, তাই প্রথম বাউন্সের উপর-নিচ যাত্রার সময় $t_1 = 2\\sqrt{\\frac{2h}{g}}$",
+              "answer": "\\(t_1 = 2\\sqrt{2h/g}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "E",
+              "marks": 2,
+              "q_en": "Calculate the time taken for the up-and-down journey in the second bounce, considering the reduced height it reaches.",
+              "q_bn": "দ্বিতীয় বাউন্সের জন্য বলটি যে হ্রাসপ্রাপ্ত উচ্চতায় পৌঁছাবে তা বিবেচনা করে উপর-নিচ যাত্রার সময়কাল নির্ণয় কর।",
+              "solution": "দ্বিতীয় যাত্রায় সর্বোচ্চ উচ্চতা hf। (D)-এর সূত্রে h-এর জায়গায় hf বসিয়ে পাই $t_2 = 2\\sqrt{\\frac{2hf}{g}} = 2\\sqrt{\\frac{2h}{g}}\\sqrt{f}$",
+              "answer": "\\(t_2 = 2\\sqrt{2h/g}\\,\\sqrt{f}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "F",
+              "marks": 4,
+              "q_en": "Determine the time taken for the up-and-down journey in the third bounce and find the factor by which the durations of the up-and-down journey in successive bounces decreases.",
+              "q_bn": "তৃতীয় বাউন্সে উপর-নিচ যাত্রার সময়কাল নির্ণয় কর এবং পরপর দুটি বাউন্সে উপর-নিচ যাত্রার সময়কাল যে সহগ দ্বারা কমে তা নির্ণয় কর।",
+              "solution": "তৃতীয় যাত্রায় সর্বোচ্চ উচ্চতা hf^2, তাই $t_3 = 2\\sqrt{\\frac{2hf^2}{g}} = 2\\sqrt{\\frac{2h}{g}}f$ পরপর দুটি যাত্রার সময়কালের অনুপাত $\\frac{t_{n+1}}{t_n} = \\sqrt{\\frac{hf^n}{hf^{n-1}}} = \\sqrt{f}$ অর্থাৎ প্রতিটি বাউন্সের যাত্রার সময়কাল আগেরটির sqrt(f) গুণ হয় — সময়কাল sqrt(f) সহগ দ্বারা কমে।",
+              "answer": "\\(t_3 = 2\\sqrt{2h/g}\\,f\\); \\(t_{n+1}/t_n = \\sqrt{f}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+2]."
+            },
+            {
+              "label": "G",
+              "marks": 3,
+              "q_en": "Sum all the durations of the up-and-down journeys in the bounces to find the total time taken before the ball effectively comes to rest.",
+              "q_bn": "বলটি কার্যকরীভাবে স্থির হওয়ার আগে মোট কত সময় লাগে তা বের করার জন্য সমস্ত বাউন্সের উপর-নিচ যাত্রার সময়কালসমূহ যোগ কর।",
+              "solution": "মোট সময় হল সব যাত্রার সময়কালের যোগফল $t_{\\text{total}} = t_1 + t_2 + t_3 + \\cdots = 2\\sqrt{\\frac{2h}{g}}\\left(1 + \\sqrt{f} + (\\sqrt{f})^2 + \\cdots\\right)$ এটি sqrt(f) সাধারণ অনুপাতবিশিষ্ট একটি গুণোত্তর ধারা এবং sqrt(f) < 1 বলে এর সমষ্টি 1/(1 - sqrt(f))। তাই $t_{\\text{total}} = \\frac{2\\sqrt{2h/g}}{1 - \\sqrt{f}}$",
+              "answer": "\\(t_{\\text{total}} = 2\\sqrt{2h/g}/(1 - \\sqrt{f})\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "H",
+              "marks": 4,
+              "q_en": "Calculate the average speed of the bouncing ball over the entire bouncing motion. What average speed should you get if the fraction f is zero i.e. the ball always bounces back to the same height? Explain and justify your result.",
+              "q_bn": "সমগ্র বাউন্সিং গতির জন্য বাউন্সিং বলের গড় দ্রুতি নির্ণয় কর। যদি f ভগ্নাংশটি শূন্য হয় অর্থাৎ বলটি সর্বদা একই উচ্চতায় ফিরে আসে, তাহলে কত গড় দ্রুতি হবে? তোমার উত্তর ব্যাখ্যা কর এবং এর পক্ষে যুক্তি দাও।",
+              "solution": "গড় দ্রুতি হল মোট দূরত্ব ভাগ মোট সময়: $v_{\\text{avg}} = \\frac{D_{\\text{total}}}{t_{\\text{total}}} = \\frac{2h/(1 - f)}{2\\sqrt{2h/g}/(1 - \\sqrt{f})}$ 1 - f = (1 - sqrt(f))(1 + sqrt(f)) ব্যবহার করে কাটাকাটি করলে পাই $v_{\\text{avg}} = \\frac{\\sqrt{gh/2}}{1 + \\sqrt{f}}$ বিশেষ ক্ষেত্র f = 0: বলটি মাটিতে পড়ার পর আর লাফ দেয় না, অর্থাৎ কেবল প্রথমবার উপর-নিচ যাত্রাটিই সম্পন্ন করে। মোট দূরত্ব 2h এবং মোট সময় 2 sqrt(2h/g), তাই $v_{\\text{avg}} = \\frac{2h}{2\\sqrt{2h/g}} = \\sqrt{\\frac{gh}{2}}$ এটি সংশোধিত সাধারণ সূত্রে f = 0 বসিয়ে পাওয়া মানের সাথে পুরোপুরি মিলে যায়।",
+              "answer": "\\(v_{\\text{avg}} = \\sqrt{gh/2}/(1 + \\sqrt{f})\\); \\(f = 0\\) হলে \\(v_{\\text{avg}} = \\sqrt{gh/2}\\)",
+              "verifiedAgainstSolution": false,
+              "notes": "DISAGREEMENT with the official solution: the official solution gives the general average speed as sqrt(2gh)/(1 + sqrt(f)), which is twice too large. Check with numbers: h = 10 m, g = 10 m/s^2, f = 0.25 gives D_total = 26.67 m and t_total = 5.66 s, so v_avg = 4.71 m/s, matching sqrt(gh/2)/(1 + sqrt(f)) = 7.07/1.5, not the official 9.43 m/s. The official special-case value sqrt(gh/2) is correct under the literal f = 0 reading, but its claim that it matches the general formula is wrong: it matches the official (wrong) general formula only when f = 1 is substituted, because of the factor-2 error. Also the question wording itself is self-contradictory: f = 0 means no rebound at all, while 'always bounces back to the same height' means f = 1. Under the f = 1 reading the limiting average speed is sqrt(gh/2)/2. Printed marks [2+2]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title_en": "Power and Utility of Dimensional Analysis",
+      "title_bn": "মাত্রিক বিশ্লেষণের ক্ষমতা এবং উপযোগিতা",
+      "marks": 20,
+      "q_en": "The power and utility of dimensional analysis — building the fundamental Planck scales from h, c and G, and finding how a pulsating star's frequency depends on its size.",
+      "q_bn": "মাত্রিক বিশ্লেষণের ক্ষমতা এবং উপযোগিতা — h, c এবং G থেকে মৌলিক প্ল্যাঙ্ক স্কেল গঠন এবং একটি স্পন্দনশীল নক্ষত্রের কম্পাঙ্ক তার আকারের উপর কীভাবে নির্ভর করে তা নির্ণয়।",
+      "sections": [
+        {
+          "label": "4",
+          "title_en": "Fundamental Mass, Length, and Time Scales",
+          "title_bn": "মৌলিক ভর, দৈর্ঘ্য এবং সময় স্কেল",
+          "marks": 10,
+          "q_en": "All physical quantities can be expressed in terms of one or more (i.e. in a combination) of the seven fundamental dimensions: length [L], mass [M], electric current [I], time [T], luminous intensity [C], amount of substance [N], and temperature [theta]. For example, the dimensions of speed or velocity are: [c] = [v] = [x/t] = [L/T]. Similarly, the dimensions of force are: [F] = [ma] = [mv/t] = [MLT^-2], etc. The dimensions of Planck's constant are: [h] = [mvr] = [MLT^-1 L] = [ML^2 T^-1]. The dimensions of the universal constant of gravitation can be determined from Newton's law of universal gravitation i.e. F = G m_1 m_2 / d^2. Every equation of physics must be dimensionally consistent in the sense that (a) all terms being added must have the same dimensions, and (b) the dimensions of the quantities on both sides of an equation must match.",
+          "q_bn": "সকল ভৌত রাশিকে সাতটি মৌলিক মাত্রার একটির বা একাধিক (অর্থাৎ সংমিশ্রণ) এর দ্বারা প্রকাশ করা যেতে পারে যেগুলো হলো: দৈর্ঘ্য [L], ভর [M], বৈদ্যুতিক প্রবাহ [I], সময় [T], আলোক ঔজ্জ্বল্য [C], পদার্থের পরিমাণ [N], এবং তাপমাত্রা [θ]। উদাহরণস্বরূপ, দ্রুতি বা বেগের মাত্রা হল: [c] = [v] = [x/t] = [L/T]। একইভাবে, বলের মাত্রা হল: [F] = [ma] = [mv/t] = [MLT^-2], ইত্যাদি। প্ল্যাঙ্কের ধ্রুবকের মাত্রা হল: [h] = [mvr] = [MLT^-1 L] = [ML^2 T^-1]। সার্বজনীন মহাকর্ষীয় ধ্রুবকের মাত্রা নিউটনের সার্বজনীন মহাকর্ষের সূত্র অর্থাৎ F = G m_1 m_2 / d^2 থেকে নির্ধারণ করা যেতে পারে। পদার্থবিদ্যার প্রতিটি সমীকরণ মাত্রিকভাবে সামঞ্জস্যপূর্ণ হতে হবে এই অর্থে যে (ক) যোগ করা সমস্ত পদের মাত্রা একই হতে হবে এবং (খ) সমীকরণের উভয় রাশিসমূহের পরিমাণের মাত্রা অবশ্যই মিলতে হবে।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 4,
+              "q_en": "Use Planck's constant (h), the speed of light in vacuum (c) and the universal gravitational constant (G) as the fundamental quantities. Express a mass scale, called Planck's mass M_P, in terms of h, c and G using dimensional analysis.",
+              "q_bn": "মৌলিক রাশি হিসেবে প্ল্যাঙ্কের ধ্রুবক (h), শূন্যস্থানে আলোর গতি (c) এবং সার্বজনীন মহাকর্ষীয় ধ্রুবক (G) ব্যবহার কর। মাত্রিক বিশ্লেষণ ব্যবহার করে প্ল্যাঙ্কের ভর M_P নামক একটি ভর স্কেলকে h, c এবং G এর মাধ্যমে প্রকাশ কর।",
+              "solution": "প্রয়োজনীয় মাত্রাগুলি হল $[h] = ML^2T^{-1}, \\quad [c] = LT^{-1}, \\quad [G] = M^{-1}L^3T^{-2}$ যেখানে [G] পাওয়া যায় F = G m_1 m_2 / d^2 থেকে। ধরি প্ল্যাঙ্কের ভর $M_P = h^a c^b G^d$ উভয় পক্ষের মাত্রা সমান ধরে পাই $[M] = (ML^2T^{-1})^a (LT^{-1})^b (M^{-1}L^3T^{-2})^d = M^{a-d} L^{2a+b+3d} T^{-a-b-2d}$ M, L, T-এর ঘাত সমান ধরে তিনটি সমীকরণ পাই: $a - d = 1, \\quad 2a + b + 3d = 0, \\quad -a - b - 2d = 0$ তৃতীয় সমীকরণ থেকে b = -a - 2d। এটি দ্বিতীয় সমীকরণে বসিয়ে পাই 2a - a - 2d + 3d = 0, অর্থাৎ a + d = 0, তাই a = -d। এখন a - d = 1 থেকে -2d = 1, অর্থাৎ $d = -\\frac{1}{2}, \\quad a = \\frac{1}{2}, \\quad b = \\frac{1}{2}$ তাই $M_P = h^{1/2} c^{1/2} G^{-1/2} = \\sqrt{\\frac{hc}{G}}$",
+              "answer": "\\(M_P = \\sqrt{hc/G}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [3+1]. প্রশ্নপত্রে h (প্ল্যাঙ্কের ধ্রুবক) ব্যবহৃত হয়েছে, h-bar নয়; তাই ফলাফল h-এর মাধ্যমে দেওয়া হয়েছে।"
+            },
+            {
+              "label": "B",
+              "marks": 3,
+              "q_en": "Now using the dimensions of Planck's constant h and that of the speed of light in a vacuum c, express a length scale, known as Planck length L_P in terms of in terms of h, c and G.",
+              "q_bn": "এখন প্ল্যাঙ্কের ধ্রুবক h এবং শূন্যস্থানে আলোর দ্রুতি c এর মাত্রা ব্যবহার করে, প্ল্যাঙ্ক দৈর্ঘ্য L_P নামে পরিচিত একটি দৈর্ঘ্য স্কেলকে h, c এবং G এর মাধ্যমে প্রকাশ কর।",
+              "solution": "ধরি $L_P = h^a c^b G^d$ এখানে প্রয়োজনীয় মাত্রা হল M^0 L^1 T^0, তাই ঘাত সমান ধরে পাই: $a - d = 0, \\quad 2a + b + 3d = 1, \\quad -a - b - 2d = 0$ প্রথম সমীকরণ থেকে a = d। তৃতীয় সমীকরণ থেকে b = -a - 2d = -3d। দ্বিতীয় সমীকরণে মান বসিয়ে পাই 2d - 3d + 3d = 1, অর্থাৎ 2d = 1। তাই $d = a = \\frac{1}{2}, \\quad b = -\\frac{3}{2}$ সুতরাং $L_P = h^{1/2} c^{-3/2} G^{1/2} = \\sqrt{\\frac{hG}{c^3}}$",
+              "answer": "\\(L_P = \\sqrt{hG/c^3}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "প্রশ্নপত্রের ইংরেজি বাক্যে 'in terms of' দুবার ছাপা হয়েছে; যেমন ছাপা তেমনই রাখা হয়েছে।"
+            },
+            {
+              "label": "C",
+              "marks": 3,
+              "q_en": "Now using dimensional analysis express a time scale, called Planck time T_P in terms of h, c and G.",
+              "q_bn": "এখন মাত্রিক বিশ্লেষণ ব্যবহার করে প্ল্যাঙ্ক সময় T_P নামে পরিচিত একটি সময় স্কেলকে h, c এবং G এর মাধ্যমে প্রকাশ কর।",
+              "solution": "একইভাবে ধরি $T_P = h^a c^b G^d$ প্রয়োজনীয় মাত্রা হল M^0 L^0 T^1, তাই ঘাত সমান ধরে পাই: $a - d = 0, \\quad 2a + b + 3d = 0, \\quad -a - b - 2d = 1$ যেহেতু a = d, দ্বিতীয় সমীকরণ থেকে পাই b = -5d। তৃতীয় সমীকরণে মান বসালে -d + 5d - 2d = 1, অর্থাৎ 2d = 1। তাই $a = d = \\frac{1}{2}, \\quad b = -\\frac{5}{2}$ সুতরাং $T_P = h^{1/2} c^{-5/2} G^{1/2} = \\sqrt{\\frac{hG}{c^5}}$ লক্ষ কর যে T_P = L_P / c, যা আলোর গতিতে প্ল্যাঙ্ক দৈর্ঘ্য অতিক্রম করতে যে সময় লাগে তার সাথে সামঞ্জস্যপূর্ণ।",
+              "answer": "\\(T_P = \\sqrt{hG/c^5}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "label": "5",
+          "title_en": "Vibrating Stars",
+          "title_bn": "স্পন্দনশীল নক্ষত্র",
+          "marks": 10,
+          "q_en": "Certain stars pulsate periodically, changing their radius, temperature, and luminosity with a fixed period T of their own. A class of such pulsating stars, known as Cepheid variables, is used to measure the distances to the galaxies in which they reside. Consider a vibrating star with an oscillation frequency nu. Let R be its radius, rho its mass density, and G Newton's universal gravitational constant. Assume that the frequency nu depends on R, rho and G satisfying the dimensional relation: nu is proportional to R^a rho^b G^c or equivalently, nu = k R^a rho^b G^c, where k is a dimensionless proportionality constant.",
+          "q_bn": "কিছু নক্ষত্র তাদের কোনো নির্দিষ্ট সময়কাল T তে পর্যায়ক্রমে স্পন্দিত হয়। এতে তাদের ব্যাসার্ধ, তাপমাত্রা এবং উজ্জ্বলতার পর্যাবৃত্ত পরিবর্তন ঘটে। এই ধরনের স্পন্দিত নক্ষত্রের একটি শ্রেণী হলো সেফিড ভেরিয়েবল যাদের দ্বারা তারা যে ছায়াপথগুলিতে বাস করে তাদের দূরত্ব পরিমাপ করা যায়। একটি স্পন্দনশীল নক্ষত্র বিবেচনা কর যার দোলন কম্পাঙ্ক হলো ν। ধরা যাক R হল এর ব্যাসার্ধ, ρ এর ভর ঘনত্ব এবং G নিউটনের সার্বজনীন মহাকর্ষীয় ধ্রুবক। ধরে নাও যে কম্পাঙ্ক ν, R, ρ এবং G এর উপর এমনভাবে নির্ভর করে যে এরা একটি মাত্রিক সম্পর্ক মেনে চলে: ν, R^a ρ^b G^c-এর সমানুপাতিক অথবা এর সমতুল্য, ν = k R^a ρ^b G^c, যেখানে k হল একটি মাত্রাবিহীন আনুপাতিক ধ্রুবক।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Express the dimensions of the pulsation frequency nu in terms of the fundamental dimensions [M], [L] and [T].",
+              "q_bn": "মৌলিক মাত্রা [M], [L] এবং [T] এর মাধ্যমে স্পন্দন কম্পাঙ্ক ν এর মাত্রা প্রকাশ কর।",
+              "solution": "কম্পাঙ্ক হল একক সময়ে সম্পন্ন দোলনের সংখ্যা। দোলনের সংখ্যা মাত্রাবিহীন, তাই কম্পাঙ্কের মাত্রা সময়ের মাত্রার বিপরীত: $[\\nu] = T^{-1} = M^0 L^0 T^{-1}$",
+              "answer": "\\([\\nu] = T^{-1}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 5,
+              "q_en": "Now write the dimensions of R, rho and G in terms of the fundamental dimensions [M], [L] and [T] and equate the powers of [M], [L] and [T] from both sides to obtain a system of three linear equations in a, b, and c.",
+              "q_bn": "এখন মৌলিক মাত্রা [M], [L] এবং [T] এর মাধ্যমে R, ρ এবং G এর মাত্রা লিখ এবং উভয় দিক থেকে [M], [L] এবং [T] এর ঘাত সমান ধরে a, b, এবং c তে তিনটি রৈখিক সমীকরণের একটি সিস্টেম বা ব্যবস্থা বের কর।",
+              "solution": "চলকগুলির মাত্রা হল $[R] = L, \\quad [\\rho] = ML^{-3}, \\quad [G] = M^{-1}L^3T^{-2}$ মাত্রিক সম্পর্কে বসিয়ে পাই $T^{-1} = L^a (ML^{-3})^b (M^{-1}L^3T^{-2})^c = M^{b-c} L^{a-3b+3c} T^{-2c}$ উভয় পক্ষে [M], [L] এবং [T]-এর ঘাত সমান ধরে তিনটি রৈখিক সমীকরণ পাই। ভরের ঘাত: $b - c = 0$ দৈর্ঘ্যের ঘাত: $a - 3b + 3c = 0$ সময়ের ঘাত: $-2c = -1$",
+              "answer": "\\(b - c = 0\\); \\(a - 3b + 3c = 0\\); \\(-2c = -1\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+3]."
+            },
+            {
+              "label": "C",
+              "marks": 3,
+              "q_en": "Solve the three equations to determine how the frequency nu depends on R.",
+              "q_bn": "কম্পাঙ্ক ν কীভাবে R এর উপর নির্ভর করে তা নির্ধারণ করতে এই তিনটি সমীকরণ সমাধান কর।",
+              "solution": "সময়ের সমীকরণ থেকে পাই $c = \\frac{1}{2}$ ভরের সমীকরণ থেকে পাই $b = c = \\frac{1}{2}$ দৈর্ঘ্যের সমীকরণে মান বসিয়ে পাই $a - 3\\left(\\frac{1}{2}\\right) + 3\\left(\\frac{1}{2}\\right) = 0$ তাই $a = 0$ অতএব $\\nu = k R^0 \\rho^{1/2} G^{1/2} = k\\sqrt{G\\rho}$ এই মাত্রিক মডেল অনুসারে কম্পাঙ্ক নক্ষত্রের ব্যাসার্ধের ওপর নির্ভর করে না; কম্পাঙ্ক নক্ষত্রের ঘনত্বের বর্গমূলের সমানুপাতিক।",
+              "answer": "\\(\\nu = k\\sqrt{G\\rho}\\), \\(R\\)-এর উপর নির্ভরশীল নয়",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title_en": "Thermal Conductivity — Heat Current",
+      "title_bn": "তাপ পরিবাহিতা — তাপ প্রবাহমাত্রা",
+      "marks": 18,
+      "q_en": "Thermal conductivity and heat current — energy conservation at a three-rod junction, and thermal resistance in series and parallel.",
+      "q_bn": "তাপ পরিবাহিতা ও তাপ প্রবাহমাত্রা — তিন দণ্ডের সংযোগস্থলে শক্তির সংরক্ষণ, এবং শ্রেণি ও সমান্তরাল সমবায়ে তাপীয় প্রতিরোধ।",
+      "fig": "olympiads-figs/bdpho-15a-national-p3-fig.png",
+      "sections": [
+        {
+          "label": "6",
+          "title_en": "Thermal Conductivity — Heat Currents — Energy Conservation",
+          "title_bn": "তাপ পরিবাহিতা — তাপ প্রবাহমাত্রা — শক্তি সংরক্ষণ",
+          "marks": 8,
+          "q_en": "The thermal conductivity (kappa) of a material is a measure of its ability to transfer thermal energy. Consider a solid material placed between two thermal baths (objects that maintain constant temperatures) at different temperatures T_1 and T_2. Let, Q = the amount of heat (thermal energy) flowing per unit time per unit area through the material between two parallel faces. The temperature difference between these faces be Delta T = T_2 - T_1 with T_2 > T_1. Thus, Q represents the heat flux. In many materials, the heat flux Q is observed to be directly proportional to the temperature difference Delta T = T_2 - T_1 and inversely proportional to the separation distance between two faces l, i.e. Q is proportional to Delta T / l or Q = -kappa Delta T / l. The constant of proportionality kappa is called the thermal conductivity of the material. Consider three rods of identical dimensions (same cross-sectional areas) but with different thermal conductivities: 3K, 2K and K, respectively. These rods are arranged as shown in the figure, with their ends maintained at 100 degrees C, 50 degrees C, and 0 degrees C, respectively. Heat flows from the higher-temperature endpoints toward the junction and toward the lower-temperature endpoints from the junction (as shown in the figure). Since heat flows to and from the junction, its temperature changes. At equilibrium, the junction reaches a steady or equilibrium temperature theta. The total heat energy flowing into the junction equals the total heat energy flowing out. This follows from the principle of energy conservation.",
+          "q_bn": "একটি পদার্থের তাপ পরিবাহিতা (κ) হল তাপ শক্তি স্থানান্তর করার ক্ষমতার একটি পরিমাপ। দুটি তাপ আধার (স্থির তাপমাত্রা বজায় রাখে এমন বস্তু) এর মধ্যে T_1 এবং T_2 ভিন্ন তাপমাত্রায় স্থাপন করা একটি কঠিন পদার্থ বিবেচনা কর। ধর, Q = দুটি সমান্তরাল তলের মধ্যবর্তী পদার্থের মধ্য দিয়ে প্রতি একক সময়ে প্রতি একক ক্ষেত্রফলের মধ্য দিয়ে প্রবাহিত তাপ (বা তাপীয় শক্তি) এর পরিমাণ। এই তলদ্বয়ের মধ্যে তাপমাত্রার পার্থক্য হল ΔT = T_2 − T_1 যেখানে T_2 > T_1। সুতরাং, Q তাপ ফ্লাক্স প্রকাশ করে। অনেক পদার্থে, তাপ ফ্লাক্স Q তাপমাত্রার পার্থক্য ΔT = T_2 − T_1 এর সাথে সরাসরি সমানুপাতিক এবং দুটি সমান্তরাল তলের মধ্যবর্তী দূরত্ব, l এর ব্যস্তানুপাতিক, অর্থাৎ Q, ΔT/l-এর সমানুপাতিক বা Q = −κ ΔT/l। আনুপাতিকতার ধ্রুবক κ কে পদার্থের তাপীয় পরিবাহিতা বা তাপ পরিবাহিতা বলা হয়। অভিন্ন মাত্রাবিশিষ্ট (সেহেতু একই প্রস্থচ্ছেদের ক্ষেত্রফলবিশিষ্ট) কিন্তু ভিন্ন ভিন্ন তাপ পরিবাহিতা, যথাক্রমে 3K, 2K এবং K, সম্পন্ন তিনটি দণ্ড বিবেচনা কর। এই দণ্ডগুলি চিত্রে দেখানো ভাবে সাজানো হয়েছে, এবং তাদের মুক্তপ্রান্ত বা শেষ-বিন্দুগুলি যথাক্রমে 100°C, 50°C এবং 0°C তাপমাত্রায় রাখা হয়েছে। উচ্চ-তাপমাত্রার শেষবিন্দু থেকে সংযোগস্থলের দিকে তাপ প্রবাহিত হয় এবং সংযোগস্থল থেকে নিম্ন-তাপমাত্রার অপর শেষবিন্দুর দিকে প্রবাহিত হয় (চিত্রে প্রদর্শিত)। যেহেতু তাপ সংযোগস্থলের দিকে এবং সেখান থেকে প্রান্তের দিকে প্রবাহিত হয়, তাই সংযোগস্থলের তাপমাত্রা পরিবর্তিত হয়। সাম্যাবস্থায় সংযোগস্থলটি একটি স্থির বা সুস্থিত তাপমাত্রা θ তে পৌঁছায়। সংযোগস্থলের দিকে প্রবাহিত মোট তাপশক্তি বহির্গত মোট তাপশক্তির সমান। এটি শক্তি সংরক্ষণের নীতি থেকে পাওয়া যায়।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Define three heat currents: H_1, H_2, and H_3 for heat flow through the three arms. Heat current (H) is found by multiplying the heat flux with the cross-sectional area A, which is the same for all arms: H = AQ. Set up an equation of continuity in terms of the three heat currents H_1, H_2, and H_3 ensuring continuity of heat flow at the junction.",
+              "q_bn": "তিনটি বাহুর মধ্য দিয়ে তাপ প্রবাহের জন্য তিনটি তাপ প্রবাহমাত্রা: H_1, H_2, এবং H_3 কে সংজ্ঞায়িত কর। তাপ ফ্লাক্সকে, ক্ষেত্রফলের প্রস্থচ্ছেদ A (এখানে সকল বাহুর জন্য একই) দিয়ে গুণ করলে তাপ প্রবাহমাত্রা (H) পাওয়া যায়: H = AQ। সংযোগস্থলে তাপ প্রবাহের ধারাবাহিকতা নিশ্চিত করে তিনটি তাপ প্রবাহ H_1, H_2, এবং H_3 এর দ্বারা সিদ্ধ অবিচ্ছিন্নতার সমীকরণ লিখ।",
+              "solution": "তাপ প্রবাহমাত্রা H হল তাপ ফ্লাক্স Q-কে প্রস্থচ্ছেদের ক্ষেত্রফল A দিয়ে গুণ করলে পাওয়া যায়: $H = AQ$ সংযোগস্থলে তাপ জমা হয় না, তাই শক্তির সংরক্ষণ থেকে আগত তাপ প্রবাহমাত্রা নির্গত তাপ প্রবাহমাত্রার সমান হতে হবে। 100°C বাহু থেকে তাপ সংযোগস্থলে ঢোকে (H_1) এবং 50°C ও 0°C বাহুর দিকে তাপ বেরিয়ে যায় (H_2 ও H_3), তাই ধারাবাহিকতার সমীকরণ হল $H_1 = H_2 + H_3$",
+              "answer": "\\(H_1 = H_2 + H_3\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 3,
+              "q_en": "Now relate the heat currents H_1, H_2, and H_3 to their respective heat fluxes. Express them in terms of the temperature differences between the junction and the endpoints, using the respective thermal conductivities.",
+              "q_bn": "এখন তাপ প্রবাহমাত্রা H_1, H_2, এবং H_3 এর সাথে নিজ নিজ তাপ ফ্লাক্স এর সম্পর্ক লিখ। সংশ্লিষ্ট তাপ পরিবাহিতা ব্যবহার করে সংযোগস্থল এবং শেষ বিন্দুর মধ্যে তাপমাত্রার পার্থক্যের সাপেক্ষে প্রবাহমাত্রা H_1, H_2, এবং H_3 কে প্রকাশ কর।",
+              "solution": "ফুরিয়ের সূত্র থেকে একটি দণ্ডের মধ্য দিয়ে তাপ প্রবাহমাত্রার মান $H = \\frac{\\kappa A|\\Delta T|}{l}$ 100°C তাপাধার থেকে সংযোগস্থলে প্রবেশ করা তাপ প্রবাহমাত্রা $H_1 = \\frac{3KA}{l}(100 - \\theta)$ সাম্যাবস্থার তাপমাত্রা 50°C-এর চেয়ে বেশি ধরে নিলে সংযোগস্থল থেকে বাকি দুটি তাপাধারের দিকে তাপ প্রবাহিত হয়: $H_2 = \\frac{2KA}{l}(\\theta - 50), \\quad H_3 = \\frac{KA}{l}\\theta$ মানগুলি অবিচ্ছিন্নতার সমীকরণে বসিয়ে পাই $\\frac{3KA}{l}(100 - \\theta) = \\frac{2KA}{l}(\\theta - 50) + \\frac{KA}{l}\\theta$ উভয় পক্ষ থেকে সাধারণ উৎপাদক KA/l বাদ দিলে পাই $3(100 - \\theta) = 2(\\theta - 50) + \\theta$",
+              "answer": "\\(H_1 = 3KA(100-\\theta)/l\\); \\(H_2 = 2KA(\\theta-50)/l\\); \\(H_3 = KA\\theta/l\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "C",
+              "marks": 3,
+              "q_en": "Find the equilibrium temperature theta of the junction.",
+              "q_bn": "সংযোগস্থলের সাম্যাবস্থার তাপমাত্রা θ নির্ণয় কর।",
+              "solution": "সমীকরণটি ভেঙে লিখলে 300 - 3θ = 2θ - 100 + θ, অর্থাৎ $400 = 6\\theta$ তাই $\\theta = \\frac{200}{3}^{\\circ}\\text{C} \\approx 66.7^{\\circ}\\text{C}$ এই মানটি 50°C অপেক্ষা বেশি, যা নিশ্চিত করে যে আমাদের অনুমান অনুযায়ী সংযোগস্থল থেকে 50°C এবং 0°C উভয় দণ্ডের দিকেই তাপ প্রবাহিত হয়।",
+              "answer": "\\(\\theta = \\frac{200}{3}^{\\circ}\\text{C} \\approx 66.7^{\\circ}\\text{C}\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "label": "7",
+          "title_en": "Thermal Current — Thermal Resistivity",
+          "title_bn": "তাপ প্রবাহমাত্রা — তাপীয় প্রতিরোধ",
+          "marks": 10,
+          "q_en": "In insulating solid materials, heat transfer occurs through vibrations passed from one atom to its neighboring atoms. This process can be understood as the movement of phonons, which are quantized lattice vibrations. A lattice is a regular arrangement of atoms in a material. Phonons interact and scatter, affecting the material's thermal conductivity. In contrast, in metals, where free electrons are present, heat conduction primarily occurs through the movement of electrons. These electrons carry thermal energy: when they gain energy, they move to higher energy states and transfer heat by colliding with other electrons and atoms. This mechanism is significantly more efficient than phonon-based conduction, making metals excellent heat conductors. Although heat itself is not a physical flow of material particles like in fluid motion, its transport can be described as an energy current carried by phonons and free electrons. An important concept in heat conduction, analogous to electrical resistance in electrical circuits, is thermal resistance, R. Thermal resistance quantifies a material's ability to resist heat flow. It is defined as the temperature difference across a material per unit of heat flow rate or heat current H: R = Delta T / H. If heat can flow through multiple parallel paths, the effective thermal resistance decreases. On the other hand, if two thermal conductors with different thermal resistances are connected in series, the total resistance increases. This behavior is analogous to electrical resistance: parallel resistances reduce overall resistance, while series resistances increase it. Consider two rods of identical dimensions but with thermal conductivities in the ratio 1:2. These rods are arranged between two heat reservoirs with the same temperature difference (Delta T) in two different configurations, A and B. The rates of heat flow i.e. heat currents in A and B are H_A and H_B, respectively.",
+          "q_bn": "কোনো অন্তরক কঠিন পদার্থে এক পরমাণু থেকে তার পার্শ্ববর্তী পরমাণুতে কম্পনের প্রবাহের মাধ্যমে তাপের স্থানান্তর ঘটে। এই প্রক্রিয়াটিকে ল্যাটিস স্পন্দনের কোয়ান্টাম অর্থাৎ ফোননের প্রবাহের মাধ্যমে ব্যাখ্যা করা যায়। ল্যাটিস হলো পদার্থে পরমাণুসমূহের নিয়মিত সজ্জা। ফোননগুলি মিথস্ক্রিয়া করে এবং বিক্ষিপ্ত হয়, যার ফলে পদার্থের তাপ পরিবাহিতা প্রভাবিত হয়। অন্যদিকে ধাতুসমূহে, যেখানে মুক্ত ইলেকট্রন উপস্থিত থাকে, তাপ মূলত ইলেকট্রনের প্রবাহের মাধ্যমে পরিবাহিত হয়। এই ইলেকট্রনগুলি তাপীয় শক্তি বহন করে: যখন তারা শক্তি অর্জন করে, তখন তারা উচ্চতর শক্তি অবস্থায় চলে যায় এবং অন্যান্য ইলেকট্রন এবং পরমাণুর সাথে সংঘর্ষের মাধ্যমে তাপ স্থানান্তর করে। এই প্রক্রিয়াটি ফোনন-ভিত্তিক পরিবাহিতার তুলনায় উল্লেখযোগ্যভাবে বেশি কার্যকরী, যা ধাতুগুলিকে চমৎকার তাপ পরিবাহকে পরিণত করে। যদিও তাপ নিজেই তরলের গতির মতো পদার্থের কণার একটি ভৌত প্রবাহ নয়, এর পরিবহনকে ফোনন এবং মুক্ত ইলেকট্রন দ্বারা বাহিত শক্তি প্রবাহ হিসাবে বর্ণনা করা যেতে পারে। তাপ পরিবহণের একটি গুরুত্বপূর্ণ ধারণা হল তাপীয় প্রতিরোধ, যা বৈদ্যুতিক সার্কিটে বৈদ্যুতিক প্রতিরোধ বা রোধের অনুরূপ। তাপীয় প্রতিরোধ একটি পদার্থের মধ্যে দিয়ে চলমান তাপ প্রবাহকে প্রতিরোধ করার বা বাধা দেওয়ার ক্ষমতা পরিমাপ করে। এর সংজ্ঞা আমরা প্রতি একক তাপ প্রবাহমাত্রার জন্য একটি পদার্থের দুই দিকের তাপমাত্রার পার্থক্যের দ্বারা দিতে পারি: R = ΔT/H। যদি তাপ একাধিক সমান্তরাল পথ দিয়ে প্রবাহিত হতে পারে, তাহলে কার্যকর তাপীয় প্রতিরোধ হ্রাস পায়। অন্যদিকে, যদি বিভিন্ন তাপীয় প্রতিরোধ সম্পন্ন দুটি তাপ পরিবাহী শ্রেণি বা সিরিজে সংযুক্ত থাকে, তাহলে মোট তাপীয় প্রতিরোধ বৃদ্ধি পায়। এই আচরণটি বৈদ্যুতিক প্রতিরোধের অনুরূপ: সমান্তরাল সংযোগ সামগ্রিক প্রতিরোধ হ্রাস করে, এবং সিরিজ বা শ্রেণি সংযোগ সামগ্রিক প্রতিরোধ বৃদ্ধি করে। পদার্থের তাপ পরিবাহিতার ১:২ অনুপাতবিশিষ্ট এবং অভিন্ন মাত্রার দুটি দণ্ড বিবেচনা কর। এই দণ্ডগুলি দুটি ভিন্ন বিন্যাসে একই তাপমাত্রার পার্থক্য (ΔT) বিশিষ্ট দুটি তাপ আধার A এবং B এর মধ্যে সাজানো হয়েছে। A এবং B তে তাপ শক্তি প্রবাহের হার অর্থাৎ তাপ প্রবাহমাত্রা হলো যথাক্রমে H_A এবং H_B।",
+          "parts": [
+            {
+              "label": "A",
+              "marks": 2,
+              "q_en": "Note that the temperature difference between the two reservoirs is the same. Using this, set up a relationship between the two thermal currents H_A and H_B and corresponding effective thermal resistances, R_A and R_B.",
+              "q_bn": "লক্ষ্য কর যে দুটি তাপাধারের মধ্যে তাপমাত্রার পার্থক্য একই। এটি ব্যবহার করে, H_A এবং H_B দুটি তাপীয় প্রবাহমাত্রা এবং সংশ্লিষ্ট কার্যকর তাপীয় প্রতিরোধ, R_A এবং R_B এর মধ্যে একটি সম্পর্ক স্থাপন কর।",
+              "fig": "olympiads-figs/bdpho-15a-national-p3s7-fig.png",
+              "solution": "একটি দণ্ডের তাপীয় রোধের সংজ্ঞা থেকে $R_{\\text{th}} = \\frac{\\Delta T}{H} = \\frac{l}{\\kappa A}$ K পরিবাহিতার দণ্ডের রোধ r = l/(KA) ধরলে 2K দণ্ডের রোধ r/2। উভয় বিন্যাসেই তাপাধার দুটির তাপমাত্রার পার্থক্য ΔT একই। সংজ্ঞানুসারে $H_A = \\frac{\\Delta T}{R_A}, \\quad H_B = \\frac{\\Delta T}{R_B}$ ভাগ করে পাই $\\frac{H_A}{H_B} = \\frac{R_B}{R_A}$",
+              "answer": "\\(H_A/H_B = R_B/R_A\\)",
+              "verifiedAgainstSolution": true,
+              "notes": ""
+            },
+            {
+              "label": "B",
+              "marks": 4,
+              "q_en": "Now, in analogy with the electric current flow, find out the effective thermal resistance of the two channels, i.e. find R_A and R_B.",
+              "q_bn": "এখন, বৈদ্যুতিক প্রবাহের সাথে সাদৃশ্য রেখে, দুটি চ্যানেলের কার্যকর তাপীয় প্রতিরোধ অর্থাৎ R_A এবং R_B নির্ণয় কর।",
+              "solution": "চিত্রানুযায়ী বিন্যাস A হল শ্রেণি সমবায় এবং বিন্যাস B হল সমান্তরাল সমবায়। বিন্যাস A: শ্রেণি সমবায়ে তাপীয় রোধগুলি সরাসরি যোগ হয়: $R_A = R_1 + R_2 = r + \\frac{r}{2} = \\frac{3r}{2} = \\frac{3l}{2KA}$ বিন্যাস B: সমান্তরাল সমবায়ে তাপীয় রোধগুলির ক্ষেত্রে $\\frac{1}{R_B} = \\frac{1}{R_1} + \\frac{1}{R_2} = \\frac{1}{r} + \\frac{2}{r} = \\frac{3}{r}$ তাই $R_B = \\frac{r}{3} = \\frac{l}{3KA}$",
+              "answer": "\\(R_A = 3l/(2KA)\\); \\(R_B = l/(3KA)\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+2]."
+            },
+            {
+              "label": "C",
+              "marks": 4,
+              "q_en": "Hence find the ratio H_A/H_B.",
+              "q_bn": "এখন থেকে H_A/H_B অনুপাত নির্ণয় কর।",
+              "solution": "(A) অংশ থেকে জানি H_A/H_B = R_B/R_A। কার্যকর রোধগুলির মান বসিয়ে পাই $\\frac{H_A}{H_B} = \\frac{r/3}{3r/2} = \\frac{2}{9}$ সমান্তরাল বিন্যাসে কার্যকর তাপীয় রোধ কম হওয়ায় প্রতি একক সময়ে বেশি তাপ পরিবাহিত হয়।",
+              "answer": "\\(H_A/H_B = 2/9\\)",
+              "verifiedAgainstSolution": true,
+              "notes": "Printed marks [2+2]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title_en": "Buoyancy",
+      "title_bn": "প্লবতা",
+      "marks": 10,
+      "q_en": "Consider a solid inverted cone, with a base radius R, height H and density of the material rho_c. It can be stably submerged in water with a density rho_w for a depth of h inside water, where h < H. Assume that no external force, except those by the gravity (acceleration due to gravity is g) and that of buoyancy of the fluid.",
+      "q_bn": "একটি উল্টানো কঠিন পদার্থের শঙ্কু বিবেচনা করুন, যার ভিত্তির ব্যাসার্ধ R, উচ্চতা H এবং পদার্থের ঘনত্ব ρ_c। এটিকে স্থিরভাবে ρ_w ঘনত্বের পানিতে নিমজ্জিত করা হলো যার ফলে এটি পানির মধ্যে h গভীরতা পর্যন্ত ডুবে গেলো, যেখানে h < H। ধরে নাও যে অভিকর্ষ বল (অভিকর্ষজ ত্বরণ হল g) এবং তরলের প্লবতা বল ছাড়া অন্য কোনো বাহ্যিক বল শঙ্কুর উপর কার্যকর না।",
+      "fig": "olympiads-figs/bdpho-15a-national-p4-fig.png",
+      "parts": [
+        {
+          "label": "A",
+          "marks": 6,
+          "q_en": "Set up the force balance equation from Newton's second law of motion. In doing so you have to use Archimedes' principle to calculate the force due to buoyancy.",
+          "q_bn": "নিউটনের গতির দ্বিতীয় সূত্র থেকে বল ভারসাম্যের সমীকরণ লিখ। এটি করার জন্য তোমাকে আর্কিমিডিসের নীতি ব্যবহার করে প্লবতার বল হিসাব করতে হবে।",
+          "solution": "শঙ্কুটির শীর্ষবিন্দু নিচের দিকে এবং বৃত্তাকার ভূমি উপরের দিকে। তাই পানির নিচে ডুবে থাকা অংশটি h উচ্চতার একটি ছোট শঙ্কু। শঙ্কুটি স্থির সাম্যাবস্থায় আছে, তাই নিউটনের দ্বিতীয় সূত্রানুসারে লব্ধি বল শূন্য: $\\sum F_y = 0$ এখানে দুটি উল্লম্ব বল কাজ করছে: 1. ওজন W, যা নিচের দিকে ক্রিয়াশীল। 2. প্লবতা বল F_B, যা উপরের দিকে ক্রিয়াশীল। অতএব $F_B - W = 0$ আর্কিমিডিসের নীতি অনুসারে, প্লবতা বল অপসারিত পানির ওজনের সমান: $F_B = \\rho_w V_{\\text{sub}} g$ যেখানে V_sub হল ডুবে থাকা অংশের আয়তন। সম্পূর্ণ শঙ্কুটির ওজন হল $W = mg = \\rho_c V_{\\text{total}} g$ সম্পূর্ণ শঙ্কুটির আয়তন $V_{\\text{total}} = \\frac{1}{3}\\pi R^2 H$ তাই $W = \\frac{1}{3}\\pi R^2 H \\rho_c g$ সুতরাং বল ভারসাম্যের সমীকরণ হল $\\rho_w V_{\\text{sub}} g = \\frac{1}{3}\\pi R^2 H \\rho_c g$",
+          "answer": "\\(F_B = W\\), অর্থাৎ \\(\\rho_w V_{\\text{sub}} g = \\frac{1}{3}\\pi R^2 H \\rho_c g\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "Printed marks [2+2+2]. The official solution PDF writes rho_s in a couple of places for the cone's density rho_c; rho_c is used throughout here."
+        },
+        {
+          "label": "B",
+          "marks": 4,
+          "q_en": "Express h in terms of the other variables/quantities of the problem (e.g. possibly in terms of rho_w, rho_c, H, R, etc.). The volume of a cone of a base radius R and height y is V = (1/3) pi R^2 y.",
+          "q_bn": "h কে সমস্যার অন্যান্য চলক/রাশির (সম্ভাব্য ρ_w, ρ_c, H, R, ইত্যাদির) মাধ্যমে প্রকাশ কর। দেওয়া আছে, ভিত্তি ব্যাসার্ধ R এবং উচ্চতা y এর একটি শঙ্কুর আয়তন হল V = (1/3)πR^2 y।",
+          "solution": "সদৃশ ত্রিভুজ থেকে ডুবে থাকা ছোট শঙ্কুর ভিত্তির ব্যাসার্ধ r এবং তার উচ্চতা h-এর অনুপাত সম্পূর্ণ শঙ্কুর R ও H-এর অনুপাতের সমান: $\\frac{r}{h} = \\frac{R}{H}$ তাই $r = \\frac{Rh}{H}$ নিমজ্জিত অংশের আয়তন হল r ব্যাসার্ধ এবং h উচ্চতাবিশিষ্ট ছোট শঙ্কুটির আয়তন: $V_{\\text{sub}} = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi\\left(\\frac{Rh}{H}\\right)^2 h = \\frac{\\pi R^2 h^3}{3H^2}$ প্লবতা বল ওজনের সমান হওয়ায় ρ_w V_sub = ρ_c V_total। উভয় আয়তনের মান বসিয়ে পাই $\\rho_w \\frac{\\pi R^2 h^3}{3H^2} = \\rho_c \\frac{\\pi R^2 H}{3}$ উভয় পাশ থেকে g, πR^2 এবং 1/3 কাটাকাটি করলে থাকে $\\frac{\\rho_w h^3}{H^2} = \\rho_c H$ তাই $h^3 = \\frac{\\rho_c}{\\rho_w} H^3$ ঘনমূল নিয়ে পাই $h = H\\left(\\frac{\\rho_c}{\\rho_w}\\right)^{1/3}$ h < H হতে হলে ρ_c < ρ_w হতে হবে, যা ভাসমান অবস্থার সাথে সামঞ্জস্যপূর্ণ — শঙ্কুর ঘনত্ব পানির চেয়ে কম বলেই এটি আংশিক ডুবে স্থিরভাবে ভাসে।",
+          "answer": "\\(h = H(\\rho_c/\\rho_w)^{1/3}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "Printed marks [2+2]."
+        }
+      ]
+    }
+  ]
+},
+  "15|B": {
+  "questionCount": 3,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795241415_National%20round%20Cat-B.pdf",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795241451_Solution%20Cat-B%202025%20National%20question.pdf",
+  "set": "bdpho-15b-national",
+  "title": "15th BdPhO (2025) — Category B, National Round — Written Problems with Worked Solutions",
+  "sourceNote": "Full bilingual text (English + Bengali) transcribed exactly as printed in the question PDF, cross-checked against the official solution PDF (PHASOR & BdPhO, full workings). The question paper prints no problem titles (titles are taken from the solution PDF) and no marks for any problem or sub-part, so all marks fields are null. Cover instruction: if the two versions disagree, the data in the Bengali version prevails. Problem 1's μ/α/β definitions (printed between parts (b) and (c)) are carried in part (c)'s prompt; Problem 3's non-conducting-walls paragraph (printed between parts (a) and (b)) is carried in part (b)'s prompt. Problem 2 and Problem 3 figures are cropped from the question PDF; Problem 1(c) and Problem 2(e) figures are clean plots drawn from the derived formulas (they are the answers). All 15 sub-parts solved from first principles and cross-checked against the official solution; no disagreement in any final result. Print quirk transcribed exactly: Problem 2(a) English prints 'let as assume'.",
+  "problems": [
+    {
+      "n": 1,
+      "title_en": "Elastic Collisions",
+      "title_bn": "স্থিতিস্থাপক সংঘর্ষ",
+      "marks": null,
+      "q_en": "While considering the classical problem of the elastic collision between two bodies, one of the main objectives is to determine the conditions under which the kinetic energy of one of the selected bodies increases as a result of the collision. Two elastic balls, with masses m_1 and m_2, move along the x-axis. The speed of the first ball before the collision is v_1i, while that of the second ball is v_2i. Let v_1f and v_2f represent the speeds of the balls after a perfectly elastic central collision. The speeds are considered as the projections of their velocities on the x-axis and, therefore, can be either positive or negative.",
+      "q_bn": "দুটি বস্তুর মধ্যে স্থিতিস্থাপক সংঘর্ষ বিবেচনার একটি প্রধান উদ্দেশ্য হল সেই শর্তসমূহ খুঁজে বের করা যেসব পূরণসাপেক্ষে বস্তুদুটির কোন একটির গতিশক্তি সংঘর্ষের ফলে বৃদ্ধি পায়। m_1 এবং m_2 ভরবিশিষ্ট দুটি স্থিতিস্থাপক গোলক x-অক্ষ বরাবর চলমান। সংঘর্ষের পূর্বে প্রথম গোলকের দ্রুতি v_1i এবং দ্বিতীয় গোলকের দ্রুতি v_2i। ধরো, একটি স্থিতিস্থাপক সংঘর্ষের পর গোলকদ্বয়ের দ্রুতি v_1f এবং v_2f হয়। x-অক্ষ বরাবর এদের বেগের উপাংশগুলোই এদের দ্রুতি, অতএব দ্রুতিসমূহ ধনাত্মক বা ঋণাত্মক হতে পারে।",
+      "parts": [
+        {
+          "label": "a",
+          "marks": null,
+          "q_en": "Use both conservation of linear momentum and conservation of kinetic energy to show that v_1i + v_1f = v_2i + v_2f.",
+          "q_bn": "রৈখিক ভরবেগ এবং গতিশক্তি, এই উভয়ের নিত্যতা ব্যবহার করে প্রমাণ কর যে v_1i + v_1f = v_2i + v_2f।",
+          "solution": "রৈখিক ভরবেগের নিত্যতা থেকে: $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$ এবং পূর্ণ স্থিতিস্থাপক সংঘর্ষে গতিশক্তির নিত্যতা থেকে: $\\frac{1}{2} m_1 v_{1i}^2 + \\frac{1}{2} m_2 v_{2i}^2 = \\frac{1}{2} m_1 v_{1f}^2 + \\frac{1}{2} m_2 v_{2f}^2$ প্রথম সমীকরণে \\(m_1\\)-যুক্ত পদগুলো বামপক্ষে এবং \\(m_2\\)-যুক্ত পদগুলো ডানপক্ষে সাজিয়ে পাই: $m_1 (v_{1i} - v_{1f}) = m_2 (v_{2f} - v_{2i})$ দ্বিতীয় সমীকরণ থেকে একইভাবে: $m_1 (v_{1i}^2 - v_{1f}^2) = m_2 (v_{2f}^2 - v_{2i}^2)$ বামপক্ষকে \\(m_1 (v_{1i} - v_{1f})(v_{1i} + v_{1f})\\) এবং ডানপক্ষকে \\(m_2 (v_{2f} - v_{2i})(v_{2f} + v_{2i})\\) আকারে উৎপাদকে বিশ্লেষণ করে প্রথম সমীকরণ দ্বারা ভাগ করলে (সংঘর্ষের ফলে বেগের পরিবর্তন ঘটে, তাই \\(v_{1i} \\ne v_{1f}\\)) পাই: $v_{1i} + v_{1f} = v_{2i} + v_{2f}$ (প্রমাণিত)",
+          "answer": "\\(v_{1i} + v_{1f} = v_{2i} + v_{2f}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": null,
+          "q_en": "Express the speeds v_1f and v_2f of the balls after the collision in terms of their speeds before the collision v_1i and v_2i, as well as their masses m_1 and m_2.",
+          "q_bn": "সংঘর্ষের পূর্বে গোলকদ্বয়ের দ্রুতি v_1i ও v_2i, এবং তাদের ভর m_1 ও m_2-এর মাধ্যমে সংঘর্ষের পর তাদের দ্রুতি v_1f ও v_2f-কে প্রকাশ কর।",
+          "solution": "(a) অংশের সমীকরণ থেকে \\(v_{2f} = v_{1i} + v_{1f} - v_{2i}\\)। এটি ভরবেগের নিত্যতার সমীকরণে বসিয়ে পাই: $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 (v_{1i} + v_{1f} - v_{2i})$ \\(v_{1f}\\)-এর জন্য সমাধান করলে: $v_{1f} = \\frac{(m_1 - m_2) v_{1i} + 2 m_2 v_{2i}}{m_1 + m_2}$ এই মান (a)-এর সমীকরণে বসিয়ে \\(v_{2f}\\) পাওয়া যায়: $v_{2f} = \\frac{2 m_1 v_{1i} + (m_2 - m_1) v_{2i}}{m_1 + m_2}$",
+          "answer": "\\(v_{1f} = \\frac{(m_1-m_2)v_{1i}+2m_2v_{2i}}{m_1+m_2}\\), \\(v_{2f} = \\frac{2m_1v_{1i}+(m_2-m_1)v_{2i}}{m_1+m_2}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": null,
+          "q_en": "Let us denote the ratio of the ball masses as μ = m_2/m_1, the ratio of the speeds of the first ball after and before the collision as α = v_1f/v_1i and the ratio of the speeds of the balls before the collision as β = v_2i/v_1i. For definiteness, consider that v_1i > 0. Draw a set of graphs that represent the dependence of the parameter α on the parameter β for all characteristic values of the ball mass ratios μ.",
+          "q_bn": "গোলকদ্বয়ের ভরের অনুপাতকে μ = m_2/m_1 দ্বারা, সংঘর্ষের পরে ও আগে প্রথম গোলকের দ্রুতির অনুপাতকে α = v_1f/v_1i দ্বারা, এবং সংঘর্ষের আগে গোলকদ্বয়ের দ্রুতির অনুপাতকে β = v_2i/v_1i দ্বারা প্রকাশ করা যাক। সুনির্দিষ্টতার জন্য ধরা যাক যে v_1i > 0। গোলকদ্বয়ের ভরের অনুপাত μ-এর বিশেষ বৈশিষ্ট্যপূর্ণ মানসমূহের জন্য পরামিতি β এর ওপর পরামিতি α-এর নির্ভরশীলতাকে বর্ণনা করে এমন কয়েকটি লেখচিত্র আঁক।",
+          "fig": "olympiads-figs/bdpho-15b-national-p1c-fig.png",
+          "solution": "(b) অংশে প্রাপ্ত \\(v_{1f}\\)-এর সমীকরণের উভয় পক্ষকে \\(v_{1i}\\) দ্বারা এবং ডানপক্ষের লব ও হরকে \\(m_1\\) দ্বারা ভাগ করলে \\(\\mu = \\frac{m_2}{m_1}\\) এবং \\(\\beta = \\frac{v_{2i}}{v_{1i}}\\)-এর মাধ্যমে \\(\\alpha = \\frac{v_{1f}}{v_{1i}}\\)-এর সমীকরণটি দাঁড়ায়: $\\alpha(\\beta) = \\frac{1-\\mu}{1+\\mu} + \\frac{2\\mu}{1+\\mu}\\beta$ এটি \\(\\beta\\)-এর একটি রৈখিক সমীকরণ (ঢাল \\(\\frac{2\\mu}{1+\\mu}\\) এবং ছেদক \\(\\frac{1-\\mu}{1+\\mu}\\)), তাই প্রতিটি নির্দিষ্ট \\(\\mu\\)-এর জন্য লেখচিত্রটি \\((1, 1)\\) বিন্দুগামী একটি সরলরেখা হবে (প্রথম গোলকটি বাম দিক থেকে দ্বিতীয় গোলকটিকে আঘাত করার শর্ত \\(v_{1i} > v_{2i}\\) বা \\(\\beta < 1\\))। ভরের অনুপাত \\(\\mu\\)-এর বিশেষ বৈশিষ্ট্যপূর্ণ মানসমূহ হলো: (১) \\(\\mu \\to 0\\) (\\(m_1 \\gg m_2\\)), যখন \\(\\alpha = 1\\) অনুভূমিক রেখা হয়; (২) \\(0 < \\mu < 1\\), যখন ছেদক ধনাত্মক (\\(0 < \\alpha(0) < 1\\)) এবং ঢাল \\(1\\) অপেক্ষা কম; (৩) \\(\\mu = 1\\) (\\(m_1 = m_2\\)), যখন মূলবিন্দুগামী সরলরেখা \\(\\alpha = \\beta\\) হয়; (৪) \\(\\mu > 1\\), যখন ছেদক ঋণাত্মক (\\(-1 < \\alpha(0) < 0\\)) এবং ঢাল \\(1\\) ও \\(2\\)-এর মধ্যবর্তী; এবং (৫) \\(\\mu \\to \\infty\\) (\\(m_1 \\ll m_2\\)), যখন প্রান্তিক সরলরেখা \\(\\alpha = 2\\beta - 1\\) হয়।",
+          "answer": "\\(\\alpha(\\beta) = \\frac{1-\\mu}{1+\\mu} + \\frac{2\\mu}{1+\\mu}\\beta\\) — সব রেখাই \\((1, 1)\\) বিন্দুগামী সরলরেখা; \\(\\mu \\to 0\\): \\(\\alpha = 1\\); \\(\\mu = 1\\): \\(\\alpha = \\beta\\); \\(\\mu \\to \\infty\\): \\(\\alpha = 2\\beta - 1\\) (চিত্র দেখুন)।",
+          "verifiedAgainstSolution": true,
+          "notes": "Figure is a clean plot drawn from the derived formula (the graph is the answer); it is not cropped from the solution PDF. The physical collision region for ball 1 striking ball 2 from the left is β < 1."
+        },
+        {
+          "label": "d",
+          "marks": null,
+          "q_en": "Find the relation between the parameters β and μ, upon the satisfaction of which the first ball increases its energy as a result of the collision.",
+          "q_bn": "β এবং μ পরামিতিদ্বয়ের মধ্যে যে সম্পর্ক সত্য হলে সংঘর্ষের ফলে প্রথম গোলকের গতিশক্তি বৃদ্ধি পায়, সেই সম্পর্কটি নিরূপণ কর।",
+          "solution": "সংঘর্ষের ফলে প্রথম গোলকের গতিশক্তি বৃদ্ধি পাবে যদি এবং কেবল যদি \\(K_{1f} > K_{1i}\\) হয়, অর্থাৎ \\(v_{1f}^2 > v_{1i}^2\\) বা \\(\\alpha^2 - 1 > 0\\) হয়। \\(\\alpha = \\frac{(1-\\mu) + 2\\mu\\beta}{1+\\mu}\\) বসিয়ে উৎপাদকে বিশ্লেষণ করে পাই: $\\alpha - 1 = \\frac{2\\mu(\\beta-1)}{1+\\mu}, \\qquad \\alpha + 1 = \\frac{2(1+\\mu\\beta)}{1+\\mu}$ তাই $\\alpha^2 - 1 = (\\alpha-1)(\\alpha+1) = \\frac{4\\mu(\\beta-1)(1+\\mu\\beta)}{(1+\\mu)^2}$ যেহেতু \\(\\mu > 0\\), তাই অসমতাটি সিদ্ধ হওয়ার শর্ত হলো \\((\\beta-1)(1+\\mu\\beta) > 0\\)। প্রথম গোলকটি বাম দিক থেকে দ্বিতীয় গোলকটির সাথে মুখোমুখি সংঘর্ষে লিপ্ত হলে (\\(\\beta < 1\\), ফলে \\(\\beta - 1 < 0\\)), অবশ্যই \\(1 + \\mu\\beta < 0\\) (অর্থাৎ \\(\\alpha < -1\\)) হতে হবে: $\\beta < -\\frac{1}{\\mu}, \\qquad \\text{অর্থাৎ} \\qquad v_{2i} < -\\frac{m_1}{m_2} v_{1i}$ (অন্যদিকে দ্বিতীয় গোলকটি যদি প্রথম গোলকের পেছন থেকে এসে ধাক্কা দেয় তবে \\(\\beta > 1\\) শর্তেও প্রথম গোলকের গতিশক্তি বৃদ্ধি পাবে।)",
+          "answer": "\\(\\beta < -\\frac{1}{\\mu}\\) (অর্থাৎ \\(v_{2i} < -\\frac{m_1}{m_2}v_{1i}\\)), মুখোমুখি সংঘর্ষের ক্ষেত্রে (\\(\\beta < 1\\)).",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "e",
+          "marks": null,
+          "q_en": "Consider the case of a light ball colliding with a heavy one such that m_1 ≪ m_2. In this limiting case, find the speed of the first ball v_1f after the collision and determine the range of speeds v_2i of the heavy ball before the collision, at which the energy of the light ball increases as a result of the collision.",
+          "q_bn": "অতি হালকা একটি গোলকের সাথে একটি ভারী গোলকের সংঘর্ষ হয়, অর্থাৎ m_1 ≪ m_2, সেরকম একটি পরিস্থিতি বিবেচনা কর। সেক্ষেত্রে সংঘর্ষের পর প্রথম গোলকের দ্রুতি v_1f-এর সেই মান এবং সংঘর্ষের আগে ভারী গোলকের দ্রুতি v_2i-এর সেই পরিসর বের কর, যাদের জন্য হালকা গোলকের গতিশক্তি সংঘর্ষের ফলে বৃদ্ধি পায়।",
+          "solution": "যখন অতি হালকা গোলকের সাথে ভারী গোলকের সংঘর্ষ হয় (\\(m_1 \\ll m_2\\), অর্থাৎ \\(\\mu = \\frac{m_2}{m_1} \\to \\infty\\)), তখন \\(\\alpha = \\frac{1/\\mu - 1 + 2\\beta}{1/\\mu + 1}\\) সমীকরণে \\(\\mu \\to \\infty\\) সীমা নিলে \\(\\alpha = 2\\beta - 1\\) পাওয়া যায়। সুতরাং সংঘর্ষের পর প্রথম (হালকা) গোলকের দ্রুতি হলো: $v_{1f} = (2\\beta - 1) v_{1i} = 2v_{2i} - v_{1i}$ হালকা গোলকের গতিশক্তি বৃদ্ধি পাওয়ার শর্ত \\(\\beta < -\\frac{1}{\\mu}\\)-এ \\(\\mu \\to \\infty\\) বসালে পাওয়া যায় \\(\\beta < 0\\), অর্থাৎ সংঘর্ষের পূর্বে ভারী গোলকটির বেগের পরিসর হতে হবে: $v_{2i} < 0$ (অর্থাৎ ভারী গোলকটি বিপরীত দিক থেকে যেকোনো ঋণাত্মক বেগে হালকা গোলকের দিকে আসলেই সংঘর্ষের পর হালকা গোলকটির দ্রুতি \\(|v_{1f}| = v_{1i} + 2|v_{2i}| > v_{1i}\\) বৃদ্ধি পাবে; আর পেছন থেকে ধাক্কা দিলে \\(v_{2i} > v_{1i}\\) হতে হবে।)",
+          "answer": "\\(v_{1f} = 2v_{2i} - v_{1i}\\); হালকা গোলকের শক্তি বাড়ে যখন \\(v_{2i} < 0\\)।",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title_en": "Rolling Cylinder",
+      "title_bn": "গড়ানো বেলন",
+      "marks": null,
+      "q_en": "A roller consists of a solid homogeneous cylinder of mass M and radius r; it rests on a horizontal table and is attached to a wall via a helical spring of spring constant k (see figure). The spring can be assumed to be of a negligible mass and ideal, i.e. the Hooke's law remains valid for arbitrarily large deformations.",
+      "q_bn": "একটি রোলার M ভর ও r ব্যাসার্ধবিশিষ্ট একটি কঠিন সমসত্ত্ব বেলন দ্বারা গঠিত; এটি একটি আনুভূমিক টেবিলের ওপর স্থাপিত এবং k স্প্রিং-ধ্রুবকবিশিষ্ট একটি প্যাঁচানো স্প্রিং দ্বারা একটি দেয়ালের সাথে সংযুক্ত আছে (চিত্র দেখ)। ধরে নাও স্প্রিংটি ভরবিহীন এবং আদর্শ, অর্থাৎ, যে কোন বড় বিকৃতির জন্যও স্প্রিংটি হুকের সূত্র মেনে চলে।",
+      "fig": "olympiads-figs/bdpho-15b-national-p2-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": null,
+          "q_en": "At first, let as assume that there is no friction between the cylinder and the table. The roller is pushed aside and released; find the period of oscillations T_0.",
+          "q_bn": "প্রথমে ধরে নাও যে বেলন এবং টেবিলের মধ্যে কোন ঘর্ষণ নেই। রোলারটিকে একপাশে ঠেলে দিয়ে, ছেড়ে দেওয়া হল। দোলনের পর্যায়কাল T_0 বের কর।",
+          "solution": "বেলন এবং টেবিলের মধ্যে কোনো ঘর্ষণ না থাকলে বেলনটির ওপর কোনো টর্ক কাজ করে না, ফলে এটি না ঘুরে কেবল আনুভূমিকভাবে পিছলে দুলতে থাকে — স্প্রিংটি বেলনের ভরকেন্দ্রের মধ্য দিয়ে (অক্ষ বরাবর) বল প্রয়োগ করে, তাই ভরকেন্দ্রের সাপেক্ষে টর্ক শূন্য। সাম্যাবস্থা থেকে সরণ \\(x\\) হলে নিউটনের দ্বিতীয় সূত্রানুসারে গতির সমীকরণ \\(M \\ddot{x} = -kx\\) থেকে কৌণিক কম্পাঙ্ক \\(\\omega_0 = \\sqrt{\\frac{k}{M}}\\) এবং দোলনের পর্যায়কাল: $T_0 = \\frac{2\\pi}{\\omega_0} = 2\\pi\\sqrt{\\frac{M}{k}}$",
+          "answer": "\\(T_0 = 2\\pi\\sqrt{\\frac{M}{k}}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": null,
+          "q_en": "From now on, the coefficient of friction between the roller and the table μ is no longer neglected. The roller is pushed aside and starts to roll back and forth. For small oscillation amplitudes, there is no slipping between the roller and the surface. Find the new period of oscillations T_r.",
+          "q_bn": "এখন থেকে রোলার এবং টেবিলের মধ্যকার ঘর্ষণের গুণাঙ্ক μ কে আর নগণ্য ধরা হবে না। রোলারটিকে একপাশে ঠেলে দেওয়া হল এবং সেটি সামনে-পেছনে গড়াতে শুরু করল। ক্ষুদ্র বিস্তারে দোলনের ক্ষেত্রে, রোলারটি টেবিলের ওপর পিছলায় না। দোলনের নতুন পর্যায়কাল T_r বের কর।",
+          "solution": "বেলনটি যখন টেবিলের ওপর না পিছলিয়ে গড়ায় (\\(v = \\omega r\\) এবং নিরেট বেলনের জড়তার ভ্রামক \\(I = \\frac{1}{2}Mr^2\\)), তখন মোট যান্ত্রিক শক্তি ধ্রুব থাকে: $E = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}M\\dot{x}^2 + \\frac{1}{4}M\\dot{x}^2 + \\frac{1}{2}kx^2 = \\frac{3}{4}M\\dot{x}^2 + \\frac{1}{2}kx^2 = \\text{ধ্রুবক}$ সময়ের সাপেক্ষে ডিফারেনশিয়েট করলে পাই \\(\\frac{3}{2}M\\ddot{x} + kx = 0\\), যার কৌণিক কম্পাঙ্ক \\(\\omega_r = \\sqrt{\\frac{2k}{3M}}\\)। সুতরাং দোলনের নতুন পর্যায়কাল: $T_r = \\frac{2\\pi}{\\omega_r} = 2\\pi\\sqrt{\\frac{3M}{2k}}$ (ঘর্ষণহীন ক্ষেত্রের চেয়ে \\(\\sqrt{3/2}\\) গুণ বেশি — ঘূর্ণন গতিশক্তিতে শক্তির অংশ যাওয়ায় দোলন ধীর হয়।)",
+          "answer": "\\(T_r = 2\\pi\\sqrt{\\frac{3M}{2k}}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": null,
+          "q_en": "If the initial oscillation amplitude (measured as the deformation x of the spring) is larger than a certain critical value A_c, the amplitude of oscillations starts decreasing in time. Express A_c in terms of k, M, r, and the free fall acceleration g.",
+          "q_bn": "দোলনের আদি বিস্তার (অর্থাৎ স্প্রিং-এর বিকৃতি x) যদি বিশেষ একটি ক্রিটিকাল মান A_c-এর চাইতে বেশী হয়, তবে সেই বিস্তার সময়ের সাথে হ্রাস পেতে থাকে। k, M, r, এবং অভিকর্ষজ ত্বরণ g-এর মাধ্যমে A_c-কে প্রকাশ কর।",
+          "solution": "না পিছলিয়ে গড়ানোর সময় (\\(a = \\alpha r\\)) স্থিত ঘর্ষণ বল \\(f\\) বেলনটিতে টর্ক \\(fr = I\\alpha = \\frac{1}{2}Mr^2 \\cdot \\frac{a}{r}\\) সরবরাহ করে, অর্থাৎ \\(f = \\frac{1}{2}Ma\\)। রৈখিক গতির সমীকরণ \\(Ma = kx - f = kx - \\frac{1}{2}Ma\\) থেকে \\(a = \\frac{2kx}{3M}\\) এবং প্রয়োজনীয় ঘর্ষণ বল \\(f = \\frac{1}{3}kx\\) পাওয়া যায়। দোলনের বিস্তার সময়ের সাথে হ্রাস পাবে না যতক্ষণ সর্বোচ্চ বিস্তারে প্রয়োজনীয় স্থিত ঘর্ষণ বল \\(f_{\\max} = \\frac{1}{3}kA\\) সর্বোচ্চ সম্ভাব্য স্থিত ঘর্ষণ বল \\(\\mu Mg\\) অতিক্রম না করে। সুতরাং \\(\\frac{1}{3}kA_c = \\mu Mg\\) শর্ত থেকে ক্রিটিকাল বিস্তার: $A_c = \\frac{3\\mu Mg}{k}$",
+          "answer": "\\(A_c = \\frac{3\\mu Mg}{k}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": null,
+          "q_en": "Assuming that the initial amplitude A_0 is much larger than A_c; what is the maximal angular speed of the cylinder during 0 ≤ t ≤ T/2, where t is the time elapsed since releasing the roller and T is the time period?",
+          "q_bn": "ধরে নাও যে স্পন্দনের আদি বিস্তার A_0-এর মান A_c-এর চাইতে অনেক বড়; 0 ≤ t ≤ T/2 সময়ের মধ্যে বেলনটির সর্বোচ্চ কৌণিক বেগ কত হয়, যেখানে রোলারটিকে ছেড়ে দেওয়া থেকে অতিক্রান্ত সময়কে t এবং দোলনকালকে T দ্বারা বোঝানো হয়েছে?",
+          "solution": "যখন আদি বিস্তার \\(A_0 \\gg A_c\\) হয়, তখন স্প্রিং বল \\(kA_0\\)-এর তুলনায় গতীয় ঘর্ষণ বল \\(f_k = \\mu Mg = \\frac{1}{3}kA_c\\) অত্যন্ত নগণ্য হয়। ফলে প্রথম অর্ধ-দোলনকাল \\(0 \\le t \\le T/2\\) (যেখানে \\(T \\approx T_0 = 2\\pi\\sqrt{\\frac{M}{k}}\\)) জুড়ে রোলারটির রৈখিক গতি প্রায় ঘর্ষণহীন দোলকের মতোই থাকে, বেগের মান \\(|v(t)| \\approx \\omega_0 A_0 |\\sin(\\omega_0 t)|\\), এবং পুরো অর্ধ-পর্যায়কাল জুড়েই রোলারটি টেবিলের ওপর পিছলাতে থাকে (স্পর্শবিন্দুর পিছলানোর বেগ \\(u = v - \\omega r < 0\\) একই দিকে থাকে)। পিছলানোর সময় ধ্রুব গতীয় ঘর্ষণ বল \\(f_k = \\mu Mg\\) বেলনটির ওপর ধ্রুব টর্ক \\(\\tau = \\mu Mgr\\) প্রয়োগ করে, যার ফলে বেলনের কৌণিক ত্বরণ হয় ধ্রুব: $\\alpha_{\\text{slip}} = \\frac{\\tau}{I} = \\frac{\\mu Mgr}{\\frac{1}{2}Mr^2} = \\frac{2\\mu g}{r}$ ফলে \\(t = 0\\) থেকে \\(t \\approx \\frac{T_0}{2} = \\pi\\sqrt{\\frac{M}{k}}\\) পর্যন্ত পুরো সময় ধরে কৌণিক বেগ \\(\\omega(t) = \\alpha_{\\text{slip}} t\\) সমহারে বৃদ্ধি পায় এবং \\(t \\approx T/2\\) সময়ে সর্বোচ্চ কৌণিক বেগ \\(\\omega_{\\max}\\)-এ পৌঁছায়: $\\omega_{\\max} \\approx \\alpha_{\\text{slip}}\\left(\\frac{T_0}{2}\\right) = \\frac{2\\pi\\mu g}{r}\\sqrt{\\frac{M}{k}}$",
+          "answer": "\\(\\omega_{\\max} \\approx \\frac{2\\pi\\mu g}{r}\\sqrt{\\frac{M}{k}}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "The official solution writes the slip condition loosely as v(t) > ω(t)r; strictly, near t = T/2 the magnitude |v| falls below ωr, but the slip velocity u = v − ωr stays negative throughout the first half-period, so the friction torque (and hence the linear growth of ω) is unchanged and ω_max is unaffected."
+        },
+        {
+          "label": "e",
+          "marks": null,
+          "q_en": "Assuming that A_0 ≫ A_c, sketch a qualitative graph showing the dependence of αr and a as functions of time; here α and a denote the angular acceleration and linear acceleration of the roller, respectively.",
+          "q_bn": "A_0 ≫ A_c ধরে নিয়ে একটি লেখচিত্র আঁক, যেখানে সময়ের ফাংশান হিসেবে αr এবং a-কে দেখানো হয়েছে; এখানে α এবং a দ্বারা যথাক্রমে রোলারটির কৌণিক ত্বরণ এবং রৈখিক ত্বরণ বোঝানো হয়েছে।",
+          "fig": "olympiads-figs/bdpho-15b-national-p2e-fig.png",
+          "solution": "\\(A_0 \\gg A_c\\) শর্তে রৈখিক ত্বরণ \\(a(t) \\approx \\frac{kA_0}{M}\\cos(\\omega_0 t)\\) একটি বিশাল বিস্তারের কোসাইন তরঙ্গের মতো পরিবর্তিত হয় (বিস্তার \\(\\frac{kA_0}{M} \\gg 2\\mu g\\))। অন্যদিকে বেলনটি প্রায় পুরো অর্ধ-দোলনকাল ধরে পিছলানোর কারণে \\(\\alpha(t)r\\)-এর মান প্রথম অর্ধ-চক্রে (\\(0 < t < T/2\\)) একটি ক্ষুদ্র ধনাত্মক ধ্রুব মান \\(+2\\mu g\\)-তে স্থির থাকে এবং পরবর্তী অর্ধ-চক্রে (\\(T/2 < t < T\\)) বিপরীত দিকে পিছলানোর কারণে ঋণাত্মক ধ্রুব মান \\(-2\\mu g\\)-তে স্থির থাকে। চিহ্ন পরিবর্তন ঘটে সেই মুহূর্তে যখন স্পর্শবিন্দুর পিছলানোর বেগ \\(u = v - \\omega r\\) শূন্য অতিক্রম করে; \\(A_0 \\gg A_c\\) সীমায় তা \\(t \\approx T/2\\) এবং \\(t \\approx T\\) বিন্দুতে ঘটে (বিচ্যুতি \\(\\sim \\frac{A_c}{A_0}T_0\\), নগণ্য)। সুতরাং \\(\\alpha r\\)-এর লেখচিত্রটি \\(+2\\mu g\\) ও \\(-2\\mu g\\) মানের মধ্যে লাফানো একটি ধাপ-ফাংশন (step function), আর \\(a(t)\\)-এর লেখচিত্রটি \\(\\pm\\frac{kA_0}{M}\\) বিস্তারের কোসাইন তরঙ্গ।",
+          "answer": "\\(a(t) \\approx \\frac{kA_0}{M}\\cos(\\omega_0 t)\\); \\(\\alpha(t)r = +2\\mu g\\) for \\(0 < t < T/2\\), \\(-2\\mu g\\) for \\(T/2 < t < T\\) (চিত্র দেখুন)।",
+          "verifiedAgainstSolution": true,
+          "notes": "Figure is a clean plot drawn from the derived formulas (the graph is the answer); it is not cropped from the solution PDF. The official solution's prose says αr 'touches the a(t) line' at the flip instants; strictly the step jumps discontinuously between +2μg and −2μg while |a| ≈ kA₀/M ≫ 2μg there, so the two curves never meet — the printed Figure 2 itself (cosine + step function) is correct, and the flip instants are t ≈ T/2 and t ≈ T up to a negligible offset of order (A_c/A_0)T_0."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title_en": "Water Displacement",
+      "title_bn": "পানি অপসারণ",
+      "marks": null,
+      "q_en": "In a cylindrical vessel with a cross-sectional area of S = 0.500 m² and a height of h = 0.500 m, a tube of length L = 2.00 m with open ends is inserted vertically through a hermetically sealed lid. The lower end of the tube is positioned slightly above the bottom of the vessel. Water, with a density of ρ = 1000 kg/m³, is poured into the vessel, as shown in the figure. The cross-sectional area of the tube is much smaller than that of the vessel, and the vessel's wall material conducts heat efficiently. Assume that the atmospheric pressure is p_0 = 1.01×10⁵ Pa, the ambient temperature is T_0 = 293 K, and the acceleration due to gravity is g = 9.80 m/s².",
+      "q_bn": "S = 0.500 m² প্রস্থচ্ছেদ এবং h = 0.500 m উচ্চতাবিশিষ্ট একটি পাত্রের মধ্যে সম্পূর্ণ অবরুদ্ধ একটি ঢাকনার মধ্য দিয়ে L = 2.00 m দৈর্ঘ্যের একটি দুই-মুখ-খোলা নল ঢোকানো হল। নলটির নীচের মুখটি পাত্রের তলার একটু ওপরে অবস্থিত। চিত্রে যেমন দেখানো আছে, তেমনভাবে পাত্রের ভেতর ρ = 1000 kg/m³ ঘনত্বের পানি ঢালা হল। পাত্রের প্রস্থচ্ছেদের তুলনায় নলের প্রস্থচ্ছেদ অতি ক্ষুদ্র, এবং পাত্রের দেয়ালের উপাদান কার্যকরীভাবে তাপ পরিবহন করে। ধর বায়ুমণ্ডলের চাপ p_0 = 1.01×10⁵ Pa, পারিপার্শ্বিকের তাপমাত্রা T_0 = 293 K, এবং অভিকর্ষজ ত্বরণ g = 9.80 m/s²।",
+      "fig": "olympiads-figs/bdpho-15b-national-p3-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": null,
+          "q_en": "Find the height of the water level in the vessel x = x_0 at the moment when the tube is completely filled with water. Express your answer in terms of p_0, ρ, g, h, L, and find its numerical value.",
+          "q_bn": "নলটি যখন পানিতে পূর্ণ হয় ঠিক সেই মুহূর্তে পাত্রের মধ্যে পানির উচ্চতা x = x_0 বের কর। p_0, ρ, g, h এবং L-এর মাধ্যমে উত্তর দাও, এবং তারপর এর সাংখ্যিক মান বের কর।",
+          "solution": "পানি ঢালার পূর্বে \\(h\\) উচ্চতার সম্পূর্ণ পাত্রটি \\(p_0\\) চাপে এবং \\(T_0\\) তাপমাত্রায় বাতাসে পূর্ণ ছিল (আদি আয়তন \\(V_i = Sh\\))। পাত্রের দেয়াল সুপরিবাহী হওয়ায় পানি ঢালার সময় আবদ্ধ বাতাস সমোষ্ণ প্রক্রিয়ায় (isothermally, স্থির তাপমাত্রা \\(T_0\\)-এ) সংকুচিত হয়। নলটি যখন সম্পূর্ণ পানিতে পূর্ণ হয় এবং পাত্রে পানির উচ্চতা \\(x_0\\) হয়, তখন পাত্রের পানির তলের ওপরে নলের ভেতর পানির স্তম্ভের উচ্চতা হয় \\(L - x_0\\)। ফলে আবদ্ধ বাতাসের চাপ হয় \\(p(x_0) = p_0 + \\rho g(L - x_0)\\) এবং আয়তন হয় \\(V_f = S(h - x_0)\\)। বয়েলের সূত্র \\(p_i V_i = p_f V_f\\) প্রয়োগ করে পাই: $p_0 Sh = [p_0 + \\rho g(L - x_0)]\\, S(h - x_0) \\implies x_0^2 - \\left(\\frac{p_0}{\\rho g} + L + h\\right) x_0 + Lh = 0$ যেহেতু \\(x_0 < h\\), তাই দ্বিঘাত সমীকরণটির গ্রহণযোগ্য মূলটি হলো: $x_0 = \\frac{1}{2}\\left(\\frac{p_0}{\\rho g} + L + h\\right) - \\sqrt{\\frac{1}{4}\\left(\\frac{p_0}{\\rho g} + L + h\\right)^2 - Lh}$ এখন \\(\\frac{p_0}{\\rho g} = \\frac{1.01 \\times 10^5}{1000 \\times 9.80} \\approx 10.31 \\text{ m}\\), \\(L = 2.00 \\text{ m}\\) এবং \\(h = 0.500 \\text{ m}\\) বসিয়ে পাই: $x_0 = 6.403 - \\sqrt{6.403^2 - 1.00} \\approx 0.0786 \\text{ m} = 7.86 \\text{ cm}$",
+          "answer": "\\(x_0 = \\frac{1}{2}\\left(\\frac{p_0}{\\rho g}+L+h\\right) - \\sqrt{\\frac{1}{4}\\left(\\frac{p_0}{\\rho g}+L+h\\right)^2 - Lh} \\approx 0.0786\\ \\text{m}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": null,
+          "q_en": "Now, assume that the walls of the vessel and the tube are coated with a material which does not conduct heat at all. The air inside the vessel is then heated fast enough such that the water does not have enough time to warm up. Find air pressure inside the vessel p(x) as a function of x. Express your answer in terms of p_0, ρ, g, h, L, x.",
+          "q_bn": "এখন, ধর যে পাত্র এবং নলের দেয়াল এমন উপাদান দ্বারা গঠিত যেটা মোটেই তাপ পরিবহন করে না। পাত্রের ভেতরের বাতাসকে খুব দ্রুত এমনভাবে উত্তপ্ত করা হল যেন পানিটুকু উত্তপ্ত হওয়ার সময় পেল না। পাত্রের ভেতরের বাতাসের চাপ p(x) কে x-এর ফাংশান হিসেবে প্রকাশ কর। উত্তরটি p_0, ρ, g, h, L এবং x-এর মাধ্যমে উপস্থাপন কর।",
+          "solution": "পাত্রের বাতাসকে উত্তপ্ত করলে পানি নলের ওপর দিয়ে উপচে পড়তে থাকে এবং নলটি সর্বদা \\(L\\) উচ্চতা পর্যন্ত পানিতে পূর্ণ থাকে। ফলে পাত্রে পানির উচ্চতা \\(x\\) হলে পাত্রের পানির তলের সাপেক্ষে নলের পানির উচ্চতা হয় \\(L - x\\), এবং পাত্রের ভেতরের বাতাসের চাপ \\(p(x)\\) হয়: $p(x) = p_0 + \\rho g(L - x)$",
+          "answer": "\\(p(x) = p_0 + \\rho g(L-x)\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": null,
+          "q_en": "Find air temperature inside the vessel T(x) as a function of x. Express your answer in terms of p_0, ρ, g, h, L, x.",
+          "q_bn": "পাত্রের ভেতরের বাতাসের তাপমাত্রা T(x) কে x-এর ফাংশান হিসেবে প্রকাশ কর। উত্তরটি p_0, ρ, g, h, L এবং x-এর মাধ্যমে উপস্থাপন কর।",
+          "solution": "আবদ্ধ বাতাসের মোল সংখ্যা স্থির থাকায় আদর্শ গ্যাসের সূত্র \\(\\frac{p(x)V(x)}{T(x)} = \\frac{p_0 V_i}{T_0}\\)-এ \\(V(x) = S(h - x)\\) এবং \\(V_i = Sh\\) বসিয়ে বাতাসের তাপমাত্রা \\(T(x)\\) পাওয়া যায়: $T(x) = T_0\\,\\frac{p(x)V(x)}{p_0 V_i} = T_0\\left(1 + \\frac{\\rho g(L-x)}{p_0}\\right)\\left(1 - \\frac{x}{h}\\right)$",
+          "answer": "\\(T(x) = T_0\\left(1+\\frac{\\rho g(L-x)}{p_0}\\right)\\left(1-\\frac{x}{h}\\right)\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": null,
+          "q_en": "Find the temperature T_m to which the air in the vessel must be heated in order to displace all the water from the vessel. Express your answer in terms of p_0, ρ, g, h, L, T_0 and find its numerical value.",
+          "q_bn": "পাত্রের ভেতর থেকে সব পানি বের করে দেয়ার জন্য যে তাপমাত্রা T_m পর্যন্ত পাত্রের ভেতরের বাতাসকে উত্তপ্ত করতে হয়, তা বের কর। উত্তরটি p_0, ρ, g, h, L এবং T_0-এর মাধ্যমে উপস্থাপন কর, এবং এর সাংখ্যিক মান বের কর।",
+          "solution": "(c) অংশের সমীকরণ থেকে দেখা যায় যে, পাত্র থেকে পানি বের হয়ে যাওয়ার সাথে সাথে অর্থাৎ \\(x\\)-এর মান \\(x_0\\) থেকে কমে \\(0\\)-এর দিকে যাওয়ার সাথে সাথে চাপ \\(p(x)\\) এবং আয়তন \\(V(x)\\) উভয়ই ক্রমাগত বৃদ্ধি পায়। ফলে তাপমাত্রা \\(T(x)\\)-ও একটানা বৃদ্ধি পায় এবং সম্পূর্ণ পানি পাত্র থেকে বের হয়ে যাওয়ার মুহূর্তে অর্থাৎ \\(x = 0\\)-তে সর্বোচ্চ তাপমাত্রা \\(T_m\\) প্রয়োজন হয়: $T_m = T(0) = T_0\\left(1 + \\frac{\\rho gL}{p_0}\\right)$ সাংখ্যিক মানগুলো বসিয়ে পাই: $T_m = 293 \\times \\left(1 + \\frac{1000 \\times 9.80 \\times 2.00}{1.01 \\times 10^5}\\right) \\approx 349.9 \\text{ K} \\approx 350 \\text{ K}$",
+          "answer": "\\(T_m = T_0\\left(1+\\frac{\\rho gL}{p_0}\\right) \\approx 350\\ \\text{K}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "e",
+          "marks": null,
+          "q_en": "Find the amount of the work done by the air in order to displace all the water from the vessel. Express your answer in terms of p_0, ρ, g, h, L, S.",
+          "q_bn": "পাত্রের ভেতর থেকে সব পানি বের করে দেয়ার জন্য বাতাসকে যে পরিমাণ কাজ করতে হয়, তা বের কর। উত্তরটি p_0, ρ, g, h, L এবং S-এর মাধ্যমে উপস্থাপন কর।",
+          "solution": "পাত্রের পানির উচ্চতা \\(x = x_0\\) থেকে \\(x = 0\\)-তে নামিয়ে সব পানি বের করে দিতে বাতাসের আয়তন \\(V(x_0) = S(h - x_0)\\) থেকে \\(V(0) = Sh\\) পর্যন্ত প্রসারিত হয় (\\(dV = -S\\,dx\\))। এই প্রক্রিয়ায় বাতাস কর্তৃক সম্পাদিত কাজ \\(W\\) হলো: $W = \\int_{V(x_0)}^{V(0)} p\\,dV = \\int_{x_0}^{0} [p_0 + \\rho g(L-x)]\\,(-S\\,dx) = S\\int_0^{x_0} [p_0 + \\rho g(L-x)]\\,dx = Sx_0\\left[p_0 + \\rho g\\left(L - \\frac{x_0}{2}\\right)\\right]$ যেখানে \\(x_0 = \\frac{1}{2}\\left(\\frac{p_0}{\\rho g} + L + h\\right) - \\sqrt{\\frac{1}{4}\\left(\\frac{p_0}{\\rho g} + L + h\\right)^2 - Lh}\\) হলো (a) অংশে প্রাপ্ত প্রারম্ভিক উচ্চতা (সাংখ্যিক মান বসালে \\(W \\approx 4.72 \\times 10^3 \\text{ J} = 4.72 \\text{ kJ}\\))।",
+          "answer": "\\(W = Sx_0\\left[p_0+\\rho g\\left(L-\\frac{x_0}{2}\\right)\\right] \\approx 4.72\\ \\text{kJ}\\) (\\(x_0\\) as in (a))",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    }
+  ]
+},
+  "15|C": {
+  "questionCount": 3,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795243883_National%20round%20Cat-C.pdf",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795243921_Solution%20Cat-C%202025%20National%20question.pdf",
+  "set": "bdpho-15c-national",
+  "title": "15th BdPhO (2025) — Category C, National Round — Written Problems with Worked Solutions",
+  "sourceNote": "Question paper (4 pages, 3 problems, 14 sub-parts, 2 hours, 25 marks) is English-only as supplied — no Bengali version in the PDF, though the cover instructs that in case of discrepancy the Bengali version prevails. Problem titles and all Bengali prompts (q_bn) are taken from the official solution PDF (PHASOR & BdPhO, 8 pages), which restates every problem and sub-part in Bengali; problem titles have no Bengali form anywhere, so title_bn repeats the English title. Marks are as printed. Problem 1(f) as printed gives no numerical value for dτ/dt; the official solution itself notes this and inserts the standard Hulse–Taylor value dτ/dt = −2.40×10⁻¹², which is used here too. All fitted values for Problem 3 were recomputed from the raw data by least squares (b = 1.47, A = 1.71); the log–log plot figure was drawn fresh from the data and the fit, not copied from the solution PDF.",
+  "problems": [
+    {
+      "n": 1,
+      "title_en": "Houston, Do we have Gravitational Radiation?",
+      "title_bn": "Houston, Do we have Gravitational Radiation?",
+      "marks": 10,
+      "q_en": "An indirect evidence of gravitational radiation (hence of General relativity) came from the observations of the binary pulsar PSR 1913+16 by Hulse and Taylor, which was first recorded in 1975. This binary system consists of two neutron stars, orbiting around each other (about their center of mass), one of which is a pulsar (with a pulsar period 0.059 secs) who are. Pulsars are rapidly spinning neutron stars with a frequency in the range of 10-100 s⁻¹. It was found, during a period of more than 20 years of observation, that there is a very small decrease in the orbital period of this binary system. Let us assume that the masses of the stars in the binary system are both equal to M and they execute a circular orbit of diameter D.",
+      "q_bn": "মহাকর্ষীয় বিকিরণের (এবং তাই সাধারণ আপেক্ষিকতার) পরোক্ষ প্রমাণ পাওয়া যায় Hulse ও Taylor-এর পর্যবেক্ষণ করা বাইনারি পালসার PSR 1913+16 থেকে, যা প্রথম নথিবদ্ধ হয় 1975 সালে। এই ব্যবস্থায় দুটি নিউট্রন স্টার তাদের সাধারণ ভরকেন্দ্রকে ঘিরে পরিক্রমণ করে; এদের একটি পালসার, যার পালসার পর্যায়কাল 0.059 s। পালসার হলো দ্রুত ঘূর্ণায়মান নিউট্রন স্টার, যাদের কম্পাঙ্ক 10–100 s⁻¹। 20 বছরেরও বেশি সময়ের পর্যবেক্ষণে এই বাইনারি ব্যবস্থার কক্ষপথের পর্যায়কালে সামান্য হ্রাস দেখা গেছে। ধরা যাক, উভয় স্টারের ভর M এবং তারা D ব্যবধানের বৃত্তাকার কক্ষপথে ঘোরে।",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 1,
+          "q_en": "If the period of the orbital motion in τ what is the tangential velocity v of each of the stars when the orbit diameter is D?",
+          "q_bn": "কক্ষপথের পর্যায়কাল τ হলে, স্টার দুটির মধ্যবর্তী দূরত্ব D-এর জন্য প্রতিটি স্টারের স্পর্শকীয় বেগ v নির্ণয় করো।",
+          "solution": "দুটি নিউট্রন স্টার তাদের সাধারণ ভরকেন্দ্রের চারদিকে D ব্যাসের একটি বৃত্তাকার কক্ষপথে পরিক্রমণ করে। সুতরাং প্রতিটি স্টারের কক্ষপথের ব্যাসার্ধ হলো $r = \\frac{D}{2}$। কক্ষপথের পর্যায়কাল τ; ফলে একটি পূর্ণ ঘূর্ণনে প্রতিটি স্টারের অতিক্রান্ত দূরত্ব হলো বৃত্তের পরিধি $2\\pi r = \\pi D$। সুতরাং প্রতিটি স্টারের স্পর্শকীয় বেগ v হলো: $v = \\frac{\\pi D}{\\tau}$",
+          "answer": "\\(v = \\frac{\\pi D}{\\tau}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 1,
+          "q_en": "What is the total energy of the system in terms of the velocity v and the orbit diameter?",
+          "q_bn": "বেগ v এবং স্টার দুটির মধ্যবর্তী দূরত্বের মাধ্যমে সিস্টেমের মোট শক্তি নির্ণয় করো।",
+          "solution": "এই বাইনারি সিস্টেমের মোট শক্তি E হলো উভয় স্টারের গতিশক্তি এবং তাদের মহাকর্ষীয় বিভব শক্তির সমষ্টি। যেহেতু প্রতিটি স্টারের ভর M, দ্রুতি v এবং তাদের মধ্যকার দূরত্ব D: $E = K + U = 2\\left(\\frac{1}{2}Mv^2\\right) - \\frac{GM^2}{D}$ $E = Mv^2 - \\frac{GM^2}{D}$",
+          "answer": "\\(E = Mv^2 - \\frac{GM^2}{D}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "q_en": "In circular orbits the centripetal force is provided by the gravitational force. Using the expressions you obtained above, find how that total energy of the system varies with respect to the distance between the stars.",
+          "q_bn": "বৃত্তাকার কক্ষপথে মহাকর্ষীয় বল কেন্দ্রমুখী বল জোগায়। আগের ফলগুলো ব্যবহার করে স্টার দুটির দূরত্বের সঙ্গে মোট শক্তির সম্পর্ক নির্ণয় করো।",
+          "solution": "r = D/2 ব্যাসার্ধের বৃত্তাকার পথে ঘূর্ণায়মান প্রতিটি স্টারের প্রয়োজনীয় কেন্দ্রমুখী বল এদের মধ্যকার মহাকর্ষীয় আকর্ষণ বল থেকে আসে: $\\frac{Mv^2}{D/2} = \\frac{GM^2}{D^2} \\implies Mv^2 = \\frac{GM^2}{2D}$ (b) অংশ থেকে পাওয়া শক্তির সমীকরণে Mv²-এর এই মান বসিয়ে পাই: $E = \\frac{GM^2}{2D} - \\frac{GM^2}{D} = -\\frac{GM^2}{2D}$ অর্থাৎ সিস্টেমটির মোট শক্তি স্টার দুটির মধ্যবর্তী দূরত্ব D-এর ব্যস্তানুপাতিক $\\left(E \\propto -\\frac{1}{D}\\right)$। দূরত্ব কমলে মোট শক্তি আরও ঋণাত্মক হয় — সিস্টেমটি আরও দৃঢ়ভাবে আবদ্ধ হয়।",
+          "answer": "\\(E = -\\frac{GM^2}{2D}\\), অর্থাৎ \\(E \\propto -\\frac{1}{D}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": 1,
+          "q_en": "How does the time period of the orbit vary with respect to the total energy of the system?",
+          "q_bn": "সিস্টেমের মোট শক্তির সঙ্গে কক্ষপথের পর্যায়কালের সম্পর্ক কী?",
+          "solution": "(c) এর কেন্দ্রমুখী বলের সমীকরণ থেকে, $v = \\sqrt{\\frac{GM}{2D}}$। v-এর মান (a) এর পর্যায়কালের সমীকরণ, $\\tau = \\frac{\\pi D}{v}$-এ বসিয়ে পাই: $\\tau = \\pi D\\sqrt{\\frac{2D}{GM}} = \\pi\\sqrt{\\frac{2D^3}{GM}}$ আবার, (c) অংশ থেকে আমরা কক্ষপথের ব্যাস D-কে মোট শক্তি E-এর মাধ্যমে $D = -\\frac{GM^2}{2E} = \\frac{GM^2}{2|E|}$ হিসেবে লিখতে পারি। পর্যায়কালের সমীকরণে D-এর মান বসিয়ে পাই: $\\tau = \\pi\\sqrt{\\frac{2}{GM}\\left(-\\frac{GM^2}{2E}\\right)^3} = \\frac{\\pi G M^{5/2}}{2}(-E)^{-3/2}$ সুতরাং কক্ষপথের পর্যায়কাল মোট শক্তির সাথে $\\tau \\propto (-E)^{-3/2}$ (বা $\\tau \\propto |E|^{-3/2}$) খেয়াল করো, এই সিস্টেমের মোট শক্তি ঋণাত্মক।",
+          "answer": "\\(\\tau = \\frac{\\pi G M^{5/2}}{2}(-E)^{-3/2}\\), অর্থাৎ \\(\\tau \\propto |E|^{-3/2}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "q_en": "If the system's energy changes with respect to time is P = dE/dt (t beng time), what is the ratio of the rate of the change of orbit time period and the time period τ in terms of P and E?",
+          "q_bn": "সময়ের সঙ্গে শক্তির পরিবর্তনের হার P = dE/dt হলে, কক্ষপথের পর্যায়কালের পরিবর্তনের হার ও পর্যায়কাল τ-এর অনুপাত P এবং E-এর মাধ্যমে নির্ণয় করো।",
+          "solution": "(d) হতে, $\\tau = C(-E)^{-3/2}$, যেখানে $C = \\frac{\\pi G M^{5/2}}{2}$ একটি ধ্রুবক। উভয় পক্ষে স্বাভাবিক লগারিদম (natural logarithm) নিয়ে: $\\ln \\tau = \\ln C - \\frac{3}{2}\\ln(-E)$ t-এর সাপেক্ষে উভয় পক্ষকে ডিফারেনশিয়েট করে পাই: $\\frac{1}{\\tau}\\frac{d\\tau}{dt} = -\\frac{3}{2}\\frac{1}{(-E)}\\frac{d(-E)}{dt} = -\\frac{3}{2E}\\frac{dE}{dt}$ যেহেতু সময়ের সাথে শক্তির পরিবর্তনের হার $P = \\frac{dE}{dt}$, তাই কক্ষপথের পর্যায়কালের পরিবর্তনের হার এবং পর্যায়কালের অনুপাত: $\\frac{1}{\\tau}\\frac{d\\tau}{dt} = -\\frac{3P}{2E}$",
+          "answer": "\\(\\frac{1}{\\tau}\\frac{d\\tau}{dt} = -\\frac{3P}{2E}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "f",
+          "marks": 2,
+          "q_en": "The observations give us ω = 2.2×10⁻⁴ and M = 1.4M_sun, while the decrease of the orbit time was found to be dτ/dt. Estimate the power radiated in the orbit. (Use G = 6.674×10⁻¹¹ m³ kg⁻¹ s⁻²)",
+          "q_bn": "পর্যবেক্ষণে ω = 2.2×10⁻⁴ s⁻¹ এবং M = 1.4M_sun পাওয়া গেছে, আর কক্ষপথের পর্যায়কাল হ্রাসের হার dτ/dt। বিকিরিত ক্ষমতা আনুমানিক নির্ণয় করো। G = 6.674×10⁻¹¹ m³ kg⁻¹ s⁻² ব্যবহার করো।",
+          "solution": "(e) হতে: $P = -\\frac{2E}{3\\tau}\\frac{d\\tau}{dt}$ $\\omega = \\frac{2\\pi}{\\tau}$ ব্যবহার করে আমরা কক্ষপথের ব্যাস D-কে কৌণিক কম্পাঙ্ক ω-এর মাধ্যমে লিখতে পারি: $\\omega = \\frac{v}{D/2} = \\sqrt{\\frac{2GM}{D^3}} \\implies D = \\left(\\frac{2GM}{\\omega^2}\\right)^{1/3}$ $E = -\\frac{GM^2}{2D}$-এ D-এর মান বসিয়ে পাই: $E = -\\frac{GM^2}{2}\\left(\\frac{\\omega^2}{2GM}\\right)^{1/3} = -\\left(\\frac{G^2M^5\\omega^2}{16}\\right)^{1/3}$ এখন: ω = 2.2×10⁻⁴ s⁻¹, M = 1.4M_sun ≈ 1.4×(1.989×10³⁰ kg) = 2.785×10³⁰ kg, এবং G = 6.674×10⁻¹¹ m³ kg⁻¹ s⁻²: $E \\approx -\\left(\\frac{(6.674\\times 10^{-11})^2(2.785\\times 10^{30})^5(2.2\\times 10^{-4})^2}{16}\\right)^{1/3} \\approx -1.31\\times 10^{41}\\ \\text{J}$ কক্ষপথের পর্যায়কাল হলো $\\tau = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{2.2\\times 10^{-4}} \\approx 2.856\\times 10^{4}\\ \\text{s}$ dτ/dt-এর মাধ্যমে শক্তি পরিবর্তনের হার হলো: $P = -\\frac{2(-1.31\\times 10^{41}\\ \\text{J})}{3(2.856\\times 10^{4}\\ \\text{s})}\\frac{d\\tau}{dt} \\approx (3.06\\times 10^{36}\\ \\text{W})\\frac{d\\tau}{dt}$ মুদ্রিত প্রশ্নে dτ/dt-এর কোনো সংখ্যামান দেওয়া হয়নি; হালস-টেইলর পালসারের আদর্শ মান dτ/dt = −2.40×10⁻¹² বসালে পাওয়া যায় $P \\approx -7.35\\times 10^{24}\\ \\text{W}$ যার অর্থ বিকিরিত ক্ষমতা হলো |P| ≈ 7.35×10²⁴ W।",
+          "answer": "বিকিরিত ক্ষমতা \\(|P| \\approx 7.35\\times 10^{24}\\ \\text{W}\\) (শক্তি হ্রাসের হার \\(P \\approx -7.35\\times 10^{24}\\ \\text{W}\\))",
+          "verifiedAgainstSolution": false,
+          "notes": "দুটি সমস্যা। (১) মুদ্রিত প্রশ্নে (f)-এ dτ/dt-এর কোনো সংখ্যামান দেওয়া নেই — অফিসিয়াল সমাধানও একথা স্বীকার করে ('মূল প্রশ্নে এই মানটি উল্লেখ করা হয়নি') এবং হালস-টেইলর পালসারের আদর্শ মান dτ/dt = −2.40×10⁻¹² বসায়; এখানেও সেই মানই ব্যবহার করা হয়েছে। (২) অফিসিয়াল সমাধানের গাণিতিক হিসাবে 10⁴ গুণের ভুল আছে: তাতে E ≈ −1.31×10⁴⁵ J এবং P ≈ −7.35×10²⁸ W বলা হয়েছে, কিন্তু দুইভাবে স্বাধীনভাবে পুনর্গণনা করলে (E = −(G²M⁵ω²/16)^{1/3} এবং E = −GM²/(2D), যেখানে D ≈ 1.97×10⁹ m) পাওয়া যায় E ≈ −1.31×10⁴¹ J এবং |P| ≈ 7.35×10²⁴ W — এটাই PSR 1913+16-এর প্রকাশিত মহাকর্ষীয়-তরঙ্গ উজ্জ্বলতা। তাই এই অংশের উত্তর অফিসিয়াল সমাধানের সঙ্গে মেলে না।"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title_en": "Threading the Disc",
+      "title_bn": "Threading the Disc",
+      "marks": 8,
+      "q_en": "A point mass of mass m and charge −q (q > 0) is held at rest above the centre of a uniformly charged disk of radius R carrying charge +Q, with Q > 0 as well. (See the figure). Assume that there is a tiny hole at the centre of the disc so that the point mass can pass through it without any hinderance. The distance between the point mass and the center of the disk is given by H,",
+      "q_bn": "m ভরের এবং −q আধানের (q > 0) একটি বিন্দু ভরকে R ব্যাসার্ধ ও +Q আধানের (Q > 0) সুষম চার্জিত চাকতির কেন্দ্রের ঠিক উপরে স্থির রাখা হয়েছে। চাকতির কেন্দ্রে একটি ক্ষুদ্র ছিদ্র আছে, যার মধ্য দিয়ে বিন্দু ভরটি যেতে পারে। বিন্দু ভর ও চাকতির কেন্দ্রের দূরত্ব H।",
+      "fig": "olympiads-figs/bdpho-15c-national-p2-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "q_en": "Find the force on the point mass as a function of H.",
+          "q_bn": "H-এর ফাংশন হিসেবে বিন্দু ভরের ওপর বল নির্ণয় করো।",
+          "solution": "R ব্যাসার্ধ এবং +Q চার্জযুক্ত (সুষম) ডিস্কের surface charge density (প্রতি একক ক্ষেত্রফলে চার্জের পরিমাণ) $\\sigma = \\frac{Q}{\\pi R^2}$। চাকতিটিকে r ব্যাসার্ধ এবং dr পুরুত্বের রিংয়ে বিভক্ত করে এবং r = 0 থেকে r = R পর্যন্ত ইন্টিগ্রেট করে কেন্দ্রীয় অক্ষ বরাবর H উচ্চতায় তড়িৎ ক্ষেত্র পাওয়া যায়। একটি রিংয়ের চার্জ dq = σ·2πr dr; অক্ষের ওপর H উচ্চতায় এর ক্ষেত্রের অক্ষীয় উপাংশ $dE = \\frac{1}{4\\pi\\epsilon_0}\\frac{dq\\,H}{(r^2+H^2)^{3/2}}$ ইন্টিগ্রেট করে: $E(H) = \\frac{\\sigma H}{2\\epsilon_0}\\int_0^R \\frac{r\\,dr}{(r^2+H^2)^{3/2}} = \\frac{\\sigma}{2\\epsilon_0}\\left(1 - \\frac{H}{\\sqrt{R^2+H^2}}\\right)$ ক্ষেত্রটি ডিস্ক থেকে দূরে (+H দিকে) নির্দেশিত। σ = Q/(πR²) বসিয়ে, −q (q > 0) চার্জের ওপর ক্রিয়াশীল বল: $F(H) = -qE(H) = -\\frac{qQ}{2\\pi\\epsilon_0 R^2}\\left(1 - \\frac{H}{\\sqrt{R^2+H^2}}\\right)$ ঋণাত্মক চিহ্নের অর্থ বলটি ডিস্কের দিকে — আকর্ষণধর্মী।",
+          "answer": "\\(F(H) = -\\frac{qQ}{2\\pi\\epsilon_0 R^2}\\left(1 - \\frac{H}{\\sqrt{R^2+H^2}}\\right)\\) (ডিস্কের দিকে আকর্ষণ)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 1,
+          "q_en": "What happens to the the force when the disk radius R → ∞ but keeping the charge per unit area on the disk fixed to σ?",
+          "q_bn": "পৃষ্ঠতলীয় চার্জ ঘনত্ব σ স্থির রেখে চাকতির ব্যাসার্ধ R → ∞ করলে বলের কী হয়?",
+          "solution": "নির্দিষ্ট surface charge density σ-এর মাধ্যমে বলকে প্রকাশ করে: $F(H) = -\\frac{q\\sigma}{2\\epsilon_0}\\left(1 - \\frac{H}{\\sqrt{R^2+H^2}}\\right)$ σ-কে ধ্রুব রেখে R → ∞ নিয়ে: $\\lim_{R\\to\\infty}\\frac{H}{\\sqrt{R^2+H^2}} = 0$ অর্থাৎ, $F = -\\frac{q\\sigma}{2\\epsilon_0}$ সুতরাং, R → ∞ লিমিটে চাকতিটি σ surface charge density বিশিষ্ট অসীম তলের মতো আচরণ করে — বল H-এর ওপর নির্ভরশীল থাকে না, সর্বত্র ধ্রুব থাকে।",
+          "answer": "\\(F = -\\frac{q\\sigma}{2\\epsilon_0}\\) — H-এর ওপর নির্ভরশীল নয়, অসীম চার্জিত তলের মতো ধ্রুব বল",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "q_en": "If the point mass is released from the height H what is the velocity with which it passes through the center of the disc?",
+          "q_bn": "বিন্দু ভরটিকে H উচ্চতা থেকে ছেড়ে দিলে চাকতির কেন্দ্র দিয়ে যাওয়ার সময় এর বেগ কত হবে?",
+          "solution": "শক্তির সংরক্ষণশীলতা নীতি ব্যবহার করে আমরা চাকতির কেন্দ্রে (z = 0) বেগ v নির্ণয় করতে পারি। সুষমভাবে ডিস্ট্রিবিউটেড চাকতির অক্ষ বরাবর z দূরত্বে তড়িৎ বিভব V(z) হলো: $V(z) = -\\int E(z)\\,dz = \\frac{\\sigma}{2\\epsilon_0}\\left(\\sqrt{R^2+z^2} - z\\right)$ প্রথমে উচ্চতা z = H-এ বিভব $V(H) = \\frac{\\sigma}{2\\epsilon_0}\\left(\\sqrt{R^2+H^2} - H\\right)$ এবং চাকতির কেন্দ্রে (z = 0) বিভব $V(0) = \\frac{\\sigma R}{2\\epsilon_0}$। H উচ্চতা হতে স্থির অবস্থা থেকে ছেড়ে দেওয়া −q আধানের জন্য যান্ত্রিক শক্তির সংরক্ষণশীলতা নীতি অনুসারে: $\\frac{1}{2}mv^2 = (-q)V(H) - (-q)V(0) = q[V(0) - V(H)]$ $\\frac{1}{2}mv^2 = \\frac{q\\sigma}{2\\epsilon_0}\\left(R - \\sqrt{R^2+H^2} + H\\right)$ σ = Q/(πR²) বসিয়ে v-এর জন্য সমাধান করে পাই: $v = \\sqrt{\\frac{qQ}{\\pi\\epsilon_0 mR^2}\\left(R + H - \\sqrt{R^2+H^2}\\right)}$",
+          "answer": "\\(v = \\sqrt{\\frac{qQ}{\\pi\\epsilon_0 mR^2}\\left(R + H - \\sqrt{R^2+H^2}\\right)}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "q_en": "Find the frequency of the oscillation of the point mass for the motion in the vertical direction(through the disc).",
+          "q_bn": "চাকতির মধ্য দিয়ে উল্লম্ব দিকে বিন্দু ভরের স্পন্দনের কম্পাঙ্ক নির্ণয় করো।",
+          "solution": "চার্জটি ছিদ্রের মধ্য দিয়ে চাকতির অপর পাশে চলে গেলে আকর্ষণ বলের দিক উল্টে যায় এবং এটিকে পুনরায় চাকতির দিকে টানে। এর ফলে +H এবং −H-এর মধ্যে পর্যায়বৃত্ত স্পন্দন গতি সৃষ্টি হয়। বিস্তার ক্ষুদ্র ধরে নিলে (H ≪ R), ডিস্কের কাছাকাছি বল প্রায় ধ্রুব থাকে: $F(z) \\approx -\\frac{qQ}{2\\pi\\epsilon_0 R^2}$ অর্থাৎ ছোট বিস্তারের লিমিটে বল ধ্রুব এবং এর দিক সবসময় ডিস্কের কেন্দ্রের দিকে। এবং ত্বরণ $a = \\frac{qQ}{2\\pi m\\epsilon_0 R^2}$ সুতরাং, দোলনকাল $T = 4t_1 = 4\\sqrt{\\frac{2H}{a}} = 8\\sqrt{\\frac{\\pi H m\\epsilon_0 R^2}{Qq}}$ এবং কম্পাঙ্ক $f = \\frac{1}{T} = \\frac{1}{8}\\sqrt{\\frac{Qq}{\\pi H m\\epsilon_0 R^2}}$ লক্ষ করো: এটি সরল ছন্দিত গতি (SHM) নয় — প্রত্যায়নী বল সরণের সমানুপাতিক নয়, প্রায় ধ্রুব; তাই দোলনটি ত্রিভুজাকার (সম-ত্বরণে যাওয়া-আসা), সাইনধর্মী নয়। এখানে t₁ = √(2H/a) হলো +H থেকে কেন্দ্রে পৌঁছাতে সময়।",
+          "answer": "\\(f = \\frac{1}{8}\\sqrt{\\frac{Qq}{\\pi H m\\epsilon_0 R^2}}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "অফিসিয়াল সমাধানের চূড়ান্ত কম্পাঙ্ক আমার ফলের সঙ্গে মিলে যায়। তবে তাদের মধ্যবর্তী দোলনকালের লাইনে π বাদ পড়েছে (তারা লিখেছে T = 8√(Hmε₀R²/(Qq))); সঠিক রূপ T = 8√(πHmε₀R²/(Qq)), যা থেকে তাদের দেওয়া f-ই পাওয়া যায়। এই অংশে ক্ষুদ্র বিস্তার (H ≪ R) ধরে নেওয়া হয়েছে, যাতে পুরো পথে বল প্রায় ধ্রুব থাকে।"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title_en": "Not the Fit Elegance",
+      "title_bn": "Not the Fit Elegance",
+      "marks": 7,
+      "q_en": "For a certain fluid, an experimentalist finds the amount of fluid flow V though a pipe is related to the pressure difference X between the pipe ends satisfies a power-law scaling relation: V = AP^b where A and b are constants. The following data points were obtained: P: 1.1, 1.9, 3.1, 4.05, 5.02; V: 2.05, 4.4, 7.95, 13.1, 20.3.",
+      "q_bn": "একটি নির্দিষ্ট তরলের পাইপে প্রবাহের পরিমাণ V এবং পাইপের দুই প্রান্তের চাপের পার্থক্য P-এর মধ্যে V = AP^b সম্পর্কটি প্রযোজ্য, যেখানে A ও b ধ্রুবক। প্রাপ্ত উপাত্ত: P: 1.1, 1.9, 3.1, 4.05, 5.02; V: 2.05, 4.4, 7.95, 13.1, 20.3।",
+      "fig": "olympiads-figs/bdpho-15c-national-p3-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "q_en": "How should one modify the original relation given above so that the fit can be done in terms of a straight line?",
+          "q_bn": "সরলরেখা দিয়ে উপাত্তের ফিট পেতে প্রদত্ত সম্পর্কটিকে কীভাবে রূপান্তর করতে হবে?",
+          "solution": "সম্পর্কটি হলো $V = AP^b$। উভয় পক্ষে স্বাভাবিক লগারিদম নিলে: $\\ln V = \\ln A + b\\ln P$ সরলরেখার সমীকরণ y = mx + c-এর সাথে তুলনা করে, আমরা x = ln P এবং y = ln V প্লট করলে একটি সরলরেখা পাব যার ঢাল m = b এবং y-অক্ষের ছেদক c = ln A। (10-ভিত্তিক লগারিদম log₁₀ V = log₁₀ A + b log₁₀ P-ও ব্যবহার করা যেতে পারে।)",
+          "answer": "\\(\\ln V = \\ln A + b\\ln P\\) — \\(\\ln V\\)-কে \\(\\ln P\\)-এর বিপরীতে প্লট করলে সরলরেখা পাওয়া যায় (ঢাল \\(b\\), ছেদক \\(\\ln A\\))",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "q_en": "Plot the graph in the provided grid. Label the axes properly and ensure an appropriate scale.",
+          "q_bn": "প্রদত্ত গ্রিডে গ্রাফ আঁকো, অক্ষগুলোর নাম দাও এবং উপযুক্ত স্কেল নির্বাচন করো।",
+          "solution": "প্রথমে, স্বাভাবিক লগারিদম ব্যবহার করে রূপান্তরিত উপাত্তের সারণি তৈরি করি: P: 1.1, 1.9, 3.1, 4.05, 5.02; V: 2.05, 4.4, 7.95, 13.1, 20.3; x = ln P: 0.095, 0.642, 1.131, 1.399, 1.613; y = ln V: 0.718, 1.482, 2.073, 2.573, 3.011। গ্রাফ: x-অক্ষে ln P (0 থেকে 1.8 পর্যন্ত), y-অক্ষে ln V (0 থেকে 3.5 পর্যন্ত)। পাঁচটি বিন্দু (0.10, 0.72), (0.64, 1.48), (1.13, 2.07), (1.40, 2.57), (1.61, 3.01) প্লট করে তাদের মধ্য দিয়ে সেরা-ফিট সরলরেখা ln V = 0.54 + 1.47 ln P আঁকা হয়েছে — বিন্দুগুলো রেখার খুব কাছাকাছি থাকে, যা পাওয়ার-ল নিয়মটিকে সমর্থন করে। (চিত্রটি দেখো।)",
+          "answer": "\\(\\ln V\\) বনাম \\(\\ln P\\) গ্রাফ — পাঁচটি বিন্দু একটি সরলরেখার ওপর প্রায় পড়ে (চিত্র দেখো)",
+          "verifiedAgainstSolution": true,
+          "notes": "গ্রাফটি এই JSON-এর সঙ্গে দেওয়া চিত্র ফাইল (bdpho-15c-national-p3-fig.png) — উপাত্ত ও ন্যূনতম-বর্গ ফিট থেকে নতুন করে আঁকা; সমাধান PDF-এর চিত্র থেকে কপি করা হয়নি। খালি গ্রিড পৃষ্ঠাটির কোনো চিত্রের প্রয়োজন নেই।"
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "q_en": "What are the values of A and b that you get from your graph.",
+          "q_bn": "তোমার গ্রাফ থেকে A ও b-এর মান নির্ণয় করো।",
+          "solution": "পাঁচটি (ln P, ln V) বিন্দুর ওপর ন্যূনতম-বর্গ ফিট (least-squares fit) করলে ঢাল b = 1.47 এবং ছেদক ln A = 0.54 পাওয়া যায়। সুতরাং: $b \\approx 1.47, \\qquad \\ln A \\approx 0.54 \\implies A = e^{0.54} \\approx 1.71$ গ্রাফ থেকে সরাসরি পড়লে (অফিসিয়াল সমাধানের মতো রেখার ওপর দুটি বিন্দু নিয়ে) পাওয়া যায় b ≈ 1.49 এবং A ≈ 1.73 — গ্রাফিক পাঠের অনিশ্চয়তার মধ্যে একই ফল।",
+          "answer": "\\(A \\approx 1.71\\), \\(b \\approx 1.47\\) (গ্রাফ থেকে সরাসরি পড়লে \\(A \\approx 1.73\\), \\(b \\approx 1.49\\))",
+          "verifiedAgainstSolution": true,
+          "notes": "ন্যূনতম-বর্গ ফিট (b = 1.47, A = 1.71) অফিসিয়াল গ্রাফিক পাঠের (b ≈ 1.49, A ≈ 1.73) সঙ্গে গ্রাফিক অনিশ্চয়তার মধ্যে মিলে যায়।"
+        },
+        {
+          "label": "d",
+          "marks": 1,
+          "q_en": "Can you Interpret the physical meaning of the exponent in this context?",
+          "q_bn": "এই প্রসঙ্গে সূচকটির ভৌত অর্থ ব্যাখ্যা করো।",
+          "solution": "b পাইপের ভেতরের তরলের প্রবাহের প্রকৃতি এবং প্রবাহের আচরণ নির্দেশ করে: এটি বলে চাপ বাড়লে প্রবাহ কত দ্রুত বাড়ে — গাণিতিকভাবে, $b = \\frac{d(\\ln V)}{d(\\ln P)}$। আদর্শ laminar প্রবাহের (Hagen–Poiseuille flow) ক্ষেত্রে, প্রবাহের হার চাপের পার্থক্যের সমানুপাতিক (b = 1)। নিউটনিয়ান প্রবাহীর chaotic প্রবাহের (turbulent flow) ক্ষেত্রে, চাপের সাথে প্রবাহের হার তুলনামূলকভাবে ধীরগতিতে বৃদ্ধি পায় (b < 1; পূর্ণ বিকশিত টার্বুলেন্ট প্রবাহে ΔP ∝ V², অর্থাৎ b ≈ 0.5)। এখানে b ≈ 1.47 > 1, যার অর্থ চাপের পার্থক্যের সাথে প্রবাহের হার রৈখিক হারের চেয়ে দ্রুত বৃদ্ধি পায়। ভৌতভাবে এর বিভিন্ন কারণ থাকতে পারে, যেমন, চাপের ফলে পাইপের বিকৃতি ঘটতে পারে। অথবা এমনও হতে পারে যে তরলটি নিউটনিয়ান নয় (যেমন shear-thinning তরলে b > 1 হয়)।",
+          "answer": "\\(b \\approx 1.47 > 1\\) — চাপ বাড়লে প্রবাহ রৈখিক হারের চেয়ে দ্রুত বাড়ে; laminar (\\(b = 1\\)) বা টার্বুলেন্ট নিউটনিয়ান (\\(b \\approx 0.5\\)) কোনোটিই নয়",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    }
+  ]
+},
+  "15|D": {
+  "questionCount": 3,
+  "questionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795244502_National%20round%20Cat-D.pdf",
+  "solutionPdfUrl": "https://admin.bdpho.org/assets/uploads/past-paper/1795244576_Solution%20Cat-D%202025%20National%20question.pdf",
+  "set": "bdpho-15d-national",
+  "title": "15th BdPhO (2025) — Category D, National Round — Written Problems with Worked Solutions",
+  "sourceNote": "Question paper (4 pages: cover + 2 content pages + blank graph grid, 3 problems, 15 sub-parts, 2 hours, 25 marks) is English-only as supplied — no Bengali version in the PDF, though the cover instructs that in case of discrepancy the Bengali version prevails. Problem titles and all Bengali prompts (q_bn) are taken from the official solution PDF (PHASOR & BdPhO, 8 pages), which restates every problem and sub-part in Bengali; problem titles have no Bengali form anywhere, so title_bn repeats the English title. Marks are as printed (Problem 2(a) is printed as 1+1, recorded as 2). Print quirks transcribed exactly: Problem 1's text uses m while its figure labels the masses M (the official solution uses M throughout, followed here); Problem 1(b) ends with a stray '('; Problem 3's intro calls the pressure difference X while the table and formula use P. Problem 1's figure is cropped from the question PDF; Problem 3's log–log plot was drawn fresh from the data and the least-squares fit (b = 1.63, A = 1.52), not copied from the solution PDF; the blank graph-grid page needs no figure. All fitted values for Problem 3 were recomputed from the raw data by least squares and cross-checked against the official graphical readings. All 15 sub-parts solved from first principles; no disagreement with the official solution in any final result.",
+  "problems": [
+    {
+      "n": 1,
+      "title_en": "Spinning Governor",
+      "title_bn": "Spinning Governor",
+      "marks": 9,
+      "q_en": "In the old days, steam engines had a failsafe mechanism called a Governor which prevented pressure to develop a certain limit inside the boiler chamber. A scheme of such governer is shown in the accompanying figure where two identical masses, each being m are connected by rods of length L and they are rotated vertically with an angular velocity Ω. There is also another identical mass m which is slide up and down the vertical axis due to its connection to the previous two masses as shown in the figure. Needless to state, the setup in within the Earth's gravitational field.",
+      "q_bn": "আগে বাষ্পচালিত ইঞ্জিনে বয়লারের চাপ একটি নির্দিষ্ট সীমার বেশি হওয়া ঠেকাতে গভর্নর নামের একটি নিরাপত্তা-ব্যবস্থা ব্যবহার করা হতো। চিত্রে এমন একটি ব্যবস্থার নমুনা দেখানো হয়েছে। m ভরের দুটি অভিন্ন বস্তু L দৈর্ঘ্যের দণ্ডের সঙ্গে যুক্ত এবং Ω কৌণিক বেগে উল্লম্ব অক্ষের চারদিকে ঘোরে। দণ্ডগুলির সংযোগের কারণে আরেকটি অভিন্ন ভর m কেন্দ্রীয় উল্লম্ব অক্ষ বরাবর ওপর-নিচে সরে। পুরো ব্যবস্থা পৃথিবীর মহাকর্ষীয় ক্ষেত্রে রয়েছে।",
+      "fig": "olympiads-figs/bdpho-15d-national-p1-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "q_en": "If the vertical angular deflection of the each of the top rod is θ, what is the coordinate of any of the spinning mass M ( shown as black balls in the figure).",
+          "q_bn": "প্রতিটি ওপরের দণ্ডের উল্লম্ব কৌণিক সরণ θ হলে, চিত্রের কালো বলগুলোর যেকোনো একটির স্থানাঙ্ক নির্ণয় করো।",
+          "solution": "উপরের ফিক্সড পিভটটিকে মূলবিন্দু \\((0, 0, 0)\\) এবং কেন্দ্রীয় অক্ষ বরাবর খাড়া নিচের দিকটিকে \\(z\\)-অক্ষ ধরি। কেন্দ্রীয় উল্লম্ব অক্ষ থেকে \\(L\\) দৈর্ঘ্যের প্রতিটি ওপরের রডের কৌণিক সরণ \\(\\theta\\) এবং উল্লম্ব অক্ষের চারদিকে ঘূর্ণনের অ্যাজিমুথাল কোণ \\(\\phi\\) (যেখানে \\(\\dot{\\phi} = \\Omega\\), অর্থাৎ \\(\\phi = \\Omega t\\)। সিলিন্ড্রিক্যাল স্থানাঙ্কে \\((\\rho, \\phi, z)\\), ঘূর্ণায়মান যেকোনো ভর \\(M\\)-এর ব্যাসার্ধ বরাবর দূরত্ব এবং নিচের দিকে উল্লম্ব দূরত্ব হলো: $\\rho = L \\sin \\theta, \\qquad z_1 = L \\cos \\theta$ ত্রিমাত্রিক কার্তেসীয় স্থানাঙ্কে \\((x, y, z)\\), ঘূর্ণায়মান ভর \\(M\\)-এর অবস্থান হলো: $(x, y, z) = (L \\sin \\theta \\cos \\phi, L \\sin \\theta \\sin \\phi, L \\cos \\theta), \\qquad \\phi = \\Omega t$",
+          "answer": "\\((x, y, z) = (L \\sin\\theta \\cos\\phi, L \\sin\\theta \\sin\\phi, L \\cos\\theta)\\), \\(\\phi = \\Omega t\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "q_en": "What is the kinetic energy of the system, in terms of the angular velocities ? Note that the value of θ is not a fixed value - so that there can contribution from the vertical component of the motion too. (",
+          "q_bn": "কৌণিক বেগগুলোর মাধ্যমে সিস্টেমের গতিশক্তি নির্ণয় করো। θ ধ্রুব নয়, তাই উল্লম্ব গতির অবদানও বিবেচনা করো।",
+          "solution": "খেয়াল করো, প্রশ্নের বর্ণনা এবং চিত্রে তিনটি অভিন্ন ভরের জন্য \\(m\\) এবং \\(M\\) উভয়ই ব্যবহার করা হয়েছে; আমরা প্রতিটি ভরকে \\(M\\) দিয়ে প্রকাশ করছি (অফিসিয়াল সমাধানের মতো)। যেহেতু সময়ের সাথে \\(\\theta\\) পরিবর্তিত হয় (\\(\\dot{\\theta} \\ne 0\\)), তাই ঘূর্ণায়মান ভর দুটির প্রতিটির বেগের দুটি লম্ব উপাংশ রয়েছে: \\(\\theta\\)-দিক বরাবর স্পর্শকীয় বেগ \\(v_\\theta = L\\dot{\\theta}\\) এবং \\(\\Omega\\) ঘূর্ণনের কারণে অ্যাজিমুথাল বেগ \\(v_\\phi = \\rho\\Omega = L\\Omega \\sin \\theta\\)। সুতরাং ঘূর্ণায়মান বল দুটির গতিশক্তি হলো: $K_{\\text{balls}} = 2 \\times \\frac{1}{2} M (v_\\theta^2 + v_\\phi^2) = ML^2 (\\dot{\\theta}^2 + \\Omega^2 \\sin^2 \\theta)$ \\(M\\) ভরের তৃতীয় স্লাইডিং কলারটির ক্ষেত্রে, জ্যামিতিক হিসাব অনুযায়ী নিচের দিকে এর উল্লম্ব অবস্থান হলো \\(z_2 = 2L \\cos \\theta\\) (ওপরের রডের উল্লম্ব প্রক্ষেপ \\(L \\cos \\theta\\) এবং নিচের রডেরও \\(L \\cos \\theta\\)। সময় \\(t\\)-এর সাপেক্ষে ডিফারেনশিয়েট করলে এর উল্লম্ব বেগ পাওয়া যায়: $v_{\\text{collar}} = \\dot{z}_2 = -2L\\dot{\\theta} \\sin \\theta$ এর গতিশক্তি হলো: $K_{\\text{collar}} = \\frac{1}{2} M v_{\\text{collar}}^2 = 2ML^2 \\dot{\\theta}^2 \\sin^2 \\theta$ উভয় অংশ যোগ করলে সিস্টেমটির মোট গতিশক্তি \\(K\\) পাওয়া যায়: $K = ML^2 \\dot{\\theta}^2 (1 + 2 \\sin^2 \\theta) + ML^2 \\Omega^2 \\sin^2 \\theta$",
+          "answer": "\\(K = ML^2\\dot{\\theta}^2(1+2\\sin^2\\theta) + ML^2\\Omega^2\\sin^2\\theta\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "q_en": "What is the total energy of the system?",
+          "q_bn": "সিস্টেমের মোট শক্তি নির্ণয় করো।",
+          "solution": "ওপরের ফিক্সড পিভটগামী \\((z = 0)\\) অনুভূমিক তলকে মহাকর্ষীয় বিভব শক্তির রেফারেন্স লেভেল \\((U = 0)\\) হিসেবে ধরলে, ঘূর্ণায়মান ভর দুটি (\\(L \\cos \\theta\\) নিচে) এবং স্লাইডিং কলারটির (\\(2L \\cos \\theta\\) নিচে) বিভব শক্তি হলো: $U = -2Mg(L \\cos \\theta) - Mg(2L \\cos \\theta) = -4MgL \\cos \\theta$ সুতরাং, সিস্টেমের মোট যান্ত্রিক শক্তি \\(E = K + U\\) হলো: $E = ML^2 \\dot{\\theta}^2 (1 + 2 \\sin^2 \\theta) + ML^2 \\Omega^2 \\sin^2 \\theta - 4MgL \\cos \\theta$",
+          "answer": "\\(E = ML^2\\dot{\\theta}^2(1+2\\sin^2\\theta) + ML^2\\Omega^2\\sin^2\\theta - 4MgL\\cos\\theta\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": 2,
+          "q_en": "Find the equation of motion for the system. You can use either a vector or scalar method to arrive at your conclusions",
+          "q_bn": "ভেক্টর অথবা স্কেলার—যেকোনো একটি পদ্ধতিতে সিস্টেমের গতির সমীকরণ নির্ণয় করো।",
+          "solution": "ল্যাব ফ্রেমে \\(\\Omega\\) স্থির রাখা হয়, অর্থাৎ বাইরে থেকে টর্ক দিয়ে ঘূর্ণন বজায় রাখতে হয়; তাই (c) অংশের \\(E\\) ল্যাব ফ্রেমে সংরক্ষিত নয়। ঘূর্ণনশীল ফ্রেমে কাজ করলে এই সমস্যাটি এড়ানো যায় — সেখানে প্রতিটি ভরের জন্য একটি সেন্ট্রিফিউগাল বিভব শক্তি \\(U = -\\frac{1}{2}M\\Omega^2 L^2 \\sin^2 \\theta\\) থাকে এবং মোট শক্তি \\(E = ML^2 \\dot{\\theta}^2 (1 + 2 \\sin^2 \\theta) - ML^2 \\Omega^2 \\sin^2 \\theta - 4MgL \\cos \\theta\\) সংরক্ষিত থাকে; \\(\\frac{dE}{dt} = 0\\) থেকে গতির সমীকরণ পাওয়া যায়। অয়লার–ল্যাগ্রাঞ্জ পদ্ধতিতে একই ফল যাচাই করা যায়: \\(\\Omega\\) ধ্রুব ধরে সাধারণীকৃত স্থানাঙ্ক \\(\\theta\\)-এর জন্য সিস্টেমটির ল্যাগ্রাঞ্জিয়ান \\(\\mathcal{L} = K - U\\) হলো: $\\mathcal{L}(\\theta, \\dot{\\theta}) = ML^2 \\dot{\\theta}^2 (1 + 2 \\sin^2 \\theta) + ML^2 \\Omega^2 \\sin^2 \\theta + 4MgL \\cos \\theta$ আংশিক ডেরিভেটিভগুলো নির্ণয় করে: $\\frac{\\partial \\mathcal{L}}{\\partial \\dot{\\theta}} = 2ML^2 \\dot{\\theta} (1 + 2 \\sin^2 \\theta)$ $\\frac{d}{dt}\\left(\\frac{\\partial \\mathcal{L}}{\\partial \\dot{\\theta}}\\right) = 2ML^2 \\ddot{\\theta} (1 + 2 \\sin^2 \\theta) + 8ML^2 \\dot{\\theta}^2 \\sin \\theta \\cos \\theta$ $\\frac{\\partial \\mathcal{L}}{\\partial \\theta} = 4ML^2 \\dot{\\theta}^2 \\sin \\theta \\cos \\theta + 2ML^2 \\Omega^2 \\sin \\theta \\cos \\theta - 4MgL \\sin \\theta$ অয়লার–ল্যাগ্রাঞ্জ সমীকরণ \\(\\frac{d}{dt}\\left(\\frac{\\partial \\mathcal{L}}{\\partial \\dot{\\theta}}\\right) - \\frac{\\partial \\mathcal{L}}{\\partial \\theta} = 0\\) প্রয়োগ করে এবং উভয় পক্ষকে \\(2ML^2\\) দিয়ে ভাগ করে পাই: $(1 + 2 \\sin^2 \\theta)\\ddot{\\theta} + 2\\dot{\\theta}^2 \\sin \\theta \\cos \\theta - \\Omega^2 \\sin \\theta \\cos \\theta + \\frac{2g}{L} \\sin \\theta = 0$ ঘূর্ণনশীল ফ্রেমে শক্তির সংরক্ষণশীলতা (\\(\\frac{dE}{dt} = 0\\)) থেকে ঠিক একই সমীকরণ পাওয়া যায়।",
+          "answer": "\\((1+2\\sin^2\\theta)\\ddot{\\theta} + 2\\dot{\\theta}^2\\sin\\theta\\cos\\theta - \\Omega^2\\sin\\theta\\cos\\theta + \\frac{2g}{L}\\sin\\theta = 0\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title_en": "The Dominant Form of Matter",
+      "title_bn": "The Dominant Form of Matter",
+      "marks": 7,
+      "q_en": "Most of the matter in the universe remains in the form of plasma, which can loosly speaking -can be thought of as a very light gas but highly ionized. So charges can be though to be free moving. Consider a charge q moving with a velocity v in an electromagnetic field given by the electric field E and an associated magnetic field B.",
+      "q_bn": "মহাবিশ্বের অধিকাংশ পদার্থ প্লাজমা অবস্থায় রয়েছে। একে আনুমানিকভাবে খুব হালকা, উচ্চমাত্রায় আয়নিত গ্যাস ভাবা যায়, যেখানে আধানগুলো মুক্তভাবে চলাচল করে। তড়িৎ ক্ষেত্র E ও চৌম্বক ক্ষেত্র B-এর মধ্যে v বেগে চলমান q আধান বিবেচনা করো।",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "q_en": "What is the force on the charge ( in vector form ) when acted on by the above mentioned fields ( at the same time)?",
+          "q_bn": "তড়িৎ ও চৌম্বক ক্ষেত্র একই সঙ্গে আধানটির ওপর ক্রিয়া করলে বলটি ভেক্টর আকারে কত?",
+          "solution": "তড়িৎ ক্ষেত্র \\(\\vec{E}\\) এবং চৌম্বক ক্ষেত্র \\(\\vec{B}\\)-এর মধ্যে \\(\\vec{v}\\) বেগে গতিশীল একটি চার্জ \\(q\\)-এর ওপর ক্রিয়াশীল লরেঞ্জ বল হলো: $\\vec{F} = q\\vec{E} + q(\\vec{v} \\times \\vec{B})$ প্রথম পদটি তড়িৎ বল এবং দ্বিতীয় পদটি চৌম্বক বল; চৌম্বক বল সর্বদা বেগের লম্ব দিকে ক্রিয়া করে, তাই তা চার্জটির গতিশক্তি পরিবর্তন করে না।",
+          "answer": "\\(\\vec{F} = q\\vec{E} + q(\\vec{v} \\times \\vec{B})\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 1,
+          "q_en": "Think of an observer which is ”sitting” on top of the moving charge ( we call such observers as comoving observers ). What will be the force on the charge as measured by this comoving observer?",
+          "q_bn": "আধানটির সঙ্গে চলমান কোনো পর্যবেক্ষক আধানটির ওপর বল কত মাপবেন?",
+          "solution": "কোমুভিং পর্যবেক্ষকের (comoving observer) ফ্রেমে চার্জটি স্থির থাকে (\\(\\vec{v}' = \\vec{0}\\)। যদি কোমুভিং পর্যবেক্ষকের পরিমাপকৃত ফিল্ড দুটি \\(\\vec{E}'\\) এবং \\(\\vec{B}'\\) হয়, তবে চৌম্বক বল শূন্য হয়ে যায় এবং পরিমাপকৃত বলটি পুরোপুরি স্থিরতড়িৎ বল হয়: $\\vec{F}' = q\\vec{E}'$ নন-রিলেটিভিস্টিক লিমিটে (\\(v \\ll c\\)), জড় কাঠামোগুলোর মধ্যে বল অপরিবর্তিত থাকে (\\(\\vec{F}' = \\vec{F}\\)); তাই ল্যাব ফ্রেমের ফিল্ডের মাধ্যমে প্রকাশ করলে: $\\vec{F}' = q(\\vec{E} + \\vec{v} \\times \\vec{B})$",
+          "answer": "\\(\\vec{F}' = q\\vec{E}' = q(\\vec{E} + \\vec{v} \\times \\vec{B})\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "c",
+          "marks": 1,
+          "q_en": "What would be the relation between the electric and magnetic field as measured by this comoving observer?",
+          "q_bn": "সহগামী পর্যবেক্ষকের মাপা তড়িৎ ও চৌম্বক ক্ষেত্রের সঙ্গে পরীক্ষাগার ফ্রেমের ক্ষেত্রগুলোর সম্পর্ক কী?",
+          "solution": "নন-রিলেটিভিস্টিক কোমুভিং পর্যবেক্ষকের (\\(v \\ll c\\)) জন্য উভয় ফ্রেমের বলের ইকুয়েশন সমান ধরে (\\(\\vec{F}' = \\vec{F}\\)), কোমুভিং তড়িৎ ক্ষেত্র \\(\\vec{E}'\\) এবং ল্যাব ফ্রেমের ফিল্ড \\(\\vec{E}\\) ও \\(\\vec{B}\\)-এর মধ্যে রূপান্তরের সম্পর্ক পাওয়া যায়: $\\vec{E}' = \\vec{E} + \\vec{v} \\times \\vec{B} \\qquad \\text{এবং} \\qquad \\vec{B}' = \\vec{B}$ উপরের ফলাফলগুলো \\(E \\gg cB\\) লিমিটে (যাকে ইলেকট্রিক লিমিটও বলা হয়, যেখানে বিন্দু চার্জ সিস্টেমের আচরণ নিয়ন্ত্রণ করে) গ্যালিলিয়ান ফিল্ড ট্রান্সফরমেশনের সাথে সামঞ্জস্যপূর্ণ।",
+          "answer": "\\(\\vec{E}' = \\vec{E} + \\vec{v} \\times \\vec{B}\\), \\(\\vec{B}' = \\vec{B}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "d",
+          "marks": 1,
+          "q_en": "However, unlike isolated charges, the charges inside a plasma is surrounded by other charges so this screens the individual charges. To understand the screening, let us think of a spherical shell of charges with an inner radius r and an outer radius r + dr. We consider the system to be spherically symmetric. If the electric field on the outer shell is E2 = E(r + dr) and that on the inner shell is E1 = E(r), what is net electric flux through the shell? ( we take that shell thickness to be so small that methods of differential calculus can be utilized here )",
+          "q_bn": "ভেতরের ব্যাসার্ধ r ও বাইরের ব্যাসার্ধ r + dr-এর একটি গোলীয় আধান-শেল বিবেচনা করো। বাইরের ও ভেতরের পৃষ্ঠে তড়িৎ ক্ষেত্র যথাক্রমে E2 = E(r + dr) এবং E1 = E(r) হলে শেলের মধ্য দিয়ে মোট তড়িৎ ফ্লাক্স কত? শেলটি এত পাতলা ধরা হবে যেন ডিফারেনশিয়াল ক্যালকুলাস প্রয়োগ করা যায়।",
+          "solution": "গোলকীয় প্রতিসাম্যের (spherical symmetry) কারণে তড়িৎ ক্ষেত্রটি র্যাডিয়াল (radial): \\(\\vec{E}(r) = E(r)\\hat{r}\\)। ভেতরের ব্যাসার্ধ \\(r\\) এবং বাইরের ব্যাসার্ধ \\(r+dr\\) দ্বারা সীমাবদ্ধ শেলের মধ্য দিয়ে নির্গত নেট তড়িৎ ফ্লাক্স \\(d\\Phi_E\\) হলো বাইরের পৃষ্ঠ দিয়ে নির্গত ফ্লাক্স এবং ভেতরের পৃষ্ঠ দিয়ে প্রবেশকৃত ফ্লাক্সের পার্থক্য: $d\\Phi_E = 4\\pi(r+dr)^2 E(r+dr) - 4\\pi r^2 E(r)$ \\(dr\\)-এর প্রথম ক্রম পর্যন্ত ডিফারেনশিয়াল ক্যালকুলাস ব্যবহার করে: $d\\Phi_E = 4\\pi \\frac{d}{dr}\\left(r^2 E(r)\\right) dr = 4\\pi\\left(r^2 \\frac{dE}{dr} + 2rE\\right) dr$",
+          "answer": "\\(d\\Phi_E = 4\\pi\\frac{d}{dr}(r^2E(r))\\,dr = 4\\pi\\left(r^2\\frac{dE}{dr}+2rE\\right)dr\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "e",
+          "marks": 1,
+          "q_en": "If the electric charge density happens to be ρ what is the total charge inside the shell?",
+          "q_bn": "আধান ঘনত্ব ρ হলে শেলের ভেতরে মোট আধান কত?",
+          "solution": "\\(r\\) ব্যাসার্ধ এবং ক্ষুদ্রাতিক্ষুদ্র \\(dr\\) পুরুত্বের গোলকীয় শেলের আয়তন হলো \\(dV = 4\\pi r^2 dr\\)। চার্জ ডেনসিটি \\(\\rho(r)\\) হলে শেলের ভেতরে আবদ্ধ মোট চার্জ \\(dq\\) হলো: $dq = \\rho(r)\\,dV = 4\\pi r^2 \\rho(r)\\,dr$ (\\(\\rho\\) সুষম হলে \\(\\rho(r) = \\rho\\) ধ্রুবক।)",
+          "answer": "\\(dq = 4\\pi r^2\\rho(r)\\,dr\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "f",
+          "marks": 1,
+          "q_en": "Using Gauss' law for the shell, set up the differential equation for the electric field treating the electric field to be function of r alone.",
+          "q_bn": "শেলের জন্য গাউসের সূত্র ব্যবহার করে, তড়িৎ ক্ষেত্রকে শুধু r-এর ফাংশন ধরে এর ডিফারেনশিয়াল সমীকরণ স্থাপন করো।",
+          "solution": "গোলকীয় শেলটির ওপর গাউসের সূত্র \\(d\\Phi_E = \\frac{dq}{\\varepsilon_0}\\) প্রয়োগ করে: $4\\pi \\frac{d}{dr}\\left(r^2 E(r)\\right) dr = \\frac{4\\pi r^2 \\rho(r)\\,dr}{\\varepsilon_0}$ উভয় পক্ষকে \\(4\\pi r^2 dr\\) দিয়ে ভাগ করলে তড়িৎ ক্ষেত্র \\(E(r)\\)-এর ডিফারেনশিয়াল ইকুয়েশন পাওয়া যায়: $\\frac{1}{r^2} \\frac{d}{dr}\\left(r^2 E(r)\\right) = \\frac{\\rho(r)}{\\varepsilon_0} \\qquad \\text{অথবা} \\qquad \\frac{dE}{dr} + \\frac{2}{r}E = \\frac{\\rho(r)}{\\varepsilon_0}$ এটিই গোলকীয় প্রতিসাম্যে গাউসের সূত্রের ডিফারেনশিয়াল রূপ (\\(\\nabla \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}\\)।",
+          "answer": "\\(\\frac{1}{r^2}\\frac{d}{dr}(r^2E(r)) = \\frac{\\rho(r)}{\\varepsilon_0}\\), অর্থাৎ \\(\\frac{dE}{dr}+\\frac{2}{r}E = \\frac{\\rho(r)}{\\varepsilon_0}\\)",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title_en": "Fitting Elegantly",
+      "title_bn": "Fitting Elegantly",
+      "marks": 9,
+      "q_en": "For a certain fluid, an experimentalist finds the amount of fluid flow V though a pipe is related to the pressure difference X between the pipe ends satisfies a power-law scaling relation: V = AP^b where A and b are constants. The following data points were obtained: P = 1.1, 1.9, 3.1, 4.05, 5.02, 7.1, 10.5; V = 2.05, 4.4, 7.95, 13.1, 20.3, 40.1, 79.3.",
+      "q_bn": "একটি নির্দিষ্ট তরলের পাইপে প্রবাহের পরিমাণ V এবং পাইপের দুই প্রান্তের চাপের পার্থক্য P-এর মধ্যে V = AP^b সম্পর্কটি প্রযোজ্য, যেখানে A ও b ধ্রুবক। প্রাপ্ত উপাত্ত: P = 1.1, 1.9, 3.1, 4.05, 5.02, 7.1, 10.5; V = 2.05, 4.4, 7.95, 13.1, 20.3, 40.1, 79.3।",
+      "fig": "olympiads-figs/bdpho-15d-national-p3-fig.png",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "q_en": "How should one modify the original relation given above so that the fit can be done in terms of a straight line?",
+          "q_bn": "সরলরেখা দিয়ে উপাত্তের ফিট পেতে প্রদত্ত সম্পর্কটিকে কীভাবে রূপান্তর করতে হবে?",
+          "solution": "প্রদত্ত সম্পর্কটি হলো \\(V = AP^b\\)। উভয় পক্ষে স্বাভাবিক লগারিদম নিলে: $\\ln V = \\ln A + b \\ln P$ সরলরেখার সমীকরণ \\(y = mx + c\\)-এর সাথে তুলনা করে, আমরা \\(x = \\ln P\\) এবং \\(y = \\ln V\\) প্লট করলে একটি সরলরেখা পাব যার ঢাল \\(m = b\\) এবং \\(y\\)-অক্ষের ছেদক \\(c = \\ln A\\)। (১০-ভিত্তিক লগারিদম \\(\\log_{10} V = \\log_{10} A + b \\log_{10} P\\)-ও ব্যবহার করা যেতে পারে।)",
+          "answer": "\\(\\ln V = \\ln A + b\\ln P\\) — \\(x = \\ln P\\), \\(y = \\ln V\\) প্লট করলে ঢাল \\(b\\), ছেদক \\(\\ln A\\)।",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "q_en": "Plot the graph in the provided grid. Label the axes properly and ensure an appropriate scale.",
+          "q_bn": "প্রদত্ত গ্রিডে গ্রাফ আঁকো, অক্ষগুলোর নাম দাও এবং উপযুক্ত স্কেল নির্বাচন করো।",
+          "solution": "প্রথমে, সবগুলো (\\(N = 7\\)) ডেটা পয়েন্টের জন্য স্বাভাবিক লগারিদম ব্যবহার করে রূপান্তরিত উপাত্তের সারণি তৈরি করি: \\(P\\): 1.1, 1.9, 3.1, 4.05, 5.02, 7.1, 10.5; \\(x = \\ln P\\): 0.095, 0.642, 1.131, 1.399, 1.613, 1.960, 2.351; \\(y = \\ln V\\): 0.718, 1.482, 2.073, 2.573, 3.011, 3.691, 4.373। \\(x = \\ln P\\)-কে অনুভূমিক অক্ষে (0 থেকে 2.5, প্রতি বড় ঘর 0.5) এবং \\(y = \\ln V\\)-কে উল্লম্ব অক্ষে (0 থেকে 4.6, প্রতি বড় ঘর 0.5) নিয়ে সাতটি বিন্দু প্লট করা হয়েছে এবং তাদের মধ্য দিয়ে সেরা-ফিট সরলরেখা \\(\\ln V = 0.42 + 1.63 \\ln P\\) টানা হয়েছে (চিত্র দেখুন)। বিন্দুগুলো সরলরেখার খুব কাছাকাছি থাকে, যা পাওয়ার-ল (power-law) সম্পর্কটিকে সমর্থন করে।",
+          "answer": "\\(x = \\ln P\\) (0–2.5) বনাম \\(y = \\ln V\\) (0–4.6) প্লট; 7টি বিন্দু ও সেরা-ফিট সরলরেখা (চিত্র দেখুন)।",
+          "verifiedAgainstSolution": true,
+          "notes": "Figure is a clean log–log plot drawn from the data and the least-squares fit (ln V = 0.42 + 1.63 ln P); it is not cropped from the solution PDF. The blank graph grid in the question paper needs no figure."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "q_en": "What are the values of A and b that you get from your graph.",
+          "q_bn": "তোমার গ্রাফ থেকে A ও b-এর মান নির্ণয় করো।",
+          "solution": "সেরা ফিট থেকে পাই: ঢাল (\\(b\\)): সাতটি রূপান্তরিত বিন্দুর ওপর ন্যূনতম-বর্গ ফিটে ঢাল \\(b = 1.63\\); ছেদক (\\(\\ln A\\)): ছেদক \\(c = \\ln A \\approx 0.42\\), অর্থাৎ \\(A = e^{0.42} \\approx 1.52\\)। সুতরাং, \\(A \\approx 1.52\\) এবং \\(b \\approx 1.63\\)।",
+          "answer": "\\(A \\approx 1.52\\), \\(b \\approx 1.63\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "ন্যূনতম-বর্গ ফিট (b = 1.631, A = 1.52) অফিসিয়াল গ্রাফিক পাঠের (b ≈ 1.62, A ≈ 1.59) সঙ্গে গ্রাফিক অনিশ্চয়তার মধ্যে মিলে যায়; অফিসিয়াল সমাধান সেরা-ফিট রেখার ওপর দুটি বিন্দু (0.20, 0.79) ও (2.20, 4.02) থেকে ঢাল এবং ln P = 0 বিন্দুতে ছেদক থেকে ln A ≈ 0.463 পড়েছিল।"
+        },
+        {
+          "label": "d",
+          "marks": 2,
+          "q_en": "Give an estimate in the error for the values you have obtained for A and b.",
+          "q_bn": "A ও b-এর প্রাপ্ত মানগুলোর অনিশ্চয়তা অনুমান করো।",
+          "solution": "\\(y = bx + c\\) রেখার চারপাশে ডেটা পয়েন্টগুলোর বিচ্যুতি (scatter) থেকে ত্রুটি \\(\\Delta b\\) এবং \\(\\Delta A\\) নির্ণয় করতে: ন্যূনতম-বর্গ ফিটের অবশিষ্টাংশ (residual) থেকে প্রমাণ ত্রুটি (standard error) পাওয়া যায়: ঢালের জন্য \\(\\Delta b \\approx 0.07\\) এবং ছেদকের জন্য \\(\\Delta c \\approx 0.11\\)। ছেদকের ত্রুটি থেকে \\(A = e^c\\)-এর ত্রুটি নির্ণয় করে পাই: $\\Delta A = A\\,\\Delta c \\approx 1.52 \\times 0.11 \\approx 0.17$ সুতরাং, ত্রুটিসহ নির্ণীত মানগুলো হলো \\(b = 1.63 \\pm 0.07\\) এবং \\(A = 1.52 \\pm 0.17\\)।",
+          "answer": "\\(b = 1.63 \\pm 0.07\\), \\(A = 1.52 \\pm 0.17\\)",
+          "verifiedAgainstSolution": true,
+          "notes": "অফিসিয়াল গ্রাফিক পদ্ধতিতে (সর্বোচ্চ ও সর্বনিম্ন ঢাল b_max ≈ 1.68, b_min ≈ 1.55 থেকে) Δb ≈ 0.065 এবং Δc ≈ 0.09, ΔA ≈ 0.15 পাওয়া গিয়েছিল — অর্থাৎ b = 1.62 ± 0.06, A = 1.59 ± 0.15, যা উপরের মানগুলোর সঙ্গে সামঞ্জস্যপূর্ণ।"
+        },
+        {
+          "label": "e",
+          "marks": 1,
+          "q_en": "Can you Interpret the physical meaning of the exponent in this context?",
+          "q_bn": "এই প্রসঙ্গে সূচকটির ভৌত অর্থ ব্যাখ্যা করো।",
+          "solution": "\\(b\\) পাইপের ভেতরের তরলের প্রবাহের প্রকৃতি এবং প্রবাহের আচরণ নির্দেশ করে: আদর্শ laminar প্রবাহের (Hagen–Poiseuille flow) ক্ষেত্রে, প্রবাহের হার চাপের পার্থক্যের সমানুপাতিক (\\(b = 1\\)। নিউটনিয়ান প্রবাহীর chaotic প্রবাহের (turbulent flow) ক্ষেত্রে, চাপের সাথে প্রবাহের হার তুলনামূলকভাবে ধীরগতিতে বৃদ্ধি পায় (\\(b \\approx 0.5\\)। এখানে \\(b \\approx 1.63 > 1\\), যার অর্থ চাপের পার্থক্যের সাথে প্রবাহের হার রৈখিক হারের চেয়ে দ্রুত বৃদ্ধি পায়। ভৌতভাবে এটি একটি অ-নিউটনিয়ান প্রবাহী নির্দেশ করে, যার কার্যকর সান্দ্রতা চাপের পার্থক্য বৃদ্ধির সাথে হ্রাস পায়; অথবা এটি এমন একটি নল নির্দেশ করে যার প্রস্থচ্ছেদের ক্ষেত্রফল উচ্চ চাপে প্রসারিত হয়।",
+          "answer": "\\(b \\approx 1.63 > 1\\): প্রবাহ চাপের সাথে রৈখিকের চেয়ে দ্রুত বাড়ে — অ-নিউটনিয়ান (শিয়ার-থিনিং) প্রবাহী বা চাপে প্রসারিত নল।",
+          "verifiedAgainstSolution": true,
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}
 }
 };
 })();
