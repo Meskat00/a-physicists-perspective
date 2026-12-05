@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<title>🏆 Olympiads — অতীত প্রশ্নপত্র | A Physicist's Perspective</title>
+<meta name="description" content="BdPhO, IPhO ও APhO-র অতীত প্রশ্নপত্র — আঞ্চলিক, বাছাই ও জাতীয় পর্বের PDF সেট, এক জায়গায়।">
+<link rel="canonical" href="https://meskat00.github.io/a-physicists-perspective/olympiads.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🏆 Olympiads — অতীত প্রশ্নপত্র | A Physicist's Perspective">
+<meta property="og:description" content="BdPhO, IPhO ও APhO-র অতীত প্রশ্নপত্র — আঞ্চলিক, বাছাই ও জাতীয় পর্বের PDF সেট, এক জায়গায়।">
+<meta property="og:url" content="https://meskat00.github.io/a-physicists-perspective/olympiads.html">
+<meta property="og:image" content="https://meskat00.github.io/a-physicists-perspective/og-image.png">
+<script src="olympiads-data.js"></script>
+<style>
+.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a2a20;color:#fff;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;text-decoration:none}.skip-link:focus{left:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#eef1f6;color:#141a2e;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* Custom cursor + living dot-grid (site-wide, via cursor.js) */
+#curDot{position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ff8c1a;z-index:1301;pointer-events:none;will-change:transform}
+#curRing{position:fixed;top:0;left:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(43,58,143,.65);z-index:1300;pointer-events:none;transition:background-color .25s ease,border-color .25s ease;will-change:transform}
+#curRing.big{background:rgba(255,200,0,.16);border-color:rgba(255,140,26,.85)}
+@media(hover:hover) and (pointer:fine){body,a,button,[role="button"]{cursor:auto}input,textarea,select{cursor:auto}}
+@media(hover:none){#curDot,#curRing{display:none}}
+:root{--mx:50vw;--my:35vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 540px at 0% 0%,rgba(255,200,0,.14),rgba(255,200,0,0) 60%),radial-gradient(820px 600px at 100% 100%,rgba(43,58,143,.16),rgba(43,58,143,0) 62%)}
+@media print{body::before,body::after{display:none}}
+nav{position:sticky;top:0;z-index:50;background:rgba(10,42,32,.96);color:#fff}
+.nav-in{display:flex;align-items:center;gap:14px;padding:12px 0;max-width:1180px;margin:0 auto;padding-left:18px;padding-right:18px}
+.logo{font-family:Inter,sans-serif;font-weight:900;font-size:17.5px;letter-spacing:-.3px}
+.logo b{color:#ffc800}
+.logo small{display:block;font-family:'Hind Siliguri';font-weight:500;font-size:11px;color:#bfe3d4;letter-spacing:.4px}
+.nav-links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:8px 13px;border-radius:999px;font-weight:600;font-size:15px;color:#e7f4ee}
+.nav-links a.on{background:rgba(255,255,255,.14)}
+/* HERO — indigo + gold (distinct from Game's green chalkboard) */
+.hero{background:radial-gradient(900px 420px at 18% -10%,#3b4ac0 0%,transparent 55%),radial-gradient(700px 380px at 88% 110%,#8a6d00 0%,transparent 55%),linear-gradient(155deg,#232a6b,#141a45 58%,#0d1233);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero-in{position:relative;padding:52px 0 44px;text-align:center}
+.hero .medal-row{font-size:34px;letter-spacing:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.2;margin:10px 0 8px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,#ffc800 62%);padding:0 4px}
+.hero p.sub{font-size:clamp(15px,2.4vw,18px);color:#dbe0ff;max-width:700px;margin:0 auto}
+.hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 20px;min-width:120px}
+.hstat b{font-family:Inter;font-size:27px;display:block;color:#ffc800}
+.hstat span{font-size:13.5px;color:#cdd4ff}
+main{position:relative;z-index:1}
+.crumb{color:#5b6b82;font-size:14px;margin:20px 0 2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb a{color:#2b3a8f;font-weight:700}
+.crumb a:hover{text-decoration:underline}
+.crumb .sep{color:#9aa3c0}
+.card{background:#fff;border:1px solid #dfe3ef;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 10px 28px -14px rgba(20,26,69,.25)}
+.card h2{font-size:19px;margin-bottom:4px}
+.card .sub{color:#5b6b82;font-size:14.5px;line-height:1.65}
+.srcnote{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#fff8d6,#ffef9e);border:1.5px solid #e8c547;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.7}
+.srcnote .ic{font-size:22px;flex:0 0 auto}
+.srcnote b{color:#7a5b00}
+/* Cascade steps */
+.ol-step{margin-top:18px}
+.ol-lab{font-weight:800;font-size:14px;color:#2b3a8f;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.ol-lab .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#3b4ac0,#232a6b);color:#fff;align-items:center;justify-content:center;font-size:13.5px;box-shadow:0 4px 12px rgba(43,58,143,.45)}
+.ol-lab .hint{font-weight:600;color:#5b6b82;font-size:13px}
+.ol-blocks{display:flex;gap:10px;flex-wrap:wrap}
+.ol-pick{position:relative;overflow:hidden;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-align:left;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;background:linear-gradient(135deg,#2b3a8f,#1b2456);color:#fff;box-shadow:0 10px 20px -10px rgba(27,36,86,.6)}
+.ol-pick small{display:block;font-weight:600;opacity:.78;font-size:12.5px}
+.ol-pick:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.ol-pick.on{background:linear-gradient(135deg,#ffe08a,#f5b800);color:#231a00;box-shadow:0 10px 22px -8px rgba(245,184,0,.7)}
+.ol-pick.on small{opacity:.75}
+.ol-pick::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.7) 48%,transparent 62%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+.ol-pick:hover::after{transform:translateX(130%)}
+.ol-pick.ghost{background:#fff;color:#141a2e;border:1.5px solid #c9d0ea;box-shadow:none}
+.ol-pick.ghost:hover{border-color:#3b4ac0;background:#f2f4ff}
+.ol-pick.ghost.on{background:linear-gradient(135deg,#3b4ac0,#232a6b);color:#fff;border-color:transparent}
+.ol-pick:disabled{opacity:.5;cursor:default;transform:none}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-top:4px}
+.b-gold{background:#fff3bf;color:#7a5b00}
+.b-green{background:#d9f7e7;color:#066e3f}
+.b-grey{background:#eef1f6;color:#5b6b82}
+.b-indigo{background:#dbe2ff;color:#232a6b}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.edbtn{border:1.5px solid #c9d0ea;background:#fff;border-radius:14px;padding:12px 10px;font:inherit;font-weight:700;font-size:15.5px;cursor:pointer;text-align:center;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.edbtn:hover{transform:translateY(-2px);border-color:#3b4ac0;box-shadow:0 10px 18px -10px rgba(43,58,143,.4)}
+.edbtn.on{background:linear-gradient(135deg,#3b4ac0,#232a6b);color:#fff;border-color:transparent}
+.edbtn small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:2px}
+.edbtn.on small{color:#ffe08a}
+/* Olympiad cards */
+.ol-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ol-card{background:#fff;border:1.5px solid #dfe3ef;border-radius:20px;padding:22px;cursor:pointer;text-align:left;font:inherit;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative;overflow:hidden}
+.ol-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -14px rgba(20,26,69,.35);border-color:#3b4ac0}
+.ol-card.on{border-color:#ffc800;box-shadow:0 0 0 3px rgba(255,200,0,.45),0 18px 34px -14px rgba(20,26,69,.35)}
+.ol-card .big{font-family:Inter;font-weight:900;font-size:30px;color:#232a6b;letter-spacing:-.5px}
+.ol-card .bn{font-size:17px;font-weight:700;margin-top:2px}
+.ol-card .en{font-size:13.5px;color:#5b6b82}
+.ol-card p{font-size:14.5px;color:#3d4468;margin-top:8px;line-height:1.6}
+.ol-card .tag{position:absolute;top:14px;right:14px}
+/* PDF stage — dark indigo chalkboard, gold border (flip-stage cousin, not a copy) */
+.stage{perspective:1200px;margin-top:22px;position:relative;border-radius:26px;padding:clamp(16px,3.4vw,30px);background:radial-gradient(120% 90% at 12% 0%,rgba(255,200,0,.18),transparent 55%),radial-gradient(120% 100% at 88% 100%,rgba(59,74,192,.4),transparent 55%),linear-gradient(160deg,#1d2450,#10142e 60%,#0a0e24);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 60px rgba(0,0,0,.4),0 30px 60px -30px rgba(16,20,46,.6);border:2px solid rgba(255,200,0,.55);overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.3;pointer-events:none}
+.stage-in{position:relative;z-index:1}
+@keyframes olRise{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.rise{animation:olRise .5s cubic-bezier(.2,.75,.25,1) both}
+.set-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.set-head h3{color:#fff;font-size:clamp(19px,3.4vw,25px);flex:1;min-width:200px}
+.kind{font-size:13px;font-weight:800;padding:5px 13px;border-radius:999px}
+.kind.q{background:#fff3bf;color:#7a5b00}
+.kind.s{background:#d9f7e7;color:#066e3f}
+.set-note{color:#ffe08a;font-size:14px;margin:-4px 0 12px}
+.viewer{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 55px -18px rgba(0,0,0,.55)}
+.viewer iframe{display:block;width:100%;height:660px;border:0}
+.viewer-tip{text-align:center;color:#cdd4ff;font-size:13.5px;margin-top:10px}
+.viewer-tip a{color:#ffe08a;font-weight:700;text-decoration:underline}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:18px auto 0;color:#cdd4ff;font-weight:700;font-size:14px}
+.stage-prog{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.stage-prog i{display:block;height:100%;background:linear-gradient(90deg,#3b4ac0,#ffc800);border-radius:99px;transition:width .45s}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 0;max-width:560px}
+.dot{width:38px;height:38px;border-radius:50%;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#e6eaff;transition:transform .15s,background .2s,border-color .2s}
+.dot:hover{transform:scale(1.12);border-color:#ffc800}
+.dot.on{background:#ffc800;border-color:#ffc800;color:#231a00}
+.dot.sol{border-style:dashed}
+.stage-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.sbtn{font:inherit;font-weight:800;font-size:15.5px;border-radius:999px;padding:11px 20px;cursor:pointer;border:1.5px solid transparent;transition:transform .2s ease,filter .2s ease}
+.sbtn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.sbtn:active{transform:scale(.97)}
+.sbtn.y{background:linear-gradient(135deg,#ffc800,#ff9d00);color:#231a00}
+.sbtn.g{background:#2b3a8f;color:#fff}
+.sbtn.w{background:transparent;color:#eafff3;border-color:rgba(234,255,243,.45)}
+.sbtn.w:hover{border-color:#ffc800;color:#ffdf5e}
+.sbtn:disabled{opacity:.4;cursor:default;transform:none}
+.src-link{display:block;text-align:center;margin-top:14px;color:#cdd4ff;font-size:14px}
+.src-link a{color:#ffe08a;font-weight:700;text-decoration:underline}
+.empty-box{border:2px dashed rgba(255,200,0,.55);border-radius:18px;padding:30px 22px;text-align:center;color:#e6eaff;background:rgba(255,255,255,.05);font-size:16.5px;line-height:1.8}
+.empty-box b{color:#ffdf5e}
+.empty-box a{color:#ffdf5e;font-weight:700;text-decoration:underline}
+.empty-box .big-ic{font-size:40px;display:block;margin-bottom:8px}
+/* External archive cards */
+.ext-card{background:linear-gradient(135deg,#f2f4ff,#fff);border:1.5px solid #c9d0ea;border-radius:18px;padding:20px;margin-top:14px}
+.ext-card h3{font-size:18px;color:#232a6b}
+.ext-card p{color:#3d4468;font-size:15px;margin:6px 0 12px;line-height:1.65}
+.ext-card a.go{display:inline-block;background:#232a6b;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;margin:4px 8px 4px 0}
+.ext-card a.go.gold{background:#ffc800;color:#231a00}
+/* Donate + footer (site-wide) */
+.donate-card{background:linear-gradient(140deg,#232a6b,#141a45);color:#fff;border-radius:22px;padding:30px 24px;text-align:center;margin:44px 0 0}
+.donate-card .d-tag{color:#ffc800;letter-spacing:.12em;font-size:12px;font-weight:700}
+.donate-card h3{font-size:19px;margin:8px 0 4px}
+.donate-card .d-sub{color:#cdd4ff;font-size:14.5px}
+.d-numwrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.d-pill{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-size:13px;font-weight:700}
+.d-pill.bkash{background:#e2136e}.d-pill.nagad{background:#f6921e}
+.d-num{font-family:Inter;font-size:24px;font-weight:800;color:#ffc800;background:none;border:0;cursor:pointer;letter-spacing:1px}
+footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
+.fclock{font-weight:600}
+.tabbar{display:none}
+.scrollbtn{position:fixed;right:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:#2b3a8f;color:#fff;font-size:22px;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:pointer}
+#btnTop{bottom:164px}
+#btnDown{bottom:108px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#141a45;color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;z-index:70;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:820px){
+  .nav-links{display:none}
+  .tabbar{display:flex;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:55;background:#0a2a20;padding:6px 2px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+  .tabbar a{color:#e7f4ee;font-size:11px;font-weight:700;text-align:center;line-height:1.3;padding:4px 2px}
+  body{padding-bottom:70px}
+  #btnDown{bottom:calc(240px + env(safe-area-inset-bottom))}#btnTop{bottom:calc(296px + env(safe-area-inset-bottom))}
+  .viewer iframe{height:72vh}
+}
+@media(max-width:560px){.edgrid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{.hero,.card,.stage,.donate-card,.tabbar,.scrollbtn{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">মূল কনটেন্টে যাও →</a>
+<noscript><p style="background:#fff3cd;border:2px solid #f5b301;color:#5a4300;padding:14px 18px;border-radius:12px;margin:16px auto;max-width:860px;text-align:center;font-weight:700">⚠️ এই সাইট চালাতে JavaScript চালু করতে হবে — JavaScript ছাড়া Olympiads সেকশন কাজ করবে না।</p></noscript>
+<nav><div class="nav-in"><a class="logo" href="index.html">A Physicist's <b>Perspective</b><small>SSC • HSC • Admission — ফিজিক্স শেখার ঘর</small></a><div class="nav-links"><a href="index.html">🏠 Home</a><a href="exams.html">📝 Exam</a><a href="lectures.html">🎬 Lecture</a><a href="problems.html">🧩 Game</a><a href="tutor.html">🎓 Tutor</a><a href="olympiads.html" class="on">🏆 Olympiads</a><a href="about.html">👨‍🏫 About</a></div></div></nav>
+<header class="hero"><div class="wrap hero-in">
+<div class="medal-row" aria-hidden="true">🥇 🥈 🥉</div>
+<h1>🏆 Olympiads — <span class="hl">অতীত প্রশ্নপত্র</span></h1>
+<p class="sub">BdPhO-র আঞ্চলিক, বাছাই ও জাতীয় পর্বের প্রশ্নপত্র আর সমাধান — সঙ্গে IPhO ও APhO-র অফিসিয়াল আর্কাইভ। এক ধাপ এক ধাপ করে বেছে নাও, PDF-টি এখানেই পড়ো।</p>
+<div class="hero-stats">
+  <div class="hstat"><b id="stPdf">২৩৭</b><span>যাচাইকৃত PDF সেট</span></div>
+  <div class="hstat"><b>১৭</b><span>BdPhO সংস্করণ</span></div>
+  <div class="hstat"><b>৪</b><span>ক্যাটাগরি (A–D)</span></div>
+  <div class="hstat"><b>৩</b><span>অলিম্পিয়াড</span></div>
+</div>
+</div></header>
+
+<main class="wrap" id="main">
+<nav class="crumb" id="crumb" aria-label="ব্রেডক্রাম্ব"></nav>
+
+<div class="card">
+  <div class="srcnote"><span class="ic">📄</span><div><b>একটি জরুরি কথা:</b> <span id="srcNoteText">BdPhO-র অতীত প্রশ্নপত্র শুধু PDF আকারে পাওয়া যায় — bdpho.org-এ প্রশ্নভিত্তিক কোনো লেখা নেই, তাই এখানে পুরো সেটের PDF দেখানো হয়।</span></div></div>
+
+  <div class="ol-step">
+    <div class="ol-lab"><span class="n">১</span> কোন অলিম্পিয়াড? <span class="hint">— প্রথমে এটি বেছে নাও</span></div>
+    <div class="ol-cards" id="olympCards"></div>
+  </div>
+
+  <div class="ol-step" id="stepCat" style="display:none">
+    <div class="ol-lab"><span class="n">২</span> ক্যাটাগরি বেছে নাও</div>
+    <div class="ol-blocks" id="catBlocks"></div>
+  </div>
+
+  <div class="ol-step" id="stepEd" style="display:none">
+    <div class="ol-lab"><span class="n">৩</span> সংস্করণ বেছে নাও <span class="hint">— নতুন থেকে পুরনো</span></div>
+    <div class="edgrid" id="edGrid"></div>
+  </div>
+
+  <div class="ol-step" id="stepRound" style="display:none">
+    <div class="ol-lab"><span class="n">৪</span> পর্ব বেছে নাও</div>
+    <div class="ol-blocks" id="roundBlocks"></div>
+  </div>
+
+  <div class="ol-step" id="stepSet" style="display:none">
+    <div class="ol-lab"><span class="n">৫</span> সেট বেছে নাও — নিচে PDF দেখো</div>
+    <div class="ol-blocks" id="setBlocks"></div>
+  </div>
+
+  <div id="extPanel" style="display:none"></div>
+  <div id="stageHost"></div>
+</div>
+
+<div class="donate-card">
+  <div class="d-tag">💜 DONATE — SUPPORT FREE LEARNING</div>
+  <h3>পরীক্ষা দিয়ে উপকৃত হলে, ইচ্ছানুযায়ী Donate করতে পারো।</h3>
+  <p class="d-sub">সব লেকচার আর পরীক্ষা সবার জন্য সম্পূর্ণ ফ্রি।</p>
+  <div class="d-numwrap">
+    <span class="d-pill bkash">bKash</span><span class="d-pill nagad">Nagad</span>
+    <button class="d-num" id="donateNum" aria-label="Donation number — tap to copy">01731871692</button>
+  </div>
+  <p class="d-sub" id="donateHint">নম্বরে tap করলেই copy হয়ে যাবে 📋</p>
+</div>
+</main>
+
+<footer><div class="wrap">
+<p><b style="color:#141a2e">A PHYSICIST'S PERSPECTIVE</b> — by Meskat</p>
+<p class="fclock">🕙 বাংলাদেশ সময়: <span class="dhakaclock">—</span></p>
+</div></footer>
+
+<button type="button" class="scrollbtn" id="btnTop" aria-label="উপরে যান">↑</button>
+<button type="button" class="scrollbtn" id="btnDown" aria-label="নিচে যান">↓</button>
+<nav class="tabbar" aria-label="দ্রুত নেভিগেশন">
+<a href="index.html">🏠<br>Home</a><a href="exams.html">📝<br>Exam</a><a href="lectures.html">🎬<br>Lecture</a><a href="problems.html">🧩<br>Game</a><a href="tutor.html">🎓<br>Tutor</a><a href="olympiads.html">🏆<br>Olympiads</a><a href="about.html">👨‍🏫<br>About</a>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="cursor.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+"use strict";
+var BN = '০১২৩৪৫৬৭৮৯';
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+function bnOrd(n){
+  var map = {1:'১ম',2:'২য়',3:'৩য়',4:'৪র্থ',5:'৫ম',6:'৬ষ্ঠ',7:'৭ম',8:'৮ম',9:'৯ম',10:'১০ম',11:'১১তম',12:'১২তম',13:'১৩তম',14:'১৪তম',15:'১৫তম',16:'১৬তম',17:'১৭তম'};
+  return map[n] || bn(n) + 'তম';
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+var D = window.OLYMPIAD_DATA || null;
+var B = D ? D.bdpho : null;
+var CATS = ['A','B','C','D'];
+var ROUNDS = [['regional','আঞ্চলিক পর্ব'],['national','জাতীয় পর্ব'],['selection','বাছাই পর্ব']];
+function roundLabel(r){
+  return r === 'regional' ? 'আঞ্চলিক পর্ব' : r === 'national' ? 'জাতীয় পর্ব' : 'বাছাই পর্ব';
+}
+
+var state = { o:'bdpho', cat:null, ed:null, round:null, set:0 };
+
+/* ---- data helpers ---- */
+function roundData(ed, cat, rnd){
+  if(!B || !B.editions[ed]) return null;
+  var c = B.editions[ed].categories[cat];
+  return c ? c[rnd] : null;
+}
+function countVerified(ed, cat){
+  if(!B) return 0;
+  var n = 0;
+  var eds = ed ? [ed] : [];
+  if(!ed){ for(var e = 1; e <= 17; e++) eds.push(e); }
+  eds.forEach(function(ee){
+    if(!B.editions[ee]) return;
+    var cats = cat ? [cat] : CATS;
+    cats.forEach(function(cc){
+      ROUNDS.forEach(function(r){
+        var rd = B.editions[ee].categories[cc][r[0]];
+        if(rd && rd.status === 'verified') n += rd.sets.length;
+      });
+    });
+  });
+  return n;
+}
+function totalVerified(){
+  var n = 0;
+  for(var ed = 1; ed <= 17; ed++) n += countVerified(ed);
+  return n;
+}
+function edBadge(ed){
+  var v = countVerified(ed);
+  if(v > 0) return {t: bn(v) + 'টি PDF', cls: 'b-gold'};
+  var allEmpty = true;
+  CATS.forEach(function(c){
+    ROUNDS.forEach(function(r){
+      var rd = B.editions[ed].categories[c][r[0]];
+      /* a round that does not exist for this edition+category (e.g. no
+         Selection round) does not count against "empty" */
+      if(rd && rd.status !== 'empty') allEmpty = false;
+    });
+  });
+  if(allEmpty) return {t: 'খালি', cls: 'b-grey'};
+  return {t: 'যাচাই হয়নি', cls: 'b-indigo'};
+}
+
+/* ---- deep links ---- */
+function readQuery(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var o = q.get('o');
+    if(o === 'bdpho' || o === 'ipho' || o === 'apho') state.o = o;
+    var cat = q.get('cat');
+    if(cat && CATS.indexOf(cat) >= 0) state.cat = cat;
+    var ed = parseInt(q.get('ed'), 10);
+    if(ed >= 1 && ed <= 17) state.ed = ed;
+    var rnd = q.get('round');
+    if(rnd === 'regional' || rnd === 'national' || rnd === 'selection') state.round = rnd;
+    var s = parseInt(q.get('set'), 10);
+    if(s >= 1) state.set = s - 1;
+  }catch(e){}
+  /* sanity: a deeper choice without its parent is dropped */
+  if(state.o !== 'bdpho'){ state.cat = null; state.ed = null; state.round = null; state.set = 0; }
+  if(!state.cat){ state.ed = null; state.round = null; state.set = 0; }
+  if(!state.ed){ state.round = null; state.set = 0; }
+  if(!state.round) state.set = 0;
+  var rd = (state.ed && state.cat && state.round) ? roundData(state.ed, state.cat, state.round) : null;
+  if(rd && rd.sets.length && state.set >= rd.sets.length) state.set = rd.sets.length - 1;
+  if(rd && !rd.sets.length) state.set = 0;
+}
+function writeQuery(){
+  try{
+    var q = new URLSearchParams();
+    q.set('o', state.o);
+    if(state.o === 'bdpho'){
+      if(state.cat) q.set('cat', state.cat);
+      if(state.ed) q.set('ed', String(state.ed));
+      if(state.round) q.set('round', state.round);
+      var rd = (state.ed && state.cat && state.round) ? roundData(state.ed, state.cat, state.round) : null;
+      if(rd && rd.sets.length) q.set('set', String(state.set + 1));
+    }
+    history.replaceState(null, '', location.pathname + '?' + q.toString());
+  }catch(e){}
+}
+function setState(patch, scrollToStage){
+  if(patch.o !== undefined && patch.o !== state.o){ state.o = patch.o; state.cat = null; state.ed = null; state.round = null; state.set = 0; }
+  if(patch.cat !== undefined && patch.cat !== state.cat){ state.cat = patch.cat; state.ed = null; state.round = null; state.set = 0; }
+  if(patch.ed !== undefined && patch.ed !== state.ed){ state.ed = patch.ed; state.round = null; state.set = 0; }
+  if(patch.round !== undefined && patch.round !== state.round){ state.round = patch.round; state.set = 0; }
+  if(patch.set !== undefined) state.set = patch.set;
+  writeQuery();
+  renderAll();
+  if(scrollToStage){
+    var el = document.getElementById('stageHost');
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+}
+
+/* ---- breadcrumb ---- */
+function renderCrumb(){
+  var host = document.getElementById('crumb');
+  var parts = ['<a href="#" data-crumb="root">Past Papers</a>'];
+  if(state.o === 'bdpho'){
+    parts.push('<a href="#" data-crumb="bdpho">BdPhO</a>');
+    if(state.cat) parts.push('<a href="#" data-crumb="cat">Category ' + esc(state.cat) + '</a>');
+    if(state.ed) parts.push('<a href="#" data-crumb="ed">' + bnOrd(state.ed) + '</a>');
+    if(state.round) parts.push('<span>' + roundLabel(state.round) + '</span>');
+  } else if(state.o === 'ipho'){
+    parts.push('<span>IPhO</span>');
+  } else if(state.o === 'apho'){
+    parts.push('<span>APhO</span>');
+  }
+  host.innerHTML = parts.join('<span class="sep">›</span>');
+  host.querySelectorAll('[data-crumb]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var k = a.getAttribute('data-crumb');
+      if(k === 'root') setState({o:'bdpho', cat:null, ed:null, round:null, set:0});
+      else if(k === 'bdpho') setState({o:'bdpho', cat:null, ed:null, round:null, set:0});
+      else if(k === 'cat') setState({cat: state.cat, ed:null, round:null, set:0});
+      else if(k === 'ed') setState({round:null, set:0});
+    });
+  });
+}
+
+/* ---- step 1: olympiad cards ---- */
+function renderOlympCards(){
+  var host = document.getElementById('olympCards');
+  host.innerHTML = '';
+  var cards = [];
+  if(B){
+    cards.push({o:'bdpho', big:'BdPhO', bn:'বাংলাদেশ পদার্থবিজ্ঞান অলিম্পিয়াড', en:'Bangladesh Physics Olympiad',
+      p: B.note, tag: '<span class="badge b-gold">' + bn(totalVerified()) + 'টি PDF যাচাইকৃত</span>'});
+  }
+  (D ? D.others : []).forEach(function(x){
+    cards.push({o:x.id, big:x.short, bn:x.bn, en:x.name, p:x.note,
+      tag: '<span class="badge b-indigo">বহিঃস্থ আর্কাইভ ↗</span>'});
+  });
+  cards.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ol-card' + (state.o === c.o ? ' on' : '');
+    b.innerHTML = '<span class="tag">' + c.tag + '</span><div class="big">' + esc(c.big) + '</div>' +
+      '<div class="bn">' + esc(c.bn) + '</div><div class="en">' + esc(c.en) + '</div><p>' + esc(c.p) + '</p>';
+    b.addEventListener('click', function(){ setState({o: c.o}); });
+    host.appendChild(b);
+  });
+}
+
+/* ---- steps 2-4 ---- */
+function renderCat(){
+  var step = document.getElementById('stepCat');
+  if(state.o !== 'bdpho'){ step.style.display = 'none'; return; }
+  step.style.display = 'block';
+  var host = document.getElementById('catBlocks');
+  host.innerHTML = '';
+  CATS.forEach(function(c){
+    var v = countVerified(null, c);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ol-pick' + (state.cat === c ? ' on' : '');
+    b.innerHTML = '<span>Category ' + c + '</span><small>' + (v > 0 ? bn(v) + 'টি PDF যাচাইকৃত' : 'এখনো যাচাইকৃত PDF নেই') + '</small>';
+    b.addEventListener('click', function(){ setState({cat: c}); });
+    host.appendChild(b);
+  });
+}
+function renderEd(){
+  var step = document.getElementById('stepEd');
+  if(state.o !== 'bdpho' || !state.cat){ step.style.display = 'none'; return; }
+  step.style.display = 'block';
+  var host = document.getElementById('edGrid');
+  host.innerHTML = '';
+  for(var ed = 17; ed >= 1; ed--){
+    (function(e){
+      var bg = edBadge(e);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'edbtn' + (state.ed === e ? ' on' : '');
+      b.innerHTML = esc(bnOrd(e)) + ' BdPhO<small><span class="badge ' + bg.cls + '">' + esc(bg.t) + '</span></small>';
+      b.addEventListener('click', function(){ setState({ed: e}); });
+      host.appendChild(b);
+    })(ed);
+  }
+}
+function renderRound(){
+  var step = document.getElementById('stepRound');
+  if(state.o !== 'bdpho' || !state.cat || !state.ed){ step.style.display = 'none'; return; }
+  step.style.display = 'block';
+  var host = document.getElementById('roundBlocks');
+  host.innerHTML = '';
+  ROUNDS.forEach(function(r){
+    var rd = roundData(state.ed, state.cat, r[0]);
+    if(!rd) return; /* this edition+category has no such round — hide it */
+    var sub = '';
+    if(rd){
+      if(rd.status === 'verified') sub = bn(rd.sets.length) + 'টি সেট';
+      else if(rd.status === 'empty') sub = 'খালি — কোনো PDF নেই';
+      else sub = 'এখনো যাচাই হয়নি';
+    }
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ol-pick ghost' + (state.round === r[0] ? ' on' : '');
+    b.innerHTML = '<span>' + esc(r[1]) + '</span><small>' + esc(sub) + '</small>';
+    b.addEventListener('click', function(){ setState({round: r[0]}); });
+    host.appendChild(b);
+  });
+}
+function renderSetChips(){
+  var step = document.getElementById('stepSet');
+  if(state.o !== 'bdpho' || !state.round){ step.style.display = 'none'; return; }
+  var rd = roundData(state.ed, state.cat, state.round);
+  if(!rd || !rd.sets.length){ step.style.display = 'none'; return; }
+  step.style.display = 'block';
+  var host = document.getElementById('setBlocks');
+  host.innerHTML = '';
+  rd.sets.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ol-pick ghost' + (state.set === i ? ' on' : '');
+    b.innerHTML = '<span>' + esc(s.title) + '</span><small>' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + '</small>';
+    b.addEventListener('click', function(){ setState({set: i}, true); });
+    host.appendChild(b);
+  });
+}
+
+/* ---- external archive panel (IPhO / APhO) ---- */
+function renderExt(){
+  var host = document.getElementById('extPanel');
+  if(state.o === 'bdpho'){ host.style.display = 'none'; host.innerHTML = ''; return; }
+  var x = null;
+  (D.others || []).forEach(function(o){ if(o.id === state.o) x = o; });
+  if(!x){ host.style.display = 'none'; return; }
+  host.style.display = 'block';
+  var html = '<div class="ext-card rise"><h3>' + esc(x.short) + ' — ' + esc(x.bn) + '</h3>' +
+    '<p>' + esc(x.note) + ' এই অলিম্পিয়াডের সেটগুলো এই সাইটে রাখা হয়নি — নিচের অফিসিয়াল আর্কাইভ থেকে সরাসরি দেখুন।</p>';
+  if(x.url) html += '<a class="go" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.urlLabel || x.url) + ' ↗</a>';
+  if(x.archiveUrl) html += '<a class="go gold" href="' + esc(x.archiveUrl) + '" target="_blank" rel="noopener">' + esc(x.archiveLabel || x.archiveUrl) + ' ↗</a>';
+  if(!x.url) html += '<p>অফিসিয়াল আর্কাইভের লিংক এখনো যোগ করা হয়নি — শীঘ্রই আসছে।</p>';
+  html += '</div>';
+  host.innerHTML = html;
+}
+
+/* ---- PDF stage ---- */
+function renderStage(){
+  var host = document.getElementById('stageHost');
+  host.innerHTML = '';
+  if(state.o !== 'bdpho' || !state.round) return;
+  var rd = roundData(state.ed, state.cat, state.round);
+  if(!rd) return;
+  var stage = document.createElement('div');
+  stage.className = 'stage';
+  var inner = document.createElement('div');
+  inner.className = 'stage-in rise';
+  stage.appendChild(inner);
+
+  if(rd.status === 'empty'){
+    inner.innerHTML = '<div class="empty-box"><span class="big-ic">📭</span><b>এই সংস্করণে bdpho.org-এ এখনো কোনো প্রশ্নপত্র আপলোড হয়নি।</b><br>' +
+      bnOrd(state.ed) + ' BdPhO • Category ' + esc(state.cat) + ' • ' + roundLabel(state.round) +
+      '<br><a href="' + esc(rd.source) + '" target="_blank" rel="noopener">bdpho.org-এ মূল পাতা দেখুন ↗</a></div>';
+  } else if(rd.status === 'unchecked'){
+    inner.innerHTML = '<div class="empty-box"><span class="big-ic">🔍</span><b>এখনো যাচাই হয়নি — মূল পাতা দেখুন।</b><br>' +
+      bnOrd(state.ed) + ' BdPhO • Category ' + esc(state.cat) + ' • ' + roundLabel(state.round) +
+      ' — এই সংস্করণের সেটগুলো এখনো যাচাই করা হয়নি, তাই এখানে কোনো PDF লিংক দেওয়া হয়নি।' +
+      '<br><a href="' + esc(rd.source) + '" target="_blank" rel="noopener">bdpho.org-এ মূল পাতা দেখুন ↗</a></div>';
+  } else {
+    var s = rd.sets[state.set] || rd.sets[0];
+    var idx = rd.sets.indexOf(s);
+    var head = document.createElement('div');
+    head.className = 'set-head';
+    head.innerHTML = '<span class="kind ' + (s.kind === 'solution' ? 's' : 'q') + '">' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + '</span>' +
+      '<h3>' + esc(bnOrd(state.ed)) + ' BdPhO — Category ' + esc(state.cat) + ' • ' + esc(s.title) + '</h3>';
+    inner.appendChild(head);
+    if(rd.note){
+      var rn = document.createElement('p');
+      rn.className = 'set-note';
+      rn.textContent = 'ℹ️ ' + rd.note;
+      inner.appendChild(rn);
+    }
+    if(s.note){
+      var nt = document.createElement('p');
+      nt.className = 'set-note';
+      nt.textContent = 'ℹ️ ' + s.note;
+      inner.appendChild(nt);
+    }
+    var viewer = document.createElement('div');
+    viewer.className = 'viewer';
+    var fr = document.createElement('iframe');
+    fr.src = s.pdf;
+    fr.title = s.title + ' — PDF';
+    fr.setAttribute('loading', 'lazy');
+    viewer.appendChild(fr);
+    inner.appendChild(viewer);
+    var tip = document.createElement('p');
+    tip.className = 'viewer-tip';
+    tip.innerHTML = 'PDF না দেখালে <a href="' + esc(s.pdf) + '" target="_blank" rel="noopener">নতুন ট্যাবে খুলুন ↗</a> — ব্রাউজারের PDF ভিউয়ারে খুলবে।';
+    inner.appendChild(tip);
+
+    var bar = document.createElement('div');
+    bar.className = 'stage-bar';
+    bar.innerHTML = '<span>সেট ' + bn(idx + 1) + ' / ' + bn(rd.sets.length) + '</span>' +
+      '<span class="stage-prog"><i style="width:' + Math.round((idx + 1) / rd.sets.length * 100) + '%"></i></span>' +
+      '<span>' + bn(Math.round((idx + 1) / rd.sets.length * 100)) + '%</span>';
+    inner.appendChild(bar);
+
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    rd.sets.forEach(function(ss, i){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot' + (i === idx ? ' on' : '') + (ss.kind === 'solution' ? ' sol' : '');
+      d.textContent = bn(i + 1);
+      d.setAttribute('aria-label', ss.title);
+      d.title = ss.title;
+      d.addEventListener('click', function(){ setState({set: i}, true); });
+      dots.appendChild(d);
+    });
+    inner.appendChild(dots);
+
+    var btns = document.createElement('div');
+    btns.className = 'stage-btns';
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'sbtn w'; prev.textContent = '◀ আগের সেট';
+    prev.disabled = idx <= 0;
+    prev.addEventListener('click', function(){ setState({set: idx - 1}, true); });
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'sbtn y'; next.textContent = 'পরের সেট ▶';
+    next.disabled = idx >= rd.sets.length - 1;
+    next.addEventListener('click', function(){ setState({set: idx + 1}, true); });
+    var open = document.createElement('a');
+    open.className = 'sbtn g'; open.href = s.pdf; open.target = '_blank'; open.rel = 'noopener';
+    open.textContent = 'নতুন ট্যাবে খুলুন ↗';
+    var dl = document.createElement('a');
+    dl.className = 'sbtn w'; dl.href = s.pdf; dl.setAttribute('download', '');
+    dl.textContent = 'PDF ডাউনলোড ↓';
+    var copy = document.createElement('button');
+    copy.type = 'button'; copy.className = 'sbtn w'; copy.textContent = '🔗 লিংক কপি করো';
+    copy.addEventListener('click', function(){
+      var url = location.href;
+      function done(){ copy.textContent = '✓ কপি হয়েছে'; setTimeout(function(){ copy.textContent = '🔗 লিংক কপি করো'; }, 2000); toast('লিংক কপি হয়েছে 📋'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url); done(); }); }
+      else { fallbackCopy(url); done(); }
+    });
+    btns.appendChild(prev); btns.appendChild(next); btns.appendChild(open); btns.appendChild(dl); btns.appendChild(copy);
+    inner.appendChild(btns);
+
+    var src = document.createElement('p');
+    src.className = 'src-link';
+    src.innerHTML = 'উৎস: <a href="' + esc(rd.source) + '" target="_blank" rel="noopener">bdpho.org-এ মূল পাতা ↗</a> • সব PDF bdpho.org-এর — © Bangladesh Physics Olympiad';
+    inner.appendChild(src);
+  }
+  host.appendChild(stage);
+}
+function fallbackCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }catch(e){}
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+function renderAll(){
+  renderCrumb();
+  renderOlympCards();
+  renderCat();
+  renderEd();
+  renderRound();
+  renderSetChips();
+  renderExt();
+  renderStage();
+}
+
+/* ---- chrome: clock, scroll buttons, donate copy ---- */
+(function(){
+  var c = document.querySelector('.dhakaclock');
+  if(c){
+    var tick = function(){ try{ c.textContent = new Date().toLocaleTimeString('bn-BD', {timeZone:'Asia/Dhaka', hour:'2-digit', minute:'2-digit', second:'2-digit'}); }catch(e){ c.textContent = new Date().toLocaleTimeString(); } };
+    tick(); setInterval(tick, 1000);
+  }
+  document.getElementById('btnTop').addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+  document.getElementById('btnDown').addEventListener('click', function(){ window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'}); });
+  var dn = document.getElementById('donateNum');
+  if(dn) dn.addEventListener('click', function(){
+    var num = dn.textContent.trim();
+    function done(){ toast('নম্বর কপি হয়েছে: ' + num); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(num).then(done, function(){ fallbackCopy(num); done(); }); }
+    else { fallbackCopy(num); done(); }
+  });
+})();
+
+if(D && D.meta && D.meta.sourceNote) document.getElementById('srcNoteText').textContent = D.meta.sourceNote;
+if(D) document.getElementById('stPdf').textContent = bn(totalVerified());
+if(!D){
+  document.getElementById('stageHost').innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">⚠️ olympiads-data.js লোড হয়নি — পাতাটি রিফ্রেশ করে দেখুন।</p></div>';
+}
+readQuery();
+renderAll();
+});
+</script>
+</body>
+</html>
