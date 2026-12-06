@@ -316,7 +316,7 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
   </div>
 
   <div class="ol-step" id="stepSet" style="display:none">
-    <div class="ol-lab"><span class="n">৫</span> সেট বেছে নাও — বামে কার্ড, ডানে PDF</div>
+    <div class="ol-lab"><span class="n">৫</span> সেট বেছে নাও — নিচে PDF দেখো</div>
     <div class="ol-blocks" id="setBlocks"></div>
   </div>
 
@@ -936,12 +936,19 @@ function renderStage(){
   var inner = document.createElement('div');
   inner.className = 'stage-in rise';
   stage.appendChild(inner);
+  /* step-5 heading follows the set: split wording only when it has cards */
+  function setStepLab(hasCards){
+    var lab = document.querySelector('#stepSet .ol-lab');
+    if(lab) lab.innerHTML = '<span class="n">৫</span> সেট বেছে নাও — ' + (hasCards ? 'বামে কার্ড, ডানে PDF' : 'নিচে PDF দেখো');
+  }
 
   if(rd.status === 'empty'){
+    setStepLab(false);
     inner.innerHTML = '<div class="empty-box"><span class="big-ic">📭</span><b>এই সংস্করণে bdpho.org-এ এখনো কোনো প্রশ্নপত্র আপলোড হয়নি।</b><br>' +
       bnOrd(state.ed) + ' BdPhO • Category ' + esc(state.cat) + ' • ' + roundLabel(state.round) +
       '<br><a href="' + esc(rd.source) + '" target="_blank" rel="noopener">bdpho.org-এ মূল পাতা দেখুন ↗</a></div>';
   } else if(rd.status === 'unchecked'){
+    setStepLab(false);
     inner.innerHTML = '<div class="empty-box"><span class="big-ic">🔍</span><b>এখনো যাচাই হয়নি — মূল পাতা দেখুন।</b><br>' +
       bnOrd(state.ed) + ' BdPhO • Category ' + esc(state.cat) + ' • ' + roundLabel(state.round) +
       ' — এই সংস্করণের সেটগুলো এখনো যাচাই করা হয়নি, তাই এখানে কোনো PDF লিংক দেওয়া হয়নি।' +
@@ -974,6 +981,7 @@ function renderStage(){
     var fs = flipSetFor(state.ed, state.cat, state.round, idx);
     var nat = (state.round === 'national') ? natSetFor(state.ed, state.cat) : null;
     var hasCards = !!(fs && fs.questions && fs.questions.length);
+    setStepLab(hasCards);
     var fsProblems = (fs && fs.problems && fs.problems.length) ? fs.problems : null;
     var hasProbs = !!nat || !!fsProblems;
     var pdfOnly = [];
