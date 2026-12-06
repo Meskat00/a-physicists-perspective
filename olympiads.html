@@ -278,8 +278,8 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
   <div class="hstat"><b>১৭</b><span>BdPhO সংস্করণ</span></div>
   <div class="hstat"><b>৪</b><span>ক্যাটাগরি (A–D)</span></div>
   <div class="hstat"><b>৩</b><span>অলিম্পিয়াড</span></div>
-  <div class="hstat"><b>৪৭০</b><span>ফ্লিপ-কার্ড প্রশ্ন (২৪ সেট)</span></div>
-  <div class="hstat"><b>১৩</b><span>জাতীয় রাউন্ডের সমস্যা (সমাধানসহ)</span></div>
+  <div class="hstat"><b>১৪৭৯</b><span>ফ্লিপ-কার্ড প্রশ্ন (১৭৭ সেট)</span></div>
+  <div class="hstat"><b>১৩৩</b><span>জাতীয় রাউন্ডের সমস্যা (সমাধানসহ)</span></div>
 </div>
 </div></header>
 
@@ -580,8 +580,9 @@ function renderSetChips(){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ol-pick ghost' + (state.set === i ? ' on' : '');
-    var hasCards = !!flipSetFor(state.ed, state.cat, state.round, i);
-    var hasNat = (state.round === 'national' && s.kind === 'question' && !!natSetFor(state.ed, state.cat));
+    var fset = flipSetFor(state.ed, state.cat, state.round, i);
+    var hasCards = !!(fset && fset.questions && fset.questions.length);
+    var hasNat = (state.round === 'national' && s.kind === 'question' && !!natSetFor(state.ed, state.cat)) || !!(fset && fset.problems && fset.problems.length);
     b.innerHTML = '<span>' + esc(s.title) + '</span><small>' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + (hasCards ? ' • 🃏 কার্ড' : '') + (hasNat ? ' • 📖 সমাধান' : '') + '</small>';
     b.addEventListener('click', function(){ setState({set: i}, true); });
     host.appendChild(b);
@@ -607,6 +608,11 @@ function renderExt(){
 
 /* ---- flip cards (per-question practice for sets that have card data) ---- */
 function olMath(el){ if(!el||!window.renderMathInElement)return; try{ renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"$$",right:"$$",display:true}],throwOnError:false}); }catch(e){} }
+/* optional bilingual text: skip the div entirely when the text is missing/empty
+   (some papers are English-only; a few 7th-edition problems have no q_en/q_bn) */
+function enDiv(x){ return x ? '<div class="fl-q-en">' + x + '</div>' : ''; }
+function bnDiv(x){ return x ? '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + x + '</div>' : ''; }
+function txtOrEmpty(x){ return (x === null || x === undefined) ? '' : x; }
 var FLIP = { key:null, mode:'pdf', idx:0, score:0, answered:false, results:[] };
 var FL_LETTERS = ['ক','খ','গ','ঘ','ঙ'];
 function flipKey(ed, cat, rnd, i){ return ed + '|' + cat + '|' + rnd + '|' + i; }
@@ -623,7 +629,7 @@ function flRenderDots(){
   var host = document.getElementById('flDots');
   if(!host) return;
   var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
-  if(!fs) return;
+  if(!fs || !fs.questions) return;
   host.innerHTML = fs.questions.map(function(_, i){
     var cls = 'fl-dot';
     if(FLIP.results[i] === 'ok') cls += ' ok';
@@ -637,7 +643,7 @@ function flShow(i){
   var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
   var card = document.getElementById('flCard');
   var front = document.getElementById('flFront');
-  if(!fs || !card || !front) return;
+  if(!fs || !fs.questions || !card || !front) return;
   FLIP.idx = i;
   FLIP.answered = false;
   card.classList.remove('flipped');
@@ -645,8 +651,8 @@ function flShow(i){
   var unans = (q.answer === null || q.answer === undefined);
   front.innerHTML = '<div class="fl-toprow"><span class="fl-qnum">প্রশ্ন ' + bn(i + 1) + '</span>' +
     '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + roundLabel(state.round) + ' • Set ' + bn(state.set + 1) + '</span></span></div>' +
-    '<div class="fl-q-en">' + q.q_en + '</div>' +
-    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + q.q_bn + '</div>' +
+    enDiv(q.q_en) +
+    bnDiv(q.q_bn) +
     (q.fig ? '<a class="fl-figlink" href="' + esc(q.fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(q.fig) + '" alt="প্রশ্নের চিত্র"></a>' : '') +
     '<div class="fl-opts">' + q.options.map(function(o, j){
       return '<button type="button" class="fl-opt" data-j="' + j + '"><span class="fl-badge">' + FL_LETTERS[j] + '</span><span>' + o + '</span></button>';
@@ -673,7 +679,7 @@ function flPick(j){
   var front = document.getElementById('flFront');
   var back = document.getElementById('flBack');
   var card = document.getElementById('flCard');
-  if(!fs || !front || !back || !card) return;
+  if(!fs || !fs.questions || !front || !back || !card) return;
   var q = fs.questions[FLIP.idx];
   var unans = (q.answer === null || q.answer === undefined);
   var correct = !unans && j === q.answer;
@@ -696,7 +702,12 @@ function flPick(j){
     verdictHtml = '<div class="fl-verdict warn">' +
       '<span class="mark">⚠</span>' +
       '<span><h2>ছাপা অপশনে সঠিক উত্তর নেই</h2><p>প্রশ্নপত্রে ভুল ছাপা হয়েছে — সঠিক উত্তরটি নিচে দেখো।</p></span></div>';
-    ansHtml = '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর (প্রশ্নপত্রের অপশনে নেই)</div><div class="txt">' + q.trueAnswer + '</div></div>';
+    /* other-edition null-answer questions carry NO trueAnswer — the correct
+       value is stated in why/notes (shown below), never guessed. Only the
+       15th edition's 3 solved questions have a trueAnswer string. */
+    ansHtml = q.trueAnswer
+      ? '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর (প্রশ্নপত্রের অপশনে নেই)</div><div class="txt">' + q.trueAnswer + '</div></div>'
+      : '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর (প্রশ্নপত্রের অপশনে নেই)</div><div class="txt">সঠিক মানটি নিচের ব্যাখ্যায় দেওয়া আছে — ছাপা অপশনগুলোর কোনোটিই সঠিক নয়।</div></div>';
   } else {
     verdictHtml = '<div class="fl-verdict ' + (correct ? 'good' : 'bad') + '">' +
       '<span class="mark">' + (correct ? '✓' : '✕') + '</span>' +
@@ -724,7 +735,7 @@ function flPick(j){
 function flDone(){
   var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
   var host = document.getElementById('flHost');
-  if(!fs || !host) return;
+  if(!fs || !fs.questions || !host) return;
   var pct = Math.round(FLIP.score / fs.questions.length * 100);
   var unansCount = fs.questions.filter(function(q){ return q.answer === null || q.answer === undefined; }).length;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
@@ -741,7 +752,7 @@ function flDone(){
 function flBuildDeck(){
   var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
   var host = document.getElementById('flHost');
-  if(!fs || !host) return;
+  if(!fs || !fs.questions || !host) return;
   FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = [];
   host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="flCard">' +
     '<div class="fl-face front" id="flFront"></div><div class="fl-face back" id="flBack"></div>' +
@@ -754,7 +765,13 @@ function flBuildDeck(){
 }
 
 /* ---- national problems (problem/solution cards, no options/scoring) ---- */
-var NP = { key:null, idx:0 };
+/* NP.problems is the current problems array: either a nationalSets entry's
+   problems (national rounds) or a flip set's own written part (mixed-format /
+   written-only regional/selection sets). NP.label is the round label for the
+   tags; NP.hasSolution is true only when an official solution PDF exists for
+   this set (15th edition) — only then does verifiedAgainstSolution:false mean
+   a disagreement with the official solution. */
+var NP = { key:null, idx:0, problems:null, label:'জাতীয় রাউন্ড', hasSolution:false };
 function natKey(ed, cat){ return ed + '|' + cat; }
 function natSetFor(ed, cat){
   return (D && D.nationalSets) ? (D.nationalSets[natKey(ed, cat)] || null) : null;
@@ -780,31 +797,33 @@ function npMarksChip(m){ return (m === null || m === undefined) ? '' : '<span cl
 function npFigHtml(fig){ return fig ? '<a class="fl-figlink" href="' + esc(fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(fig) + '" alt="সমস্যার চিত্র"></a>' : ''; }
 function npPartFront(p){
   return '<div class="np-part"><div class="np-ph"><span class="np-pl">(' + esc(p.label) + ')</span>' + npMarksChip(p.marks) + '</div>' +
-    '<div class="fl-q-en">' + p.q_en + '</div>' +
-    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + p.q_bn + '</div>' +
+    enDiv(p.q_en) +
+    bnDiv(p.q_bn) +
     npFigHtml(p.fig) + '</div>';
 }
 function npPartBack(p){
+  var ansBox = (p.answer === null || p.answer === undefined)
+    ? '<div class="np-ans"><div class="lbl">উত্তর</div><div>এই অংশের কোনো সঙ্গত উত্তর নেই — ছাপা প্রশ্নে ভুল আছে; ব্যাখ্যায় দেখো।</div></div>'
+    : '<div class="np-ans"><div class="lbl">উত্তর</div><div>' + p.answer + '</div></div>';
+  var warn = (p.verifiedAgainstSolution === false && NP.hasSolution)
+    ? '<div class="np-warn">⚠️ অফিসিয়াল সমাধানের সাথে এখানে মতভেদ আছে — উপরের ব্যাখ্যায় দেখো।</div>' : '';
   return '<div class="np-part"><div class="np-ph"><span class="np-pl">(' + esc(p.label) + ')</span>' + npMarksChip(p.marks) + '</div>' +
     '<div class="np-sol">' + p.solution + '</div>' +
-    '<div class="np-ans"><div class="lbl">উত্তর</div><div>' + p.answer + '</div></div>' +
-    (p.verifiedAgainstSolution === false ? '<div class="np-warn">⚠️ অফিসিয়াল সমাধানের সাথে এখানে মতভেদ আছে — উপরের ব্যাখ্যায় দেখো।</div>' : '') +
+    ansBox + warn +
     (p.notes ? '<div class="fl-note">' + esc(p.notes) + '</div>' : '') + '</div>';
 }
 function npRenderDots(){
   var host = document.getElementById('npDots');
-  if(!host) return;
-  var ns = natSetFor(state.ed, state.cat);
-  if(!ns) return;
-  host.innerHTML = ns.problems.map(function(_, i){
+  if(!host || !NP.problems) return;
+  host.innerHTML = NP.problems.map(function(_, i){
     return '<span class="fl-dot' + (i === NP.idx ? ' cur' : '') + '"></span>';
   }).join('');
 }
 function npBackHtml(prob, last){
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমাধান</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">জাতীয় রাউন্ড</span></span></div>' +
-    '<div class="fl-q-en">' + prob.title_en + '</div>' +
-    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.title_bn + '</div>';
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + esc(NP.label) + '</span></span></div>' +
+    enDiv(prob.title_en) +
+    bnDiv(prob.title_bn);
   var seenSecs = [];
   npPartsOf(prob).forEach(function(sp){
     if(sp.sec && seenSecs.indexOf(sp.sec) < 0){
@@ -818,26 +837,26 @@ function npBackHtml(prob, last){
   return html;
 }
 function npShow(i){
-  var ns = natSetFor(state.ed, state.cat);
   var card = document.getElementById('npCard');
   var front = document.getElementById('npFront');
-  if(!ns || !card || !front) return;
+  if(!NP.problems || !card || !front) return;
   card.classList.remove('flipped');
-  var prob = ns.problems[i];
+  var prob = NP.problems[i];
+  if(!prob) return;
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমস্যা ' + bn(i + 1) + '</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">জাতীয় রাউন্ড</span>' + npMarksChip(prob.marks) + '</span></div>' +
-    '<div class="fl-q-en">' + prob.title_en + '</div>' +
-    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.title_bn + '</div>' +
-    '<div class="fl-q-en" style="margin-top:12px">' + prob.q_en + '</div>' +
-    '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + prob.q_bn + '</div>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + esc(NP.label) + '</span>' + npMarksChip(prob.marks) + '</span></div>' +
+    enDiv(prob.title_en) +
+    bnDiv(prob.title_bn) +
+    (prob.q_en ? '<div class="fl-q-en" style="margin-top:12px">' + prob.q_en + '</div>' : '') +
+    bnDiv(prob.q_bn) +
     npFigHtml(prob.fig);
   var seenSecs = [];
   npPartsOf(prob).forEach(function(sp){
     if(sp.sec && seenSecs.indexOf(sp.sec) < 0){
       seenSecs.push(sp.sec);
-      html += '<div class="np-sec"><h3>' + esc(sp.sec.label) + '. ' + sp.sec.title_en + '</h3>' +
-        '<div class="np-sec-q">' + sp.sec.q_en + '</div>' +
-        '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + sp.sec.q_bn + '</div></div>';
+      html += '<div class="np-sec"><h3>' + esc(sp.sec.label) + '. ' + txtOrEmpty(sp.sec.title_en) + '</h3>' +
+        (sp.sec.q_en ? '<div class="np-sec-q">' + sp.sec.q_en + '</div>' : '') +
+        bnDiv(sp.sec.q_bn) + '</div>';
     }
     html += npPartFront(sp.part);
   });
@@ -845,16 +864,16 @@ function npShow(i){
     '<div class="fl-hint">সমাধান দেখতে কার্ডটি উল্টে যাবে</div>';
   front.innerHTML = html;
   var cnt = document.getElementById('npCnt');
-  if(cnt) cnt.textContent = 'সমস্যা ' + bn(i + 1) + ' / ' + bn(ns.problems.length);
+  if(cnt) cnt.textContent = 'সমস্যা ' + bn(i + 1) + ' / ' + bn(NP.problems.length);
   var bar = document.getElementById('npBar');
-  if(bar) bar.style.width = (i / ns.problems.length * 100) + '%';
+  if(bar) bar.style.width = (i / NP.problems.length * 100) + '%';
   npRenderDots();
   olMath(front);
   var figImg = front.querySelector('.fl-fig');
   if(figImg) figImg.addEventListener('load', function(){ npSyncHeight(); });
   document.getElementById('npSolBtn').addEventListener('click', function(){
     var back = document.getElementById('npBack');
-    var last = i >= ns.problems.length - 1;
+    var last = i >= NP.problems.length - 1;
     back.innerHTML = npBackHtml(prob, last);
     olMath(back);
     card.classList.add('flipped');
@@ -869,27 +888,32 @@ function npShow(i){
   });
   requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
 }
-function npBuildDeck(){
-  var ns = natSetFor(state.ed, state.cat);
+/* problems: array of problem objects; label: round label for the tags;
+   hasSolution: true only when an official solution PDF exists for this set
+   (15th edition) — only then does verifiedAgainstSolution:false mean a
+   disagreement with the official solution. */
+function npBuildDeck(problems, label, hasSolution){
   var host = document.getElementById('npHost');
-  if(!ns || !host) return;
+  if(!problems || !problems.length || !host) return;
+  NP.problems = problems;
+  NP.label = label || 'জাতীয় রাউন্ড';
+  NP.hasSolution = !!hasSolution;
   NP.idx = 0;
   host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="npCard">' +
     '<div class="fl-face front" id="npFront"></div><div class="fl-face back" id="npBack"></div>' +
     '</div></div>' +
     '<div class="fl-dots" id="npDots"></div>' +
-    '<div class="fl-foot"><span id="npCnt">সমস্যা ১ / ' + bn(ns.problems.length) + '</span>' +
+    '<div class="fl-foot"><span id="npCnt">সমস্যা ১ / ' + bn(problems.length) + '</span>' +
     '<span class="fl-bar"><i id="npBar" style="width:5%"></i></span>' +
     '<span class="fl-score">📖 সমাধানসহ</span></div>';
   npShow(0);
 }
 function npDone(){
-  var ns = natSetFor(state.ed, state.cat);
   var host = document.getElementById('npHost');
-  if(!ns || !host) return;
+  if(!NP.problems || !host) return;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
     '<div class="ring">📖</div><h2>সব সমস্যা দেখা শেষ!</h2>' +
-    '<p>' + bn(ns.problems.length) + 'টি সমস্যা • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', জাতীয় রাউন্ড</p>' +
+    '<p>' + bn(NP.problems.length) + 'টি সমস্যা • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + esc(NP.label) + '</p>' +
     '<button type="button" class="fl-btn primary" id="npAgainBtn">আবার দেখো</button></div></div>';
   document.getElementById('npAgainBtn').addEventListener('click', function(){ NP.idx = 0; npBuildDeck(); });
 }
@@ -937,9 +961,15 @@ function renderStage(){
       nt.textContent = 'ℹ️ ' + s.note;
       inner.appendChild(nt);
     }
-    /* PDF / flip-cards mode toggle (only when this set has card data) */
+    /* PDF / cards / problems mode toggle (only when this set has card data).
+       A flip set may carry MCQs ("questions"), written problems ("problems"),
+       or both (mixed-format papers); national rounds carry problems in
+       nationalSets instead. One toggle holds up to three buttons. */
     var fs = flipSetFor(state.ed, state.cat, state.round, idx);
     var nat = (state.round === 'national') ? natSetFor(state.ed, state.cat) : null;
+    var hasCards = !!(fs && fs.questions && fs.questions.length);
+    var fsProblems = (fs && fs.problems && fs.problems.length) ? fs.problems : null;
+    var hasProbs = !!nat || !!fsProblems;
     var pdfOnly = [];
     var deckHost = null;
     var natHost = null;
@@ -953,7 +983,9 @@ function renderStage(){
       if(deckHost) deckHost.style.display = (m === 'cards') ? '' : 'none';
       if(natHost) natHost.style.display = (m === 'nat') ? '' : 'none';
       if(m === 'cards'){
-        if(FLIP.key !== flipKey(state.ed, state.cat, state.round, idx)){
+        /* rebuild if the deck host was destroyed by a stage re-render (the
+           #flCard element is gone) — not just when the key changed */
+        if(FLIP.key !== flipKey(state.ed, state.cat, state.round, idx) || !document.getElementById('flCard')){
           FLIP.key = flipKey(state.ed, state.cat, state.round, idx);
           flBuildDeck();
         } else {
@@ -961,49 +993,52 @@ function renderStage(){
         }
       }
       if(m === 'nat'){
-        if(NP.key !== natKey(state.ed, state.cat)){
-          NP.key = natKey(state.ed, state.cat);
-          npBuildDeck();
+        /* problems source: the national set for national rounds, else the
+           flip set's own written part (mixed-format / written-only sets) */
+        var srcKey = nat ? natKey(state.ed, state.cat) : flipKey(state.ed, state.cat, state.round, idx);
+        if(NP.key !== srcKey || !document.getElementById('npCard')){
+          NP.key = srcKey;
+          npBuildDeck(nat ? nat.problems : fsProblems, roundLabel(state.round), !!(nat && nat.solutionPdfUrl));
         } else {
           npSyncHeight();
         }
       }
     }
-    if(fs){
+    if(hasCards || hasProbs){
       var tog = document.createElement('div');
       tog.className = 'fl-toggle';
       pdfBtn = document.createElement('button');
       pdfBtn.type = 'button'; pdfBtn.className = 'fl-mode on'; pdfBtn.textContent = '📄 PDF দেখো';
-      cardBtn = document.createElement('button');
-      cardBtn.type = 'button'; cardBtn.className = 'fl-mode'; cardBtn.textContent = '🃏 কার্ডে অনুশীলন (' + bn(fs.questions.length) + 'টি)';
       pdfBtn.addEventListener('click', function(){ setFlMode('pdf'); });
-      cardBtn.addEventListener('click', function(){ setFlMode('cards'); });
-      tog.appendChild(pdfBtn); tog.appendChild(cardBtn);
+      tog.appendChild(pdfBtn);
+      if(hasCards){
+        cardBtn = document.createElement('button');
+        cardBtn.type = 'button'; cardBtn.className = 'fl-mode'; cardBtn.textContent = '🃏 কার্ডে অনুশীলন (' + bn(fs.questions.length) + 'টি)';
+        cardBtn.addEventListener('click', function(){ setFlMode('cards'); });
+        tog.appendChild(cardBtn);
+      }
+      if(hasProbs){
+        var nProbs = nat ? nat.problems.length : fsProblems.length;
+        natBtn = document.createElement('button');
+        natBtn.type = 'button'; natBtn.className = 'fl-mode'; natBtn.textContent = '📖 সমাধানসহ সমস্যা (' + bn(nProbs) + 'টি)';
+        natBtn.addEventListener('click', function(){ setFlMode('nat'); });
+        tog.appendChild(natBtn);
+      }
       inner.appendChild(tog);
-      deckHost = document.createElement('div');
-      deckHost.id = 'flHost';
-      deckHost.className = 'fl-host';
-      deckHost.style.display = 'none';
-      inner.appendChild(deckHost);
-    }
-    /* national problems toggle (only in national rounds that have problem data) */
-    if(nat){
-      var tog2 = document.createElement('div');
-      tog2.className = 'fl-toggle';
-      var pdfBtn2 = document.createElement('button');
-      pdfBtn2.type = 'button'; pdfBtn2.className = 'fl-mode on'; pdfBtn2.textContent = '📄 PDF দেখো';
-      natBtn = document.createElement('button');
-      natBtn.type = 'button'; natBtn.className = 'fl-mode'; natBtn.textContent = '📖 সমাধানসহ সমস্যা (' + bn(nat.problems.length) + 'টি)';
-      pdfBtn2.addEventListener('click', function(){ setFlMode('pdf'); });
-      natBtn.addEventListener('click', function(){ setFlMode('nat'); });
-      tog2.appendChild(pdfBtn2); tog2.appendChild(natBtn);
-      inner.appendChild(tog2);
-      pdfBtn = pdfBtn2;
-      natHost = document.createElement('div');
-      natHost.id = 'npHost';
-      natHost.className = 'fl-host';
-      natHost.style.display = 'none';
-      inner.appendChild(natHost);
+      if(hasCards){
+        deckHost = document.createElement('div');
+        deckHost.id = 'flHost';
+        deckHost.className = 'fl-host';
+        deckHost.style.display = 'none';
+        inner.appendChild(deckHost);
+      }
+      if(hasProbs){
+        natHost = document.createElement('div');
+        natHost.id = 'npHost';
+        natHost.className = 'fl-host';
+        natHost.style.display = 'none';
+        inner.appendChild(natHost);
+      }
     }
     var pdfWrap = document.createElement('div');
     pdfOnly.push(pdfWrap);
