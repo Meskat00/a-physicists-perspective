@@ -183,6 +183,12 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .fl-mode:hover{transform:translateY(-2px);border-color:#ffc800}
 .fl-mode.on{background:linear-gradient(135deg,#ffc800,#ff9d00);color:#231a00;border-color:transparent;box-shadow:0 10px 22px -8px rgba(245,184,0,.7)}
 .fl-host{margin-top:4px}
+/* Split view: flip-card deck on the left, PDF viewer beside it on the right.
+   Narrow screens stack them — cards first, PDF below. */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.split .fl-deck{max-width:none;margin:0}
+.split .fl-host{margin-top:0}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
 .fl-deck{perspective:1800px;max-width:680px;margin:0 auto}
 .fl-card{position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.25,.8,.25,1),height .5s ease;will-change:transform,height}
 .fl-card.flipped{transform:rotateY(180deg)}
@@ -310,7 +316,7 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
   </div>
 
   <div class="ol-step" id="stepSet" style="display:none">
-    <div class="ol-lab"><span class="n">৫</span> সেট বেছে নাও — নিচে PDF দেখো</div>
+    <div class="ol-lab"><span class="n">৫</span> সেট বেছে নাও — বামে কার্ড, ডানে PDF</div>
     <div class="ol-blocks" id="setBlocks"></div>
   </div>
 
@@ -973,13 +979,23 @@ function renderStage(){
     var pdfOnly = [];
     var deckHost = null;
     var natHost = null;
+    var splitWrap = null;
+    var pdfWrap = null;
     var pdfBtn = null, cardBtn = null, natBtn = null;
     function setFlMode(m){
       FLIP.mode = m;
       if(pdfBtn) pdfBtn.classList.toggle('on', m === 'pdf');
       if(cardBtn) cardBtn.classList.toggle('on', m === 'cards');
       if(natBtn) natBtn.classList.toggle('on', m === 'nat');
-      pdfOnly.forEach(function(el){ el.style.display = (m === 'cards' || m === 'nat') ? 'none' : ''; });
+      /* set nav (bar/dots/buttons/source) stays visible in the split view,
+         hidden only in problems mode */
+      pdfOnly.forEach(function(el){ el.style.display = (m === 'nat') ? 'none' : ''; });
+      if(pdfWrap) pdfWrap.style.display = (m === 'nat') ? 'none' : '';
+      if(splitWrap){
+        /* split view: cards left + PDF right; PDF-only mode: full-width PDF */
+        splitWrap.style.display = (m === 'nat') ? 'none' : '';
+        splitWrap.className = (m === 'cards') ? 'split' : '';
+      }
       if(deckHost) deckHost.style.display = (m === 'cards') ? '' : 'none';
       if(natHost) natHost.style.display = (m === 'nat') ? '' : 'none';
       if(m === 'cards'){
@@ -1030,7 +1046,6 @@ function renderStage(){
         deckHost.id = 'flHost';
         deckHost.className = 'fl-host';
         deckHost.style.display = 'none';
-        inner.appendChild(deckHost);
       }
       if(hasProbs){
         natHost = document.createElement('div');
@@ -1040,8 +1055,7 @@ function renderStage(){
         inner.appendChild(natHost);
       }
     }
-    var pdfWrap = document.createElement('div');
-    pdfOnly.push(pdfWrap);
+    pdfWrap = document.createElement('div');
     var viewer = document.createElement('div');
     viewer.className = 'viewer';
     var fr = document.createElement('iframe');
@@ -1054,7 +1068,15 @@ function renderStage(){
     tip.className = 'viewer-tip';
     tip.innerHTML = 'PDF না দেখালে <a href="' + esc(s.pdf) + '" target="_blank" rel="noopener">নতুন ট্যাবে খুলুন ↗</a> — ব্রাউজারের PDF ভিউয়ারে খুলবে।';
     pdfWrap.appendChild(tip);
-    inner.appendChild(pdfWrap);
+    if(hasCards){
+      /* cards left, PDF right — the split view is the default for this set */
+      splitWrap = document.createElement('div');
+      splitWrap.appendChild(deckHost);
+      splitWrap.appendChild(pdfWrap);
+      inner.appendChild(splitWrap);
+    } else {
+      inner.appendChild(pdfWrap);
+    }
 
     var bar = document.createElement('div');
     bar.className = 'stage-bar';
@@ -1112,6 +1134,11 @@ function renderStage(){
     src.innerHTML = 'উৎস: <a href="' + esc(rd.source) + '" target="_blank" rel="noopener">bdpho.org-এ মূল পাতা ↗</a> • সব PDF bdpho.org-এর — © Bangladesh Physics Olympiad';
     pdfOnly.push(src);
     inner.appendChild(src);
+    host.appendChild(stage);
+    /* default view on set click: split (cards left, PDF right) when the set
+       has cards, otherwise the PDF */
+    setFlMode(hasCards ? 'cards' : 'pdf');
+    return;
   }
   host.appendChild(stage);
 }
