@@ -190,6 +190,29 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .fl-pdfside{flex:0 0 auto;align-self:flex-start;margin-top:8px;font:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid transparent;background:linear-gradient(135deg,#ffc800,#ff9d00);color:#231a00;box-shadow:0 10px 22px -8px rgba(245,184,0,.7);transition:transform .2s ease,filter .2s ease;white-space:nowrap}
 .fl-pdfside:hover{transform:translateY(-2px);filter:brightness(1.07)}
 @media(max-width:900px){.fl-row{flex-direction:column;max-width:680px}.fl-pdfside{order:-1;margin-top:0;align-self:stretch;text-align:center}}
+/* ---- Chapter Wise section (top, right under the hero) ---- */
+.chap-sec{margin:6px 0 10px;background:linear-gradient(180deg,#ffffff,#fbfefb);border:2px solid #cfe8d8;border-radius:22px;padding:20px clamp(16px,3vw,26px);box-shadow:0 14px 34px -18px rgba(10,42,32,.25)}
+.chap-head h2{font-size:clamp(20px,3.4vw,26px);color:#0a2a20}
+.chap-head h2 span{color:#0a7a4b;font-size:.72em}
+.chap-head p{color:#3d4468;font-size:15px;line-height:1.65;margin-top:6px;max-width:780px}
+.chap-head p b{color:#0a7a4b}
+.chap-total{display:inline-block;margin-top:10px;font-weight:800;font-size:13.5px;color:#7a5b00;background:#fff7d6;border:1px solid #f0d47a;padding:5px 12px;border-radius:999px}
+.chap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.chap-card{font:inherit;text-align:left;cursor:pointer;background:#f2f7f4;border:1.5px solid #cfe8d8;border-radius:16px;padding:14px 16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.chap-card:hover{transform:translateY(-3px);border-color:#0a7a4b;box-shadow:0 14px 26px -14px rgba(10,122,75,.45)}
+.chap-card.on{border-color:#ffc800;box-shadow:0 0 0 3px rgba(255,200,0,.35);background:#fffdf0}
+.chap-en{display:block;font-weight:800;font-size:15.5px;color:#0c2b1e;line-height:1.35}
+.chap-bn{display:block;font-size:14px;color:#0a7a4b;font-weight:700;margin-top:2px}
+.chap-meta{display:block;font-size:13px;color:#5b6b82;margin-top:8px}
+.chap-meta b{color:#0a2a20}
+.chap-diff{display:flex;gap:4px;margin-top:8px}
+.chap-diff i{display:block;height:7px;border-radius:99px}
+.chap-diff .e{background:#0e9f63}
+.chap-diff .m{background:#ffc800}
+.chap-diff .h{background:#e0533d}
+.chap-book{display:block;font-size:12px;color:#8a94a8;margin-top:6px}
+@media(max-width:900px){.chap-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.chap-grid{grid-template-columns:1fr}}
 .fl-deck{perspective:1800px;max-width:680px;margin:0 auto}
 .fl-card{position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.25,.8,.25,1),height .5s ease;will-change:transform,height}
 .fl-card.flipped{transform:rotateY(180deg)}
@@ -291,6 +314,15 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 </div></header>
 
 <main class="wrap" id="main">
+<section class="chap-sec" id="chapSec" aria-label="Chapter Wise">
+  <div class="chap-head">
+    <h2>📚 Chapter Wise <span>— অধ্যায় অনুযায়ী</span></h2>
+    <p>সব সংস্করণের সব প্রশ্ন একসাথে — ক্যাটাগরি (A–D) নয়, অধ্যায় অনুযায়ী সাজানো, <b>সহজ থেকে কঠিন</b>। অধ্যায় বেছে নাও, কার্ডে সমাধান করো। অধ্যায়ের নাম <b>HC Verma</b> ও <b>Halliday / Resnick / Walker</b>-এর বই থেকে নেওয়া।</p>
+    <span class="chap-total" id="chapTotal"></span>
+  </div>
+  <div class="chap-grid" id="chapGrid"></div>
+</section>
+
 <nav class="crumb" id="crumb" aria-label="ব্রেডক্রাম্ব"></nav>
 
 <div class="card">
@@ -368,7 +400,7 @@ function roundLabel(r){
   return r === 'regional' ? 'আঞ্চলিক পর্ব' : r === 'national' ? 'জাতীয় পর্ব' : 'বাছাই পর্ব';
 }
 
-var state = { o:'bdpho', cat:null, ed:null, round:null, set:0 };
+var state = { o:'bdpho', cat:null, ed:null, round:null, set:0, chap:null };
 
 /* ---- data helpers ---- */
 function roundData(ed, cat, rnd){
@@ -458,6 +490,8 @@ function setState(patch, scrollToStage){
   if(patch.ed !== undefined && patch.ed !== state.ed){ state.ed = patch.ed; state.round = null; state.set = 0; }
   if(patch.round !== undefined && patch.round !== state.round){ state.round = patch.round; state.set = 0; }
   if(patch.set !== undefined) state.set = patch.set;
+  if(patch.chap !== undefined){ state.chap = patch.chap; if(!patch.chap){ CHAPMODE = false; CHAPSET = null; } }
+  if(patch.o !== undefined || patch.cat !== undefined || patch.ed !== undefined || patch.round !== undefined || patch.set !== undefined){ state.chap = null; CHAPMODE = false; CHAPSET = null; }
   writeQuery();
   renderAll();
   if(scrollToStage){
@@ -635,7 +669,7 @@ function flSyncHeight(){
 function flRenderDots(){
   var host = document.getElementById('flDots');
   if(!host) return;
-  var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
+  var fs = curFlipSet();
   if(!fs || !fs.questions) return;
   host.innerHTML = fs.questions.map(function(_, i){
     var cls = 'fl-dot';
@@ -647,7 +681,7 @@ function flRenderDots(){
   }).join('');
 }
 function flShow(i){
-  var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
+  var fs = curFlipSet();
   var card = document.getElementById('flCard');
   var front = document.getElementById('flFront');
   if(!fs || !fs.questions || !card || !front) return;
@@ -657,7 +691,7 @@ function flShow(i){
   var q = fs.questions[i];
   var unans = (q.answer === null || q.answer === undefined);
   front.innerHTML = '<div class="fl-toprow"><span class="fl-qnum">প্রশ্ন ' + bn(i + 1) + '</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + roundLabel(state.round) + ' • Set ' + bn(state.set + 1) + '</span></span></div>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span>' + chapMidTag() + chapGoldTag(q) + '</span></div>' +
     enDiv(q.q_en) +
     bnDiv(q.q_bn) +
     (q.fig ? '<a class="fl-figlink" href="' + esc(q.fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(q.fig) + '" alt="প্রশ্নের চিত্র"></a>' : '') +
@@ -682,7 +716,7 @@ function flShow(i){
 function flPick(j){
   if(FLIP.answered) return;
   FLIP.answered = true;
-  var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
+  var fs = curFlipSet();
   var front = document.getElementById('flFront');
   var back = document.getElementById('flBack');
   var card = document.getElementById('flCard');
@@ -740,14 +774,14 @@ function flPick(j){
   });
 }
 function flDone(){
-  var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
+  var fs = curFlipSet();
   var host = document.getElementById('flHost');
   if(!fs || !fs.questions || !host) return;
   var pct = Math.round(FLIP.score / fs.questions.length * 100);
   var unansCount = fs.questions.filter(function(q){ return q.answer === null || q.answer === undefined; }).length;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
-    '<div class="ring">🏆</div><h2>সেট শেষ!</h2><div class="big">' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</div>' +
-    '<p>' + bn(pct) + '% সঠিক • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1) +
+    '<div class="ring">🏆</div><h2>' + (CHAPMODE && CHAPSET ? 'অধ্যায় শেষ!' : 'সেট শেষ!') + '</h2><div class="big">' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</div>' +
+    '<p>' + bn(pct) + '% সঠিক • ' + (CHAPMODE && CHAPSET ? esc(CHAPSET.title_bn) + ' — ' + esc(CHAPSET.title_en) : bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1)) +
     (unansCount ? '<br>এই সেটের ' + bn(unansCount) + 'টি প্রশ্নের ছাপা অপশনে সঠিক উত্তর নেই — সেগুলো স্কোরের বাইরে' : '') + '</p>' +
     '<button type="button" class="fl-btn primary" id="flAgainBtn">আবার চেষ্টা করো</button></div></div>' +
     '<div class="fl-foot"><span>প্রশ্ন ' + bn(fs.questions.length) + ' / ' + bn(fs.questions.length) + '</span><span class="fl-bar"><i style="width:100%"></i></span><span class="fl-score">স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</span></div>';
@@ -757,7 +791,7 @@ function flDone(){
   });
 }
 function flBuildDeck(){
-  var fs = flipSetFor(state.ed, state.cat, state.round, state.set);
+  var fs = curFlipSet();
   var host = document.getElementById('flHost');
   if(!fs || !fs.questions || !host) return;
   FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = [];
@@ -828,7 +862,7 @@ function npRenderDots(){
 }
 function npBackHtml(prob, last){
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমাধান</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + esc(NP.label) + '</span></span></div>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span></span></div>' +
     enDiv(prob.title_en) +
     bnDiv(prob.title_bn);
   var seenSecs = [];
@@ -851,7 +885,7 @@ function npShow(i){
   var prob = NP.problems[i];
   if(!prob) return;
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমস্যা ' + bn(i + 1) + '</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span><span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span><span class="fl-tag gold">' + esc(NP.label) + '</span>' + npMarksChip(prob.marks) + '</span></div>' +
+    '<span class="fl-tags"><span class="fl-tag">BdPhO</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span>' + npMarksChip(prob.marks) + '</span></div>' +
     enDiv(prob.title_en) +
     bnDiv(prob.title_bn) +
     (prob.q_en ? '<div class="fl-q-en" style="margin-top:12px">' + prob.q_en + '</div>' : '') +
@@ -901,9 +935,12 @@ function npShow(i){
    disagreement with the official solution. */
 function npBuildDeck(problems, label, hasSolution){
   var host = document.getElementById('npHost');
+  problems = problems || NP.problems;
+  label = label || NP.label || 'জাতীয় রাউন্ড';
+  hasSolution = (hasSolution === undefined) ? NP.hasSolution : hasSolution;
   if(!problems || !problems.length || !host) return;
   NP.problems = problems;
-  NP.label = label || 'জাতীয় রাউন্ড';
+  NP.label = label;
   NP.hasSolution = !!hasSolution;
   NP.idx = 0;
   host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="npCard">' +
@@ -920,15 +957,172 @@ function npDone(){
   if(!NP.problems || !host) return;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
     '<div class="ring">📖</div><h2>সব সমস্যা দেখা শেষ!</h2>' +
-    '<p>' + bn(NP.problems.length) + 'টি সমস্যা • ' + bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + esc(NP.label) + '</p>' +
+    '<p>' + bn(NP.problems.length) + 'টি সমস্যা • ' + (CHAPMODE && CHAPSET ? esc(CHAPSET.title_bn) + ' — ' + esc(NP.label) : bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + esc(NP.label)) + '</p>' +
     '<button type="button" class="fl-btn primary" id="npAgainBtn">আবার দেখো</button></div></div>';
   document.getElementById('npAgainBtn').addEventListener('click', function(){ NP.idx = 0; npBuildDeck(); });
+}
+
+/* ---- Chapter Wise (all questions pooled by chapter, easy -> hard) ---- */
+var CHAPMODE = false;
+var CHAPSET = null; /* { id, title_en, title_bn, book, questions, problems } */
+function curFlipSet(){
+  if(CHAPMODE && CHAPSET) return CHAPSET;
+  return flipSetFor(state.ed, state.cat, state.round, state.set);
+}
+function diffWord(d){ return d === 1 ? 'সহজ' : d === 2 ? 'মাঝারি' : 'কঠিন'; }
+function chapMidTag(){
+  if(CHAPMODE && CHAPSET) return '<span class="fl-tag">' + esc(CHAPSET.title_bn) + '</span>';
+  return '<span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span>';
+}
+function chapGoldTag(q){
+  if(CHAPMODE && CHAPSET) return '<span class="fl-tag gold">' + diffWord(q._diff) + (q._src ? ' • ' + esc(q._src) : '') + '</span>';
+  return '<span class="fl-tag gold">' + roundLabel(state.round) + ' • Set ' + bn(state.set + 1) + '</span>';
+}
+function npMidTag(prob){
+  if(CHAPMODE && CHAPSET) return '<span class="fl-tag">' + diffWord(prob._diff) + (prob._src ? ' • ' + esc(prob._src) : '') + '</span>';
+  return '<span class="fl-tag">' + bnOrd(state.ed) + ' • Category ' + esc(state.cat) + '</span>';
+}
+function chapSourceLabel(ref){
+  var p = ref.set.split('|');
+  if(p.length === 2) return bnOrd(parseInt(p[0], 10)) + ' • Category ' + p[1] + ' • জাতীয়';
+  return bnOrd(parseInt(p[0], 10)) + ' • Category ' + p[1] + ' • ' + roundLabel(p[2]) + ' • Set ' + bn(parseInt(p[3], 10) + 1);
+}
+function resolveChapter(ch){
+  var qs = [], ps = [];
+  (ch.items || []).forEach(function(it){
+    var src = chapSourceLabel(it);
+    var p = it.set.split('|');
+    if(it.type === 'mcq'){
+      var fs = (D && D.flipSets) ? D.flipSets[it.set] : null;
+      var q = fs && fs.questions ? fs.questions[it.idx] : null;
+      if(q) qs.push(Object.assign({}, q, { _diff: it.difficulty, _src: src }));
+    } else {
+      var arr = null;
+      if(p.length === 4){ var fs2 = (D && D.flipSets) ? D.flipSets[it.set] : null; arr = fs2 ? fs2.problems : null; }
+      else { var ns = (D && D.nationalSets) ? D.nationalSets[it.set] : null; arr = ns ? ns.problems : null; }
+      var pb = arr ? arr[it.idx] : null;
+      if(pb) ps.push(Object.assign({}, pb, { _diff: it.difficulty, _src: src }));
+    }
+  });
+  return { questions: qs, problems: ps };
+}
+function renderChapters(){
+  var host = document.getElementById('chapGrid');
+  if(!host || !D || !D.chapterWise) return;
+  var total = 0;
+  host.innerHTML = D.chapterWise.map(function(ch){
+    var n = ch.items.length, e = 0, m = 0, h = 0;
+    ch.items.forEach(function(it){ if(it.difficulty === 1) e++; else if(it.difficulty === 2) m++; else h++; });
+    total += n;
+    var bar = '<span class="chap-diff">' +
+      (e ? '<i class="e" style="width:' + Math.round(e / n * 100) + '%"></i>' : '') +
+      (m ? '<i class="m" style="width:' + Math.round(m / n * 100) + '%"></i>' : '') +
+      (h ? '<i class="h" style="width:' + Math.round(h / n * 100) + '%"></i>' : '') + '</span>';
+    return '<button type="button" class="chap-card' + (state.chap === ch.id ? ' on' : '') + '" data-chap="' + esc(ch.id) + '">' +
+      '<span class="chap-en">' + esc(ch.title_en) + '</span>' +
+      '<span class="chap-bn">' + esc(ch.title_bn) + '</span>' +
+      '<span class="chap-meta"><b>' + bn(n) + 'টি প্রশ্ন</b> • ' + bn(e) + ' সহজ • ' + bn(m) + ' মাঝারি • ' + bn(h) + ' কঠিন</span>' +
+      bar +
+      '<span class="chap-book">' + esc(ch.book) + '</span></button>';
+  }).join('');
+  var tot = document.getElementById('chapTotal');
+  if(tot) tot.textContent = '📚 ' + bn(D.chapterWise.length) + 'টি অধ্যায় • ' + bn(total) + 'টি প্রশ্ন — সহজ থেকে কঠিন';
+  host.querySelectorAll('.chap-card').forEach(function(b){
+    b.addEventListener('click', function(){ setState({ chap: b.getAttribute('data-chap') }, true); });
+  });
+}
+function renderChapterDeck(){
+  var host = document.getElementById('stageHost');
+  host.innerHTML = '';
+  var ch = (D && D.chapterWise) ? D.chapterWise.filter(function(c){ return c.id === state.chap; })[0] : null;
+  if(!ch) return;
+  var res = resolveChapter(ch);
+  CHAPSET = { id: ch.id, title_en: ch.title_en, title_bn: ch.title_bn, book: ch.book, questions: res.questions, problems: res.problems };
+  CHAPMODE = true;
+  var stage = document.createElement('div');
+  stage.className = 'stage';
+  var inner = document.createElement('div');
+  inner.className = 'stage-in rise';
+  stage.appendChild(inner);
+  var head = document.createElement('div');
+  head.className = 'set-head';
+  head.innerHTML = '<span class="kind q">📚 Chapter Wise</span><h3>' + esc(ch.title_en) + ' — ' + esc(ch.title_bn) + '</h3>';
+  inner.appendChild(head);
+  var meta = document.createElement('p');
+  meta.className = 'set-note';
+  meta.textContent = '📖 ' + ch.book + ' • ' + bn(res.questions.length + res.problems.length) + 'টি প্রশ্ন • সহজ থেকে কঠিন সাজানো';
+  inner.appendChild(meta);
+  var hasQ = res.questions.length > 0, hasP = res.problems.length > 0;
+  var deckHost = null, natHost = null, cardBtn = null, probBtn = null;
+  function setChapMode(m){
+    if(cardBtn) cardBtn.classList.toggle('on', m === 'cards');
+    if(probBtn) probBtn.classList.toggle('on', m === 'nat');
+    if(deckHost) deckHost.style.display = (m === 'cards') ? '' : 'none';
+    if(natHost) natHost.style.display = (m === 'nat') ? '' : 'none';
+    if(m === 'cards'){
+      if(FLIP.key !== 'chap|' + ch.id || !document.getElementById('flCard')){
+        FLIP.key = 'chap|' + ch.id;
+        flBuildDeck();
+      } else { flSyncHeight(); }
+    }
+    if(m === 'nat'){
+      if(NP.key !== 'chap|' + ch.id || !document.getElementById('npCard')){
+        NP.key = 'chap|' + ch.id;
+        npBuildDeck(res.problems, ch.title_en, false);
+      } else { npSyncHeight(); }
+    }
+  }
+  if(hasQ || hasP){
+    var tog = document.createElement('div');
+    tog.className = 'fl-toggle';
+    if(hasQ){
+      cardBtn = document.createElement('button');
+      cardBtn.type = 'button'; cardBtn.className = 'fl-mode'; cardBtn.textContent = '🃏 কার্ডে অনুশীলন (' + bn(res.questions.length) + 'টি)';
+      cardBtn.addEventListener('click', function(){ setChapMode('cards'); });
+      tog.appendChild(cardBtn);
+    }
+    if(hasP){
+      probBtn = document.createElement('button');
+      probBtn.type = 'button'; probBtn.className = 'fl-mode'; probBtn.textContent = '📖 সমাধানসহ সমস্যা (' + bn(res.problems.length) + 'টি)';
+      probBtn.addEventListener('click', function(){ setChapMode('nat'); });
+      tog.appendChild(probBtn);
+    }
+    inner.appendChild(tog);
+    if(hasQ){
+      deckHost = document.createElement('div');
+      deckHost.id = 'flHost';
+      deckHost.className = 'fl-host';
+      deckHost.style.display = 'none';
+      inner.appendChild(deckHost);
+    }
+    if(hasP){
+      natHost = document.createElement('div');
+      natHost.id = 'npHost';
+      natHost.className = 'fl-host';
+      natHost.style.display = 'none';
+      inner.appendChild(natHost);
+    }
+  }
+  var btns = document.createElement('div');
+  btns.className = 'stage-btns';
+  var back = document.createElement('button');
+  back.type = 'button'; back.className = 'sbtn w'; back.textContent = '← সব অধ্যায়';
+  back.addEventListener('click', function(){
+    setState({ chap: null });
+    var g = document.getElementById('chapGrid');
+    if(g && g.scrollIntoView) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  btns.appendChild(back);
+  inner.appendChild(btns);
+  host.appendChild(stage);
+  setChapMode(hasQ ? 'cards' : 'nat');
 }
 
 /* ---- PDF stage ---- */
 function renderStage(){
   var host = document.getElementById('stageHost');
   host.innerHTML = '';
+  if(state.chap){ renderChapterDeck(); return; }
   if(state.o !== 'bdpho' || !state.round) return;
   var rd = roundData(state.ed, state.cat, state.round);
   if(!rd) return;
@@ -1166,6 +1360,7 @@ function toast(msg){
 }
 
 function renderAll(){
+  renderChapters();
   renderCrumb();
   renderOlympCards();
   renderCat();
