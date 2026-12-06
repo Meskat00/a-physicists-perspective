@@ -762,6 +762,7 @@ function flPick(j){
     '<button type="button" class="fl-btn primary" id="flNextBtn">' + (last ? 'ফলাফল দেখো' : 'পরের প্রশ্ন') + '</button></div>';
   olMath(back);
   setTimeout(function(){
+    void back.offsetHeight; /* lay out the new back content before the flip (see npSolBtn) */
     card.classList.add('flipped');
     requestAnimationFrame(function(){ flSyncHeight(); setTimeout(flSyncHeight, 150); });
   }, 550);
@@ -917,6 +918,12 @@ function npShow(i){
     var last = i >= NP.problems.length - 1;
     back.innerHTML = npBackHtml(prob, last);
     olMath(back);
+    /* repaint fix (2026-12-07): the back face content is written while the
+       face is turned away; force it to lay out BEFORE the flip, or Chromium
+       can keep a stale empty raster of the face (blank solution in Chapter
+       Wise mode). The MCQ flip avoids this with its 550 ms delay; this
+       keeps the problem flip instant. */
+    void back.offsetHeight;
     card.classList.add('flipped');
     requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
     document.getElementById('npBackBtn').addEventListener('click', function(){
