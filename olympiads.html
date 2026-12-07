@@ -332,6 +332,7 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .src-nsep{color:#9a3412;border-color:#fdba74;background:#fff7ed}
 .src-inpho{color:#0f766e;border-color:#5eead4;background:#f0fdfa}
 .src-ioqp{color:#6b21a8;border-color:#d8b4fe;background:#faf5ff}
+.src-bpho{color:#991b1b;border-color:#fca5a5;background:#fef2f2}
 .fl-verdict.warn{background:linear-gradient(135deg,#8a6d00,#b98a00 60%,#d9a400);box-shadow:0 10px 24px rgba(138,109,0,.35)}
 .np-sec{margin:16px 0 4px;padding:12px 14px;background:linear-gradient(90deg,#e9faf0,#f6fffa);border-left:3px solid #0a7a4b;border-radius:0 12px 12px 0}
 .np-sec h3{font-size:16.5px;color:#0c2b1e;margin-bottom:4px}
@@ -366,13 +367,13 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 <header class="hero"><div class="wrap hero-in">
 <div class="medal-row" aria-hidden="true">🥇 🥈 🥉</div>
 <h1>🏆 Olympiads — <span class="hl">অতীত প্রশ্নপত্র</span></h1>
-<p class="sub">BdPhO-র আঞ্চলিক, বাছাই ও জাতীয় পর্বের প্রশ্নপত্র আর সমাধান — সঙ্গে IPhO, APhO আর ভারতের NSEP ও INPhO-র অফিসিয়াল আর্কাইভ। এক ধাপ এক ধাপ করে বেছে নাও, PDF-টি এখানেই পড়ো।</p>
+<p class="sub">BdPhO-র আঞ্চলিক, বাছাই ও জাতীয় পর্বের প্রশ্নপত্র আর সমাধান — সঙ্গে IPhO, APhO, ভারতের NSEP ও INPhO আর UK-র BPhO-র অফিসিয়াল আর্কাইভ। এক ধাপ এক ধাপ করে বেছে নাও, PDF-টি এখানেই পড়ো।</p>
 <div class="hero-stats">
   <div class="hstat"><b id="stPdf">২৩৭</b><span>যাচাইকৃত PDF সেট</span></div>
   <div class="hstat"><b>১৭</b><span>BdPhO সংস্করণ</span></div>
   <div class="hstat"><b>৪</b><span>ক্যাটাগরি (A–D)</span></div>
-  <div class="hstat"><b>৫</b><span>অলিম্পিয়াড</span></div>
-  <div class="hstat"><b>২৩১১</b><span>ফ্লিপ-কার্ড প্রশ্ন (১৯২ সেট)</span></div>
+  <div class="hstat"><b>৬</b><span>অলিম্পিয়াড</span></div>
+  <div class="hstat"><b>২৭৪০</b><span>ফ্লিপ-কার্ড প্রশ্ন (২১৯ সেট)</span></div>
   <div class="hstat"><b>১৩৩</b><span>জাতীয় রাউন্ডের সমস্যা (সমাধানসহ)</span></div>
 </div>
 </div></header>
@@ -556,7 +557,7 @@ function totalVerified(){
    year. Returns [] for any other olympiad, so a stray ?yr= is dropped. */
 function olympYears(o){
   var out = [];
-  if((o !== 'ipho' && o !== 'apho' && o !== 'inpho' && o !== 'nsep') || !D) return out;
+  if((o !== 'ipho' && o !== 'apho' && o !== 'inpho' && o !== 'nsep' && o !== 'bpho-r0' && o !== 'bpho-r1' && o !== 'bpho-r2') || !D) return out;
   if(o === 'ipho' || o === 'apho'){
     var prefix = o === 'ipho' ? 'IPhO|' : 'APhO|';
     Object.keys(D.nationalSets || {}).forEach(function(k){
@@ -593,6 +594,36 @@ function olympYears(o){
         out.push({key:k, ykey:'ioqp-' + yr5, year:yr5, n:fs4.questions ? fs4.questions.length : 0, title:fs4.title || k, kind:'mcq'});
       }
     });
+  } else if(o === 'bpho-r0'){
+    Object.keys(D.flipSets || {}).forEach(function(k){
+      if(k.indexOf('BPhO-R0|') === 0){
+        var fs5 = D.flipSets[k];
+        var yk = k.split('|')[1];
+        if(yk === 'sample') out.push({key:k, ykey:'sample', year:0, n:fs5.questions ? fs5.questions.length : 0, title:fs5.title || k, kind:'mcq'});
+        else { var yr6 = parseInt(yk, 10); out.push({key:k, ykey:String(yr6), year:yr6, n:fs5.questions ? fs5.questions.length : 0, title:fs5.title || k, kind:'mcq'}); }
+      }
+    });
+  } else if(o === 'bpho-r1'){
+    /* one row per sitting year: S1 short questions (flipSets) + S2 long
+       problems (nationalSets) under the same key */
+    Object.keys(D.flipSets || {}).forEach(function(k){
+      if(k.indexOf('BPhO-R1|') === 0){
+        var fs6 = D.flipSets[k];
+        var ns6 = (D.nationalSets || {})[k];
+        var yr7 = parseInt(k.split('|')[1], 10);
+        var nS1 = fs6.questions ? fs6.questions.length : 0;
+        var nS2 = ns6 && ns6.problems ? ns6.problems.length : 0;
+        out.push({key:k, ykey:String(yr7), year:yr7, s1:nS1, s2:nS2, n:nS1 + nS2, title:fs6.title || k, kind:'mixed'});
+      }
+    });
+  } else if(o === 'bpho-r2'){
+    Object.keys(D.nationalSets || {}).forEach(function(k){
+      if(k.indexOf('BPhO-R2|') === 0){
+        var ns7 = D.nationalSets[k];
+        var yr8 = parseInt(k.split('|')[1], 10);
+        out.push({key:k, ykey:String(yr8), year:yr8, n:ns7.problems ? ns7.problems.length : 0, title:ns7.title || k, kind:'theory'});
+      }
+    });
   }
   out.sort(function(a, b){
     if(b.year !== a.year) return b.year - a.year;
@@ -606,7 +637,7 @@ function olympYears(o){
 }
 function olympCounts(o){
   var y = olympYears(o), p = 0, q = 0;
-  y.forEach(function(v){ if(v.kind === 'theory') p += v.n; else q += v.n; });
+  y.forEach(function(v){ if(v.kind === 'theory') p += v.n; else if(v.kind === 'mixed'){ p += v.s2 || 0; q += v.s1 || 0; } else q += v.n; });
   return {years:y.length, problems:p, questions:q};
 }
 /* Display label for one year row, e.g. 'INPhO ২০২৪', 'INPhO ২০০৯ • MCQ',
@@ -615,8 +646,9 @@ function olympYearLabel(o, ykey){
   var y = null;
   olympYears(o).forEach(function(v){ if(v.ykey === ykey) y = v; });
   if(!y) return '';
-  var short = o === 'ipho' ? 'IPhO' : o === 'apho' ? 'APhO' : o === 'inpho' ? 'INPhO' : 'NSEP';
+  var short = o === 'ipho' ? 'IPhO' : o === 'apho' ? 'APhO' : o === 'inpho' ? 'INPhO' : o === 'bpho-r0' ? 'BPhO R0' : o === 'bpho-r1' ? 'BPhO R1' : o === 'bpho-r2' ? 'BPhO R2' : 'NSEP';
   if(y.kind === 'mcq'){
+    if(y.key.indexOf('BPhO-R0|') === 0) return y.ykey === 'sample' ? 'BPhO R0 • Sample' : 'BPhO R0 ' + bn(y.year);
     if(y.key.indexOf('IOQP|') === 0) return 'IOQP ' + bn(y.year);
     if(y.key.indexOf('INPhO|') === 0) return 'INPhO ' + bn(y.year) + ' • MCQ';
     return 'NSEP ' + bn(y.year);
@@ -644,7 +676,7 @@ function readQuery(){
   try{
     var q = new URLSearchParams(location.search);
     var o = q.get('o');
-    if(o === 'bdpho' || o === 'ipho' || o === 'apho' || o === 'inpho' || o === 'nsep') state.o = o;
+    if(o === 'bdpho' || o === 'ipho' || o === 'apho' || o === 'inpho' || o === 'nsep' || o === 'bpho-r0' || o === 'bpho-r1' || o === 'bpho-r2') state.o = o;
     var yr = q.get('yr');
     if(yr){ var okYr = olympYears(state.o).some(function(v){ return v.ykey === yr; }); if(okYr) state.yr = yr; }
     var cat = q.get('cat');
@@ -707,8 +739,8 @@ function renderCrumb(){
     if(state.cat) parts.push('<a href="#" data-crumb="cat">Category ' + esc(state.cat) + '</a>');
     if(state.ed) parts.push('<a href="#" data-crumb="ed">' + bnOrd(state.ed) + '</a>');
     if(state.round) parts.push('<span>' + roundLabel(state.round) + '</span>');
-  } else if(state.o === 'ipho' || state.o === 'apho' || state.o === 'inpho' || state.o === 'nsep'){
-    var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : 'NSEP';
+  } else if(state.o === 'ipho' || state.o === 'apho' || state.o === 'inpho' || state.o === 'nsep' || state.o === 'bpho-r0' || state.o === 'bpho-r1' || state.o === 'bpho-r2'){
+    var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : state.o === 'bpho-r0' ? 'BPhO R0' : state.o === 'bpho-r1' ? 'BPhO R1' : state.o === 'bpho-r2' ? 'BPhO R2' : 'NSEP';
     parts.push('<a href="#" data-crumb="olym">' + short + '</a>');
     if(state.yr) parts.push('<span>' + esc(olympYearLabel(state.o, state.yr)) + '</span>');
   }
@@ -740,6 +772,9 @@ function renderOlympCards(){
     var tagTxt;
     if(x.id === 'inpho') tagTxt = bn(c.years) + 'টি সেট • ' + bn(c.problems) + 'টি সমস্যা • ' + bn(c.questions) + 'টি প্রশ্ন';
     else if(x.id === 'nsep') tagTxt = bn(c.years) + 'টি সেট • ' + bn(c.questions) + 'টি প্রশ্ন';
+    else if(x.id === 'bpho-r0') tagTxt = bn(c.years) + 'টি সেট • ' + bn(c.questions) + 'টি প্রশ্ন';
+    else if(x.id === 'bpho-r1') tagTxt = bn(c.years) + 'টি সেট • ' + bn(c.questions) + 'টি প্রশ্ন • ' + bn(c.problems) + 'টি সমস্যা';
+    else if(x.id === 'bpho-r2') tagTxt = bn(c.years) + 'টি সেট • ' + bn(c.problems) + 'টি সমস্যা';
     else tagTxt = bn(c.years) + 'টি বছর • ' + bn(c.problems) + 'টি সমস্যা';
     cards.push({o:x.id, big:x.short, bn:x.bn, en:x.name, p:x.note,
       tag: '<span class="badge b-indigo">' + tagTxt + '</span>'});
@@ -837,17 +872,19 @@ function renderSetChips(){
 /* ---- IPhO / APhO / INPhO / NSEP year list (step 2 for these olympiads) ---- */
 function renderYear(){
   var step = document.getElementById('stepYear');
-  if(state.o !== 'ipho' && state.o !== 'apho' && state.o !== 'inpho' && state.o !== 'nsep'){ step.style.display = 'none'; return; }
+  if(state.o !== 'ipho' && state.o !== 'apho' && state.o !== 'inpho' && state.o !== 'nsep' && state.o !== 'bpho-r0' && state.o !== 'bpho-r1' && state.o !== 'bpho-r2'){ step.style.display = 'none'; return; }
   step.style.display = 'block';
   var host = document.getElementById('yearBlocks');
   host.innerHTML = '';
-  var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : 'NSEP';
+  var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : state.o === 'bpho-r0' ? 'BPhO R0' : state.o === 'bpho-r1' ? 'BPhO R1' : state.o === 'bpho-r2' ? 'BPhO R2' : 'NSEP';
   olympYears(state.o).forEach(function(y){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ol-pick ghost' + (state.yr === y.ykey ? ' on' : '');
     var lab, sub;
     if(y.kind === 'theory'){ lab = short + ' ' + bn(y.year); sub = bn(y.n) + 'টি সমস্যা • সমাধানসহ'; }
+    else if(y.kind === 'mixed'){ lab = short + ' ' + bn(y.year); sub = 'Section 1: ' + bn(y.s1) + 'টি প্রশ্ন • Section 2: ' + bn(y.s2) + 'টি সমস্যা'; }
+    else if(y.key.indexOf('BPhO-R0|') === 0){ lab = y.ykey === 'sample' ? 'BPhO R0 • Sample' : 'BPhO R0 ' + bn(y.year); sub = bn(y.n) + 'টি প্রশ্ন • কার্ডে অনুশীলন'; }
     else if(y.key.indexOf('IOQP|') === 0){ lab = 'IOQP ' + bn(y.year); sub = bn(y.n) + 'টি প্রশ্ন • কার্ডে অনুশীলন'; }
     else if(y.key.indexOf('INPhO|') === 0){ lab = 'INPhO ' + bn(y.year) + ' • MCQ'; sub = bn(y.n) + 'টি প্রশ্ন • কার্ডে অনুশীলন'; }
     else { lab = 'NSEP ' + bn(y.year); sub = bn(y.n) + 'টি প্রশ্ন • কার্ডে অনুশীলন'; }
@@ -869,6 +906,7 @@ function renderExt(){
   var extTxt = deck === 'mcq' ? ' এই অলিম্পিয়াডের প্রশ্নগুলো কার্ডে অনুশীলন করা যায় — উপরে বছর বেছে নাও।'
     : deck === 'mixed' ? ' এই অলিম্পিয়াডের তত্ত্বীয় সমস্যা সমাধানসহ আর MCQ কার্ড — উপরে বছর বেছে নাও।'
     : ' এই অলিম্পিয়াডের তত্ত্বীয় সমস্যাগুলো সমাধানসহ এই সাইটেই আছে — উপরে বছর বেছে নাও। মূল প্রশ্নপত্রের PDF অফিসিয়াল আর্কাইভে পাবে।';
+  if(state.o === 'bpho-r1') extTxt = ' এই রাউন্ডের Section 1 সংক্ষিপ্ত প্রশ্ন কার্ডে অনুশীলন করা যায় আর Section 2 দীর্ঘ সমস্যা সমাধানসহ দেখা যায় — উপরে বছর বেছে নাও।';
   var html = '<div class="ext-card rise"><h3>' + esc(x.short) + ' — ' + esc(x.bn) + '</h3>' +
     '<p>' + esc(x.note) + extTxt + '</p>';
   if(x.url) html += '<a class="go" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.urlLabel || x.url) + ' ↗</a>';
@@ -1016,22 +1054,33 @@ function flShow(i){
   var q = fs.questions[i];
   var unans = (q.answer === null || q.answer === undefined);
   var isMulti = !!q.multi;
-  front.innerHTML = '<div class="fl-toprow"><span class="fl-qnum">প্রশ্ন ' + bn(i + 1) + '</span>' +
+  var isShort = !q.options;
+  var qnumExtra = '';
+  if(isShort && q.paperLabel) qnumExtra += ' • ' + esc(q.paperLabel);
+  if(isShort && q.marks !== null && q.marks !== undefined) qnumExtra += ' • ' + bn(q.marks) + ' নম্বর';
+  front.innerHTML = '<div class="fl-toprow"><span class="fl-qnum">প্রশ্ন ' + bn(i + 1) + qnumExtra + '</span>' +
     '<span class="fl-tags"><span class="fl-tag">' + esc(flSrcTag(q)) + '</span>' + chapMidTag() + chapGoldTag(q) + '</span></div>' +
     enDiv(q.q_en) +
     bnDiv(q.q_bn) +
     (q.fig ? '<a class="fl-figlink" href="' + esc(q.fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(q.fig) + '" alt="প্রশ্নের চিত্র"></a>' : '') +
-    '<div class="fl-opts">' + q.options.map(function(o, j){
+    (q.extra_figs ? q.extra_figs.map(function(f){ return '<a class="fl-figlink" href="' + esc(f) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(f) + '" alt="প্রশ্নের চিত্র"></a>'; }).join('') : '') +
+    (isShort
+      ? '<div class="fl-shortrow"><button type="button" class="fl-btn primary" id="flRevealBtn">উত্তর দেখো</button></div><div class="fl-hint">উত্তর দেখতে কার্ডটি উল্টে যাবে</div>'
+      : '<div class="fl-opts">' + q.options.map(function(o, j){
       return '<button type="button" class="fl-opt' + (isMulti ? ' multi' : '') + '" data-j="' + j + '"' + (isMulti ? ' aria-pressed="false"' : '') + '><span class="fl-badge">' + FL_LETTERS[j] + '</span><span>' + o + '</span></button>';
     }).join('') + '</div>' +
     (isMulti
       ? '<div class="fl-submitrow"><button type="button" class="fl-btn primary" id="flSubmitBtn" disabled>উত্তর জমা দাও</button><span class="fl-submit-hint">' + (unans ? '⚠️ এই প্রশ্নের ছাপা অপশনগুলোতে সঠিক উত্তর নেই — যেকোনোটি বেছে সঠিক উত্তরটি দেখো' : 'সব সঠিক অপশন বেছে নাও — পুরো সেট মিললেই সঠিক') + '</span></div>'
       : (unans ? '<div class="fl-hint">⚠️ এই প্রশ্নের ছাপা অপশনগুলোতে সঠিক উত্তর নেই — যেকোনোটি বেছে সঠিক উত্তরটি দেখো</div>'
-               : '<div class="fl-hint">উত্তর বেছে নিলেই কার্ডটি উল্টে যাবে</div>'));
+               : '<div class="fl-hint">উত্তর বেছে নিলেই কার্ডটি উল্টে যাবে</div>')));
   front.querySelectorAll('.fl-opt').forEach(function(b){
     if(isMulti) b.addEventListener('click', function(){ flToggleMulti(parseInt(b.getAttribute('data-j'), 10), b); });
     else b.addEventListener('click', function(){ flPick(parseInt(b.getAttribute('data-j'), 10)); });
   });
+  if(isShort){
+    var rb = document.getElementById('flRevealBtn');
+    if(rb) rb.addEventListener('click', function(){ flRevealShort(); });
+  }
   if(isMulti){
     var sb = document.getElementById('flSubmitBtn');
     if(sb) sb.addEventListener('click', function(){ flSubmitMulti(); });
@@ -1129,6 +1178,24 @@ function flPickReplay(){
   flRenderLsRow();
   flRenderBack(pick);
 }
+/* short-answer flip items (BPhO R1 Section 1): no options to pick — the
+   front has a reveal button; the back shows the answer + worked solution.
+   Viewed, never scored (result 'na', like a null-answer card). */
+function flRevealShort(){
+  var fs = curFlipSet();
+  var front = document.getElementById('flFront');
+  var back = document.getElementById('flBack');
+  var card = document.getElementById('flCard');
+  if(!fs || !fs.questions || !front || !back || !card) return;
+  var q = fs.questions[FLIP.idx];
+  if(!q || q.options) return;
+  FLIP.answered = true;
+  FLIP.results[FLIP.idx] = 'na';
+  FLIP.picks[FLIP.idx] = true;
+  flRenderDots(); flRenderNums();
+  flRenderLsRow();
+  flRenderBack(null);
+}
 function flRenderBack(j){
   var fs = curFlipSet();
   var front = document.getElementById('flFront');
@@ -1136,6 +1203,30 @@ function flRenderBack(j){
   var card = document.getElementById('flCard');
   if(!fs || !fs.questions || !front || !back || !card) return;
   var q = fs.questions[FLIP.idx];
+  if(!q.options){
+    /* short-answer item: answer string + worked solution, no verdict, no retry */
+    var nxS = flNextAfterAnswer();
+    back.innerHTML = '<div class="fl-ansbox"><div class="lbl">উত্তর</div><div class="txt">' + q.answer + '</div></div>' +
+      '<div class="fl-whybox"><div class="lbl">কেন?</div><div class="txt">' + q.why + '</div></div>' +
+      (q.notes ? '<div class="fl-note">' + esc(q.notes) + '</div>' : '') +
+      '<div class="fl-btnrow"><button type="button" class="fl-btn ghost" id="flBackBtn">প্রশ্নটি আবার দেখো</button>' +
+      '<button type="button" class="fl-btn primary" id="flNextBtn">' + (nxS.done ? 'ফলাফল দেখো' : nxS.label) + '</button></div>';
+    olMath(back);
+    setTimeout(function(){
+      void back.offsetHeight;
+      card.classList.add('flipped');
+      requestAnimationFrame(function(){ flSyncHeight(); setTimeout(flSyncHeight, 150); });
+    }, 550);
+    document.getElementById('flBackBtn').addEventListener('click', function(){
+      card.classList.remove('flipped');
+      flRenderLsRow();
+      requestAnimationFrame(function(){ flSyncHeight(); setTimeout(flSyncHeight, 150); });
+    });
+    document.getElementById('flNextBtn').addEventListener('click', function(){
+      if(nxS.done){ flDone(); } else { flShow(nxS.i); }
+    });
+    return;
+  }
   var unans = (q.answer === null || q.answer === undefined);
   var isMultiAns = Array.isArray(q.answer);
   var correct = !unans && (isMultiAns ? flExactMatch(j, q.answer) : j === q.answer);
@@ -1212,6 +1303,7 @@ function flDone(){
   if(!fs || !fs.questions || !host) return;
   var pct = Math.round(FLIP.score / fs.questions.length * 100);
   var unansCount = fs.questions.filter(function(q){ return q.answer === null || q.answer === undefined; }).length;
+  var shortCount = fs.questions.filter(function(q){ return !q.options; }).length;
   var laterCount = FLIP.results.filter(function(r){ return r === 'later'; }).length;
   var skipCount = FLIP.results.filter(function(r){ return r === 'skip'; }).length;
   var untouchedCount = fs.questions.filter(function(_, i){ return !FLIP.results[i]; }).length;
@@ -1219,7 +1311,8 @@ function flDone(){
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
     '<div class="ring">🏆</div><h2>' + (CHAPMODE && CHAPSET ? 'অধ্যায় শেষ!' : 'সেট শেষ!') + '</h2><div class="big">' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</div>' +
     '<p>' + bn(pct) + '% সঠিক • ' + flSetLabel() +
-    (unansCount ? '<br>এই সেটের ' + bn(unansCount) + 'টি প্রশ্নের ছাপা অপশনে সঠিক উত্তর নেই — সেগুলো স্কোরের বাইরে' : '') + '</p>' +
+    (unansCount ? '<br>এই সেটের ' + bn(unansCount) + 'টি প্রশ্নের ছাপা অপশনে সঠিক উত্তর নেই — সেগুলো স্কোরের বাইরে' : '') +
+    (shortCount ? '<br>এই সেটের ' + bn(shortCount) + 'টি প্রশ্নে শুধু উত্তর দেখা যায় — সেগুলো স্কোরের বাইরে' : '') + '</p>' +
     (remaining ? '<p>⏰ পরে রাখা: ' + bn(laterCount) + ' • ⏭ এড়িয়ে যাওয়া: ' + bn(skipCount) + (untouchedCount ? ' • বাকি: ' + bn(untouchedCount) : '') + '</p>' +
     '<button type="button" class="fl-btn primary" id="flResumeBtn">বাকি প্রশ্নগুলো করো</button>' : '') +
     '<button type="button" class="fl-btn primary" id="flAgainBtn">আবার চেষ্টা করো</button></div></div>' +
@@ -1408,6 +1501,9 @@ function npBuildDeck(problems, label, hasSolution, olymp){
   NP.label = label;
   NP.hasSolution = !!hasSolution;
   NP.olymp = olymp || null;
+  NP.olym = olymp || null; /* npSrcTag/npMidTag read NP.olym (the setter used
+    to write only .olymp, so every year-deck problem front showed 'BdPhO' +
+    'nullতম • Category null' — fixed 2026-12-08 with the UK insertion) */
   NP.idx = 0;
   host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="npCard">' +
     '<div class="fl-face front" id="npFront"></div><div class="fl-face back" id="npBack"></div>' +
@@ -1440,7 +1536,10 @@ function curFlipSet(){
    a year MCQ deck reads its set key (NSEP / IOQP / INPhO), else BdPhO. */
 function flSrcTag(q){
   if(CHAPMODE && CHAPSET) return olympOfSrc(q._src);
-  if(state.fkey) return state.fkey.split('|')[0];
+  if(state.fkey){
+    var fk = state.fkey.split('|')[0];
+    return fk.indexOf('BPhO-') === 0 ? fk.replace('-', ' ') : fk;
+  }
   return 'BdPhO';
 }
 /* done-screen set label. Never calls bnOrd(state.ed) for year decks, where
@@ -1450,9 +1549,11 @@ function flSetLabel(){
   if(CHAPMODE && CHAPSET) return esc(CHAPSET.title_bn) + ' — ' + esc(CHAPSET.title_en);
   if(state.fkey){
     var p = state.fkey.split('|');
+    var short0 = p[0].indexOf('BPhO-') === 0 ? p[0].replace('-', ' ') : p[0];
+    if(p[1] === 'sample') return short0 + ' • Sample';
     var yr = parseInt(p[1], 10);
-    if(p[1] && p[1].slice(-4) === '-MCQ') return p[0] + ' ' + bn(yr) + ' • MCQ';
-    return p[0] + ' ' + bn(yr);
+    if(p[1] && p[1].slice(-4) === '-MCQ') return short0 + ' ' + bn(yr) + ' • MCQ';
+    return short0 + ' ' + bn(yr);
   }
   return bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1);
 }
@@ -1466,7 +1567,10 @@ function chapGoldTag(q){
   if(CHAPMODE && CHAPSET) return '<span class="fl-tag gold">' + diffWord(q._diff) + (q._src ? ' • ' + esc(q._src) : '') + '</span>';
   if(state.fkey){
     var fs = curFlipSet();
-    return '<span class="fl-tag gold">MCQ • ' + bn(fs && fs.questions ? fs.questions.length : 0) + 'টি প্রশ্ন</span>';
+    var nq = fs && fs.questions ? fs.questions.length : 0;
+    var nShort = fs && fs.questions ? fs.questions.filter(function(x){ return !x.options; }).length : 0;
+    var kindWord = nShort === nq && nq > 0 ? 'সংক্ষিপ্ত প্রশ্ন' : nShort > 0 ? 'প্রশ্ন' : 'MCQ';
+    return '<span class="fl-tag gold">' + kindWord + ' • ' + bn(nq) + 'টি প্রশ্ন</span>';
   }
   return '<span class="fl-tag gold">' + roundLabel(state.round) + ' • Set ' + bn(state.set + 1) + '</span>';
 }
@@ -1477,6 +1581,9 @@ function npMidTag(prob){
 }
 function chapSourceLabel(ref){
   var p = ref.set.split('|');
+  if(p[0] === 'BPhO-R0') return p[1] === 'sample' ? 'BPhO R0 • Sample' : 'BPhO R0 ' + bn(parseInt(p[1], 10));
+  if(p[0] === 'BPhO-R1') return ref.type === 'problem' ? 'BPhO R1 ' + bn(parseInt(p[1], 10)) + ' • তত্ত্বীয়' : 'BPhO R1 ' + bn(parseInt(p[1], 10));
+  if(p[0] === 'BPhO-R2') return 'BPhO R2 ' + bn(parseInt(p[1], 10)) + ' • তত্ত্বীয়';
   if(p[0] === 'INPhO') return p[1] && p[1].slice(-4) === '-MCQ' ? 'INPhO ' + bn(parseInt(p[1], 10)) + ' • MCQ' : 'INPhO ' + bn(parseInt(p[1], 10)) + ' • তত্ত্বীয়';
   if(p[0] === 'NSEP') return 'NSEP ' + bn(parseInt(p[1], 10));
   if(p[0] === 'IOQP') return 'IOQP ' + bn(parseInt(p[1], 10));
@@ -1498,7 +1605,7 @@ function resolveChapter(ch){
       if(p.length === 4){ var fs2 = (D && D.flipSets) ? D.flipSets[it.set] : null; arr = fs2 ? fs2.problems : null; }
       else { var ns = (D && D.nationalSets) ? D.nationalSets[it.set] : null; arr = ns ? ns.problems : null; }
       var pb = arr ? arr[it.idx] : null;
-      var olymp = (p[0] === 'IPhO' || p[0] === 'APhO' || p[0] === 'INPhO') ? p[0] : 'BdPhO';
+      var olymp = (p[0] === 'IPhO' || p[0] === 'APhO' || p[0] === 'INPhO') ? p[0] : (p[0] === 'BPhO-R1' || p[0] === 'BPhO-R2') ? 'BPhO' : 'BdPhO';
       if(pb) ps.push(Object.assign({}, pb, { _diff: it.difficulty, _src: src, _olym: olymp }));
     }
   });
@@ -1507,6 +1614,7 @@ function resolveChapter(ch){
 /* ---- chapter source legend: contiguous runs of one olympiad in deck order,
    so a student sees e.g. BdPhO 1–15, APhO 16, BdPhO 17–32, IPhO 42–65 ---- */
 function olympOfSrc(src){
+  if(src && src.indexOf('BPhO ') === 0) return 'BPhO';
   if(src && src.indexOf('INPhO ') === 0) return 'INPhO';
   if(src && src.indexOf('IPhO ') === 0) return 'IPhO';
   if(src && src.indexOf('APhO ') === 0) return 'APhO';
@@ -1661,10 +1769,12 @@ function renderYearStage(){
   var host = document.getElementById('stageHost');
   host.innerHTML = '';
   var years = olympYears(state.o);
-  var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : 'NSEP';
+  var short = state.o === 'ipho' ? 'IPhO' : state.o === 'apho' ? 'APhO' : state.o === 'inpho' ? 'INPhO' : state.o === 'bpho-r0' ? 'BPhO R0' : state.o === 'bpho-r1' ? 'BPhO R1' : state.o === 'bpho-r2' ? 'BPhO R2' : 'NSEP';
   if(!state.yr){
     var prompt = state.o === 'nsep' ? '👆 উপরে বছর বেছে নাও — সেই বছরের প্রশ্নগুলো কার্ডে অনুশীলন করতে পারবে।'
       : state.o === 'inpho' ? '👆 উপরে বছর বেছে নাও — তত্ত্বীয় সমস্যা সমাধানসহ দেখাবে, MCQ হলে কার্ডে অনুশীলন করতে পারবে।'
+      : state.o === 'bpho-r0' ? '👆 উপরে বছর বেছে নাও — সেই বছরের প্রশ্নগুলো কার্ডে অনুশীলন করতে পারবে।'
+      : state.o === 'bpho-r1' ? '👆 উপরে বছর বেছে নাও — Section 1 কার্ডে অনুশীলন করতে পারবে, Section 2 সমাধানসহ দেখাবে।'
       : '👆 উপরে বছর বেছে নাও — সেই বছরের তত্ত্বীয় সমস্যাগুলো সমাধানসহ দেখাবে।';
     host.innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">' + prompt + '</p></div>';
     return;
@@ -1682,7 +1792,7 @@ function renderYearStage(){
   stage.appendChild(inner);
   var head = document.createElement('div');
   head.className = 'set-head';
-  head.innerHTML = '<span class="kind q">🌍 ' + short + '</span><h3>' + esc(y.title) + '</h3>';
+  head.innerHTML = '<span class="kind q">🌍 ' + short + '</span><h3>' + esc(y.kind === 'mixed' ? short + ' ' + bn(y.year) : y.title) + '</h3>';
   inner.appendChild(head);
   var btns = document.createElement('div');
   btns.className = 'stage-btns';
@@ -1711,6 +1821,50 @@ function renderYearStage(){
     }
     return;
   }
+  if(y.kind === 'mixed'){
+    /* BPhO R1: Section 1 short questions (flip deck) + Section 2 long
+       problems (solution deck) under one year row, paper order S1 first */
+    var s1Host = document.createElement('div');
+    s1Host.id = 'flHost';
+    s1Host.className = 'fl-host';
+    var s2Host = document.createElement('div');
+    s2Host.id = 'npHost';
+    s2Host.className = 'fl-host';
+    s2Host.style.display = 'none';
+    var r1Tog = document.createElement('div');
+    r1Tog.className = 'fl-toggle';
+    var s1Btn = document.createElement('button');
+    s1Btn.type = 'button'; s1Btn.className = 'fl-mode on';
+    s1Btn.textContent = '🃏 Section 1 — কার্ডে অনুশীলন (' + bn(y.s1) + 'টি)';
+    var s2Btn = document.createElement('button');
+    s2Btn.type = 'button'; s2Btn.className = 'fl-mode';
+    s2Btn.textContent = '📖 Section 2 — সমাধানসহ সমস্যা (' + bn(y.s2) + 'টি)';
+    r1Tog.appendChild(s1Btn); r1Tog.appendChild(s2Btn);
+    inner.appendChild(r1Tog);
+    inner.appendChild(s1Host);
+    inner.appendChild(s2Host);
+    inner.appendChild(btns);
+    host.appendChild(stage);
+    state.fkey = y.key;
+    function setR1Mode(m){
+      s1Btn.classList.toggle('on', m === 's1');
+      s2Btn.classList.toggle('on', m === 's2');
+      s1Host.style.display = (m === 's1') ? '' : 'none';
+      s2Host.style.display = (m === 's2') ? '' : 'none';
+      if(m === 's1'){
+        if(FLIP.key !== 'yr|' + y.key || !document.getElementById('flCard')){ FLIP.key = 'yr|' + y.key; flBuildDeck(); }
+        else flSyncHeight();
+      } else {
+        var nsR1 = D.nationalSets[y.key];
+        if(NP.key !== y.key || !document.getElementById('npCard')){ NP.key = y.key; npBuildDeck(nsR1.problems, short + ' ' + bn(y.year) + ' • Section 2', false, short); }
+        else npSyncHeight();
+      }
+    }
+    s1Btn.addEventListener('click', function(){ setR1Mode('s1'); });
+    s2Btn.addEventListener('click', function(){ setR1Mode('s2'); });
+    setR1Mode('s1');
+    return;
+  }
   var ns = D.nationalSets[y.key];
   var natHost = document.createElement('div');
   natHost.id = 'npHost';
@@ -1733,7 +1887,7 @@ function renderStage(){
   var host = document.getElementById('stageHost');
   host.innerHTML = '';
   if(state.chap){ renderChapterDeck(); return; }
-  if(state.o === 'ipho' || state.o === 'apho' || state.o === 'inpho' || state.o === 'nsep'){ renderYearStage(); return; }
+  if(state.o === 'ipho' || state.o === 'apho' || state.o === 'inpho' || state.o === 'nsep' || state.o === 'bpho-r0' || state.o === 'bpho-r1' || state.o === 'bpho-r2'){ renderYearStage(); return; }
   if(state.o !== 'bdpho' || !state.round) return;
   var rd = roundData(state.ed, state.cat, state.round);
   if(!rd) return;
