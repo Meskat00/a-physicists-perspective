@@ -152,6 +152,39 @@ main{position:relative;z-index:1}
 .donate-card .d-tag{color:#ffc800;letter-spacing:.12em;font-size:12px;font-weight:700}
 .donate-card h3{font-size:19px;margin:8px 0 4px}
 .donate-card .d-sub{color:#cdd4ff;font-size:14.5px}
+/* ---- Olympiad feedback ---- */
+.fb-card{background:#fff;border:1px solid #dfe5ef;border-radius:22px;padding:26px 22px;margin:44px 0 0;box-shadow:0 10px 30px rgba(20,26,46,.06)}
+.fb-card h2{font-size:21px;color:#141a2e}
+.fb-card h2 .fb-ic{color:#0a7a4b}
+.fb-card .fb-sub{color:#5b6b82;font-size:14.5px;margin:4px 0 18px}
+.fb-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:18px}
+.fb-field{margin-bottom:14px}
+.fb-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#141a2e}
+.fb-field label .opt{font-weight:500;color:#5b6b82}
+.fb-field input[type=text],.fb-field input[type=email],.fb-field textarea{width:100%;border:1.5px solid #c9d2e0;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:#fbfcfe;color:#141a2e}
+.fb-field input:focus,.fb-field textarea:focus{outline:none;border-color:#0a7a4b;box-shadow:0 0 0 3px rgba(10,122,75,.14)}
+.fb-field textarea{min-height:130px;resize:vertical}
+.fb-chips{display:flex;gap:8px;flex-wrap:wrap}
+.fb-chip{border:1.5px solid #c9d2e0;background:#fbfcfe;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:#2b3a55;cursor:pointer}
+.fb-chip[aria-pressed="true"]{background:#0a2a20;color:#fff;border-color:#0a2a20}
+.fb-hint{font-size:13px;color:#5b6b82;margin-top:5px}
+.fb-drop{border:2px dashed #9fb3c8;border-radius:16px;padding:20px 16px;text-align:center;color:#5b6b82;background:#f8fafc;cursor:pointer;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.fb-drop.over{border-color:#0a7a4b;background:#e9faf0}
+.fb-drop .fb-big{font-size:34px}
+.fb-drop b{color:#141a2e}
+.fb-prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fb-prev .fb-rm{position:relative}
+.fb-prev img,.fb-prev video{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid #dfe5ef}
+.fb-prev .fb-rm button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:none;background:#141a2e;color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.fb-send{width:100%;margin-top:18px;border:none;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:700;color:#141a2e;background:linear-gradient(180deg,#ffd83d,#ffc800);cursor:pointer;box-shadow:0 6px 18px rgba(255,200,0,.35)}
+.fb-send:disabled{opacity:.6;cursor:wait}
+.fb-note{margin-top:10px;font-size:14px;min-height:22px;color:#b3261e;text-align:center}
+.fb-note.ok{color:#0a7a4b}
+.fb-thanks{display:none;text-align:center;padding:26px 8px 10px}
+.fb-thanks .fb-big{font-size:44px}
+.fb-thanks h3{font-size:20px;margin:8px 0 4px}
+.fb-thanks p{color:#5b6b82}
+@media(max-width:760px){.fb-grid{grid-template-columns:1fr}}
 .d-numwrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .d-pill{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-size:13px;font-weight:700}
 .d-pill.bkash{background:#e2136e}.d-pill.nagad{background:#f6921e}
@@ -313,7 +346,7 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .fl-done .big{font-size:44px;font-weight:800;color:#ffd84d;line-height:1.1}
 .fl-done p{opacity:.92;line-height:1.75;margin-top:8px}
 .fl-done .fl-btn{margin-top:18px;max-width:260px}
-@media print{.hero,.card,.stage,.donate-card,.tabbar,.scrollbtn{display:none}}
+@media print{.hero,.card,.stage,.donate-card,.fb-card,.tabbar,.scrollbtn{display:none}}
 </style>
 </head>
 <body>
@@ -379,6 +412,59 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
   <div id="extPanel" style="display:none"></div>
   <div id="stageHost"></div>
 </div>
+
+<section class="fb-card" id="olyFeedback" aria-labelledby="olyFbTitle">
+  <h2 id="olyFbTitle"><span class="fb-ic">💬</span> ভুল পেলে জানাও — মতামত দাও</h2>
+  <p class="fb-sub">কোনো সমস্যায় ভুল, উত্তরে গড়মিল, বা যেকোনো পরামর্শ — লিখে পাঠাও। তোমার বার্তা সরাসরি শিক্ষকের কাছে যাবে।</p>
+  <form id="olyFbForm" novalidate>
+    <div class="fb-grid">
+      <div>
+        <div class="fb-field" id="olyFbEmailWrap">
+          <label for="olyFbEmail">তোমার ইমেইল</label>
+          <input type="email" id="olyFbEmail" placeholder="name@example.com" autocomplete="email">
+          <div class="fb-hint" id="olyFbEmailHint">উত্তর পেতে ইমেইলটা দরকার। উপরে Login করা থাকলে এটা লাগবে না।</div>
+        </div>
+        <div class="fb-field">
+          <label>কী ধরনের বার্তা?</label>
+          <div class="fb-chips" id="olyFbChips" role="group" aria-label="বার্তার ধরন">
+            <button type="button" class="fb-chip" data-v="সমস্যায় ভুল আছে" aria-pressed="true">সমস্যায় ভুল আছে</button>
+            <button type="button" class="fb-chip" data-v="উত্তর/সমাধানে ভুল আছে" aria-pressed="false">উত্তর/সমাধানে ভুল আছে</button>
+            <button type="button" class="fb-chip" data-v="পরামর্শ" aria-pressed="false">পরামর্শ</button>
+            <button type="button" class="fb-chip" data-v="অন্য কিছু" aria-pressed="false">অন্য কিছু</button>
+          </div>
+        </div>
+        <div class="fb-field">
+          <label for="olyFbProb">কোন সমস্যা? <span class="opt">(ঐচ্ছিক)</span></label>
+          <input type="text" id="olyFbProb" placeholder="যেমন: IPhO 2024 P2, BdPhO 15A Set 5 Q11" maxlength="120">
+        </div>
+        <div class="fb-field">
+          <label for="olyFbMsg">তোমার বার্তা</label>
+          <textarea id="olyFbMsg" placeholder="ভুলটা কোথায়, কী হওয়া উচিত বলে মনে হয়, বা তোমার পরামর্শটা লেখো…" maxlength="2000"></textarea>
+        </div>
+      </div>
+      <div>
+        <div class="fb-field">
+          <label>ছবি / ভিডিও যোগ করো <span class="opt">(ঐচ্ছিক)</span></label>
+          <div class="fb-drop" id="olyFbDrop" tabindex="0" role="button" aria-label="ছবি বা ভিডিও যোগ করো">
+            <span class="fb-big">📎</span>
+            <div><b>ছবি বা ভিডিও বেছে নাও</b><br>ভুলটা যেখানে, তার screenshot দিলে বুঝতে সহজ হবে</div>
+            <small>ছবি বা ভিডিও • সর্বোচ্চ ২০ MB</small>
+          </div>
+          <input type="file" id="olyFbFile" accept="image/*,video/*" hidden>
+          <div class="fb-prev" id="olyFbPrev"></div>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="fb-send" id="olyFbSend">পাঠাও →</button>
+    <p class="fb-note" id="olyFbNote" aria-live="polite"></p>
+  </form>
+  <div class="fb-thanks" id="olyFbThanks">
+    <div class="fb-big">✅</div>
+    <h3>ধন্যবাদ!</h3>
+    <p>তোমার বার্তা শিক্ষকের কাছে পৌঁছে গেছে। ভুলটা যাচাই করে ঠিক করে দেওয়া হবে।</p>
+    <p class="fb-hint" id="olyFbThanksSub"></p>
+  </div>
+</section>
 
 <div class="donate-card">
   <div class="d-tag">💜 DONATE — SUPPORT FREE LEARNING</div>
@@ -1717,6 +1803,133 @@ window.addEventListener('resize', function(){ flSyncHeight(); npSyncHeight(); })
 readQuery();
 renderAll();
 });
+</script>
+<script>
+/* ---- Olympiad feedback: Google Form backend + Firebase Storage attachments ---- */
+(function(){
+"use strict";
+var form=document.getElementById('olyFbForm');
+if(!form) return;
+var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSf5aA6RSYHIqAs6g5WUTAvDtYquZzVaypLcy6tXsJqkBBISdg/formResponse';
+var E={email:'entry.1388386884',type:'entry.1010075577',prob:'entry.671860473',msg:'entry.339548',att:'entry.568923620'};
+var CFG={apiKey:"AIzaSyAfD5wwaIhmtPbl50Z6d-Zlvzqk6Ob_FW8",authDomain:"physicists-perspective.firebaseapp.com",projectId:"physicists-perspective",storageBucket:"physicists-perspective.firebasestorage.app",messagingSenderId:"186707877920",appId:"1:186707877920:web:38f757b3016e1af3539c45"};
+function $(id){ return document.getElementById(id); }
+var emailEl=$('olyFbEmail'), emailWrap=$('olyFbEmailWrap'),
+    probEl=$('olyFbProb'), msgEl=$('olyFbMsg'), noteEl=$('olyFbNote'), sendBtn=$('olyFbSend'),
+    thanksEl=$('olyFbThanks'), thanksSub=$('olyFbThanksSub'),
+    drop=$('olyFbDrop'), fileEl=$('olyFbFile'), prevEl=$('olyFbPrev');
+var file=null, signedEmail='';
+function note(t,ok){ noteEl.textContent=t||''; noteEl.className='fb-note'+(ok?' ok':''); }
+
+/* type chips */
+var chips=[].slice.call(document.querySelectorAll('#olyFbChips .fb-chip'));
+var typeVal=chips.length?chips[0].getAttribute('data-v'):'অন্য কিছু';
+chips.forEach(function(c){ c.addEventListener('click',function(){
+  chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+  c.setAttribute('aria-pressed','true'); typeVal=c.getAttribute('data-v');
+});});
+
+/* attachment picker */
+function clearFile(){ file=null; fileEl.value=''; prevEl.innerHTML=''; }
+function setFile(f){
+  if(!f) return;
+  if(!/^(image|video)\//.test(f.type||'')){ note('শুধু ছবি বা ভিডিও ফাইল দেওয়া যাবে।'); return; }
+  if(f.size>20*1024*1024){ note('ফাইলটা ২০ MB-র বেশি — ছোট করে আবার দাও।'); return; }
+  file=f; note('');
+  var url=(window.URL&&URL.createObjectURL)?URL.createObjectURL(f):'';
+  var isVid=f.type.indexOf('video')===0;
+  prevEl.innerHTML='<span class="fb-rm"><'+(isVid?'video controls':'img')+' src="'+url+'"></'+(isVid?'video':'img')+'><button type="button" id="olyFbRm" aria-label="ফাইল সরাও">×</button></span>';
+  var rm=$('olyFbRm'); if(rm) rm.addEventListener('click',function(ev){ ev.stopPropagation(); clearFile(); });
+}
+drop.addEventListener('click',function(){ fileEl.click(); });
+drop.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileEl.click(); }});
+fileEl.addEventListener('change',function(){ setFile(fileEl.files&&fileEl.files[0]); });
+['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop',function(e){ var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; setFile(f); });
+
+/* lazy-load Firebase (app+auth+firestore+storage) + login.js, like index.html */
+var fbStarted=false, fbLoading=false;
+function loadFb(cb){
+  try{
+    if(window.firebase&&firebase.apps&&firebase.apps.length){ cb(); return; }
+  }catch(e){ cb(); return; }
+  if(fbLoading){ var t=setInterval(function(){ try{ if(window.firebase&&firebase.apps&&firebase.apps.length){ clearInterval(t); cb(); } }catch(e){ clearInterval(t); cb(); } },300); return; }
+  fbLoading=true;
+  var urls=["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"];
+  (function next(i){
+    if(i>=urls.length){ var s=document.createElement('script'); s.src='login.js'; s.onload=function(){ cb(); }; s.onerror=function(){ cb(); }; document.body.appendChild(s); return; }
+    var sc=document.createElement('script'); sc.src=urls[i];
+    sc.onload=function(){ next(i+1); }; sc.onerror=function(){ next(i+1); };
+    document.head.appendChild(sc);
+  })(0);
+}
+function initAuth(){
+  try{
+    if(window.firebase){
+      if(!firebase.apps.length) firebase.initializeApp(CFG);
+      applySigned();
+      if(firebase.auth) firebase.auth().onAuthStateChanged(function(){ applySigned(); });
+    }
+  }catch(e){}
+}
+function ensureFb(){ if(fbStarted) return; fbStarted=true; loadFb(initAuth); }
+function applySigned(){
+  try{
+    var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;
+    if(u&&u.email){ signedEmail=u.email; emailWrap.style.display='none'; }
+    else { signedEmail=''; emailWrap.style.display=''; }
+  }catch(e){}
+}
+document.addEventListener('lupuser',function(){ setTimeout(applySigned,50); });
+try{ var savedEmail=localStorage.getItem('olyFbEmail')||''; if(savedEmail&&!emailEl.value) emailEl.value=savedEmail; }catch(e){}
+['pointerdown','keydown','focusin'].forEach(function(ev){ form.addEventListener(ev,ensureFb,{once:true,passive:true}); });
+if('requestIdleCallback' in window){ requestIdleCallback(ensureFb,{timeout:4000}); } else { setTimeout(ensureFb,4000); }
+
+/* upload attachment to Firebase Storage, then call done(url, failed) */
+function uploadThenPost(done){
+  var done2=false;
+  function finish(url,failed){ if(done2) return; done2=true; done(url,failed); }
+  var to=setTimeout(function(){ finish('',true); },25000);
+  try{
+    if(!window.firebase||!firebase.storage){ finish('',true); return; }
+    var safe=(file.name||'file').replace(/[^A-Za-z0-9._-]/g,'_').slice(-60);
+    var path='olympiad-feedback/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safe;
+    firebase.storage().ref(path).put(file).then(function(snap){ return snap.ref.getDownloadURL(); }).then(function(url){ clearTimeout(to); finish(url,false); }).catch(function(){ clearTimeout(to); finish('',true); });
+  }catch(e){ clearTimeout(to); finish('',true); }
+}
+function postForm(fd){
+  return new Promise(function(resolve,reject){
+    var to=setTimeout(function(){ reject(new Error('timeout')); },20000);
+    fetch(FORM_URL,{method:'POST',mode:'no-cors',body:fd}).then(function(){ clearTimeout(to); resolve(); }).catch(function(e){ clearTimeout(to); reject(e); });
+  });
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg=msgEl.value.trim();
+  var email=signedEmail||emailEl.value.trim();
+  if(!msg){ note('আগে তোমার বার্তাটা লেখো।'); msgEl.focus(); return; }
+  if(msg.length>2000){ note('বার্তাটা ২০০০ অক্ষরের মধ্যে রাখো।'); return; }
+  if(!signedEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ note('সঠিক ইমেইল ঠিকানাটা দাও, যাতে উত্তর দেওয়া যায়।'); emailEl.focus(); return; }
+  sendBtn.disabled=true; sendBtn.textContent='পাঠানো হচ্ছে…'; note('');
+  function send(attUrl,attFailed){
+    var fd=new FormData();
+    fd.append(E.email,email); fd.append(E.type,typeVal);
+    fd.append(E.prob,probEl.value.trim()); fd.append(E.msg,msg); fd.append(E.att,attUrl||'');
+    postForm(fd).then(function(){
+      try{ localStorage.setItem('olyFbEmail',email); }catch(err){}
+      form.style.display='none'; thanksEl.style.display='block';
+      thanksSub.textContent=attFailed?'লেখাটা পৌঁছে গেছে, কিন্তু ছবি/ভিডিওটা যোগ করা যায়নি — পরের বার আবার চেষ্টা করো।':'';
+      window.scrollTo({top:thanksEl.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});
+    }).catch(function(){
+      note('পাঠানো যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করো।');
+      sendBtn.disabled=false; sendBtn.textContent='পাঠাও →';
+    });
+  }
+  if(file){ ensureFb(); loadFb(function(){ initAuth(); uploadThenPost(function(url,failed){ send(url,failed); }); }); }
+  else { send('',false); }
+});
+})();
 </script>
 </body>
 </html>
