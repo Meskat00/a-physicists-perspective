@@ -929,11 +929,30 @@ function flipKey(ed, cat, rnd, i){ return ed + '|' + cat + '|' + rnd + '|' + i; 
 function flipSetFor(ed, cat, rnd, i){
   return (D && D.flipSets) ? (D.flipSets[flipKey(ed, cat, rnd, i)] || null) : null;
 }
+/* True content height of a card face. face.scrollHeight OVER-REPORTS when the
+   face is taller than its content: the .fl-btnrow/.fl-hint margin-top:auto
+   stretches to the face bottom, extending the scrollable overflow to the face
+   height instead of the content height. That kept the flipped NP card at the
+   front's height (live 2026-12-08: a ~2600px blank tail below the solution,
+   buttons stranded at the bottom, user landing on blank white). Sizing the
+   face to its content first (bottom/height auto) makes scrollHeight the
+   content height. The restyle is synchronous (set, read, restore) so no
+   paint happens in between. */
+function faceContentHeight(face){
+  if(!face) return 0;
+  var pb = face.style.bottom, ph = face.style.height;
+  face.style.bottom = 'auto';
+  face.style.height = 'auto';
+  var h = face.scrollHeight;
+  face.style.bottom = pb;
+  face.style.height = ph;
+  return h;
+}
 function flSyncHeight(){
   var card = document.getElementById('flCard');
   if(!card) return;
   var face = card.classList.contains('flipped') ? document.getElementById('flBack') : document.getElementById('flFront');
-  if(face) card.style.height = face.scrollHeight + 'px';
+  if(face) card.style.height = faceContentHeight(face) + 'px';
 }
 function flRenderDots(){
   var host = document.getElementById('flDots');
@@ -1357,7 +1376,16 @@ function npSyncHeight(){
   var card = document.getElementById('npCard');
   if(!card) return;
   var face = card.classList.contains('flipped') ? document.getElementById('npBack') : document.getElementById('npFront');
-  if(face) card.style.height = face.scrollHeight + 'px';
+  if(face) card.style.height = faceContentHeight(face) + 'px';
+}
+/* After a theory flip the card top is what the reader needs: the solution
+   is long, and without this the view stays anchored at the old (bottom)
+   scroll position. The card top does not move while its height animates,
+   so this target is stable. 80px clears the sticky header. */
+function npScrollTop(){
+  var card = document.getElementById('npCard');
+  if(!card) return;
+  window.scrollTo(0, window.scrollY + card.getBoundingClientRect().top - 80);
 }
 function npPartsOf(prob){
   var out = [];
@@ -1478,10 +1506,12 @@ function npShow(i){
     setTimeout(function(){
       void back.offsetHeight;
       card.classList.add('flipped');
+      npScrollTop();
       requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
     }, 550);
     document.getElementById('npBackBtn').addEventListener('click', function(){
       card.classList.remove('flipped');
+      npScrollTop();
       requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
     });
     document.getElementById('npNextBtn').addEventListener('click', function(){
