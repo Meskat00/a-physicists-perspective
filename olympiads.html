@@ -268,6 +268,20 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .fl-dot.ok{background:#12b981;border-color:#12b981}
 .fl-dot.no{background:#e0655a;border-color:#e0655a}
 .fl-dot.na{background:#f0b429;border-color:#f0b429}
+@keyframes flGlow{0%,100%{box-shadow:0 0 4px rgba(240,180,41,.7)}50%{box-shadow:0 0 14px rgba(240,180,41,1),0 0 22px rgba(255,216,77,.6)}}
+.fl-dot.later,.fl-dot.skip{background:#f0b429;border-color:#ffd84d;animation:flGlow 1.4s ease-in-out infinite}
+.fl-lsrow{display:flex;gap:10px;justify-content:center;margin:14px auto 0;max-width:560px}
+.fl-lsrow .fl-btn{flex:0 1 220px}
+.fl-lsrow .fl-btn.later{background:#fff7d6;color:#8a6d00;border:1.5px solid #f0b429}
+.fl-lsrow .fl-btn.later:hover{background:#ffefb0}
+.fl-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:560px;max-height:132px;overflow-y:auto;padding:2px}
+.fl-num{min-width:34px;height:34px;padding:0 6px;border-radius:9px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#eafff3;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.fl-num:hover{border-color:#ffd84d;color:#ffd84d}
+.fl-num.cur{box-shadow:0 0 0 2px #ffd84d;transform:scale(1.08)}
+.fl-num.ok{background:#12b981;border-color:#12b981;color:#fff}
+.fl-num.no{background:#e0655a;border-color:#e0655a;color:#fff}
+.fl-num.na{background:#f0b429;border-color:#f0b429;color:#0a2a20}
+.fl-num.later,.fl-num.skip{background:#f0b429;border-color:#ffd84d;color:#0a2a20;animation:flGlow 1.4s ease-in-out infinite}
 .fl-verdict.warn{background:linear-gradient(135deg,#8a6d00,#b98a00 60%,#d9a400);box-shadow:0 10px 24px rgba(138,109,0,.35)}
 .np-sec{margin:16px 0 4px;padding:12px 14px;background:linear-gradient(90deg,#e9faf0,#f6fffa);border-left:3px solid #0a7a4b;border-radius:0 12px 12px 0}
 .np-sec h3{font-size:16.5px;color:#0c2b1e;margin-bottom:4px}
@@ -651,7 +665,7 @@ function olMath(el){ if(!el||!window.renderMathInElement)return; try{ renderMath
 function enDiv(x){ return x ? '<div class="fl-q-en">' + x + '</div>' : ''; }
 function bnDiv(x){ return x ? '<div class="fl-q-bn"><span class="lbl">বাংলা</span>' + x + '</div>' : ''; }
 function txtOrEmpty(x){ return (x === null || x === undefined) ? '' : x; }
-var FLIP = { key:null, mode:'pdf', idx:0, score:0, answered:false, results:[] };
+var FLIP = { key:null, mode:'pdf', idx:0, score:0, answered:false, results:[], picks:[] };
 var FL_LETTERS = ['ক','খ','গ','ঘ','ঙ'];
 function flipKey(ed, cat, rnd, i){ return ed + '|' + cat + '|' + rnd + '|' + i; }
 function flipSetFor(ed, cat, rnd, i){
@@ -673,9 +687,102 @@ function flRenderDots(){
     if(FLIP.results[i] === 'ok') cls += ' ok';
     else if(FLIP.results[i] === 'no') cls += ' no';
     else if(FLIP.results[i] === 'na') cls += ' na';
+    else if(FLIP.results[i] === 'later') cls += ' later';
+    else if(FLIP.results[i] === 'skip') cls += ' skip';
     if(i === FLIP.idx) cls += ' cur';
     return '<span class="' + cls + '"></span>';
   }).join('');
+}
+/* number box: one button per question; click jumps to that question.
+   States mirror the dots — later/skip glow yellow until attempted. */
+function flRenderNums(){
+  var host = document.getElementById('flNums');
+  if(!host) return;
+  var fs = curFlipSet();
+  if(!fs || !fs.questions) return;
+  host.innerHTML = fs.questions.map(function(_, i){
+    var cls = 'fl-num';
+    if(FLIP.results[i] === 'ok') cls += ' ok';
+    else if(FLIP.results[i] === 'no') cls += ' no';
+    else if(FLIP.results[i] === 'na') cls += ' na';
+    else if(FLIP.results[i] === 'later') cls += ' later';
+    else if(FLIP.results[i] === 'skip') cls += ' skip';
+    if(i === FLIP.idx) cls += ' cur';
+    return '<button type="button" class="' + cls + '" data-i="' + i + '">' + bn(i + 1) + '</button>';
+  }).join('');
+  host.querySelectorAll('.fl-num').forEach(function(b){
+    b.addEventListener('click', function(){ flShow(parseInt(b.getAttribute('data-i'), 10)); });
+  });
+}
+/* first question index with no mark at all, scanning forward from `from`
+   (wrapping); `exclude` is never returned. -1 when every question is marked. */
+function flFirstUntouched(from, exclude){
+  var fs = curFlipSet();
+  if(!fs || !fs.questions) return -1;
+  var n = fs.questions.length;
+  for(var k = 1; k <= n; k++){
+    var i = (from + k) % n;
+    if(i === exclude) continue;
+    if(!FLIP.results[i]) return i;
+  }
+  return -1;
+}
+function flFirstLater(exclude){
+  var fs = curFlipSet();
+  if(!fs || !fs.questions) return -1;
+  for(var i = 0; i < fs.questions.length; i++){
+    if(i !== exclude && FLIP.results[i] === 'later') return i;
+  }
+  return -1;
+}
+/* where the Next button on an answered card should go: next untouched
+   question first, then the first later-marked one, else the results screen. */
+function flNextAfterAnswer(){
+  var u = flFirstUntouched(FLIP.idx, -1);
+  if(u >= 0) return { i: u, label: 'পরের প্রশ্ন', done: false };
+  var l = flFirstLater(-1);
+  if(l >= 0) return { i: l, label: 'পরে রাখা প্রশ্ন', done: false };
+  return { done: true };
+}
+/* Later / Skip row under the card: hidden while the answer face is showing;
+   on an already-answered question it offers "উত্তর দেখো" instead. */
+function flRenderLsRow(){
+  var row = document.getElementById('flLsRow');
+  if(!row) return;
+  if(FLIP.answered){ row.style.display = 'none'; return; }
+  row.style.display = '';
+  var done = FLIP.results[FLIP.idx] === 'ok' || FLIP.results[FLIP.idx] === 'no' || FLIP.results[FLIP.idx] === 'na';
+  if(done){
+    row.innerHTML = '<button type="button" class="fl-btn primary" id="flShowAnsBtn">উত্তর দেখো</button>';
+    document.getElementById('flShowAnsBtn').addEventListener('click', function(){ flPickReplay(); });
+  } else {
+    row.innerHTML = '<button type="button" class="fl-btn later" id="flLaterBtn">⏰ পরে করব</button>' +
+      '<button type="button" class="fl-btn ghost" id="flSkipBtn">⏭ এড়িয়ে যাও</button>';
+    document.getElementById('flLaterBtn').addEventListener('click', function(){ flLater(); });
+    document.getElementById('flSkipBtn').addEventListener('click', function(){ flSkip(); });
+  }
+}
+function flMarkLater(kind){
+  if(FLIP.answered) return;
+  var fs = curFlipSet();
+  if(!fs || !fs.questions) return;
+  FLIP.results[FLIP.idx] = kind;
+  flRenderDots(); flRenderNums();
+  var n = flFirstUntouched(FLIP.idx, FLIP.idx);
+  if(n >= 0) flShow(n); else flDone();
+}
+function flLater(){ flMarkLater('later'); }
+function flSkip(){ flMarkLater('skip'); }
+function flResume(){
+  var fs = curFlipSet();
+  if(!fs || !fs.questions) return;
+  var target = flFirstLater(-1);
+  if(target < 0){
+    for(var i = 0; i < fs.questions.length; i++){ if(FLIP.results[i] === 'skip'){ target = i; break; } }
+  }
+  if(target < 0) target = flFirstUntouched(-1, -1);
+  if(target < 0) return;
+  flBuildDeck(true, target);
 }
 function flShow(i){
   var fs = curFlipSet();
@@ -700,11 +807,21 @@ function flShow(i){
   front.querySelectorAll('.fl-opt').forEach(function(b){
     b.addEventListener('click', function(){ flPick(parseInt(b.getAttribute('data-j'), 10)); });
   });
+  /* already answered (reached via the number box): read-only front, the
+     answer is shown with the "উত্তর দেখো" button instead of Later/Skip. */
+  var reviewed = FLIP.results[i] === 'ok' || FLIP.results[i] === 'no' || FLIP.results[i] === 'na';
+  if(reviewed){
+    front.querySelectorAll('.fl-opt').forEach(function(b){ b.disabled = true; });
+    var hint = front.querySelector('.fl-hint');
+    if(hint) hint.textContent = '✓ এই প্রশ্নের উত্তর দেওয়া হয়েছে — উত্তর দেখতে নিচের বোতাম চাপো';
+  }
   var cnt = document.getElementById('flCnt');
   if(cnt) cnt.textContent = 'প্রশ্ন ' + bn(i + 1) + ' / ' + bn(fs.questions.length);
   var bar = document.getElementById('flBar');
   if(bar) bar.style.width = (i / fs.questions.length * 100) + '%';
   flRenderDots();
+  flRenderNums();
+  flRenderLsRow();
   olMath(front);
   var figImg = front.querySelector('.fl-fig');
   if(figImg) figImg.addEventListener('load', function(){ flSyncHeight(); });
@@ -722,9 +839,33 @@ function flPick(j){
   var unans = (q.answer === null || q.answer === undefined);
   var correct = !unans && j === q.answer;
   FLIP.results[FLIP.idx] = unans ? 'na' : (correct ? 'ok' : 'no');
+  FLIP.picks[FLIP.idx] = j;
   if(correct) FLIP.score++;
   var sc = document.getElementById('flScore');
   if(sc) sc.textContent = 'স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length);
+  flRenderDots(); flRenderNums();
+  flRenderLsRow();
+  flRenderBack(j);
+}
+/* re-show the answer face of an already-answered question (from the number
+   box) without touching the score or the recorded result. */
+function flPickReplay(){
+  if(FLIP.answered) return;
+  var pick = FLIP.picks[FLIP.idx];
+  if(pick === undefined) return;
+  FLIP.answered = true;
+  flRenderLsRow();
+  flRenderBack(pick);
+}
+function flRenderBack(j){
+  var fs = curFlipSet();
+  var front = document.getElementById('flFront');
+  var back = document.getElementById('flBack');
+  var card = document.getElementById('flCard');
+  if(!fs || !fs.questions || !front || !back || !card) return;
+  var q = fs.questions[FLIP.idx];
+  var unans = (q.answer === null || q.answer === undefined);
+  var correct = !unans && j === q.answer;
   front.querySelectorAll('.fl-opt').forEach(function(b){
     b.disabled = true;
     if(!unans){
@@ -733,8 +874,7 @@ function flPick(j){
       if(bj === j && bj !== q.answer) b.classList.add('picked-wrong');
     }
   });
-  flRenderDots();
-  var last = FLIP.idx === fs.questions.length - 1;
+  var nx = flNextAfterAnswer();
   var verdictHtml, ansHtml;
   if(unans){
     verdictHtml = '<div class="fl-verdict warn">' +
@@ -756,7 +896,7 @@ function flPick(j){
     '<div class="fl-whybox"><div class="lbl">কেন?</div><div class="txt">' + q.why + '</div></div>' +
     (q.notes ? '<div class="fl-note">' + esc(q.notes) + '</div>' : '') +
     '<div class="fl-btnrow"><button type="button" class="fl-btn ghost" id="flBackBtn">প্রশ্নটি আবার দেখো</button>' +
-    '<button type="button" class="fl-btn primary" id="flNextBtn">' + (last ? 'ফলাফল দেখো' : 'পরের প্রশ্ন') + '</button></div>';
+    '<button type="button" class="fl-btn primary" id="flNextBtn">' + (nx.done ? 'ফলাফল দেখো' : nx.label) + '</button></div>';
   olMath(back);
   setTimeout(function(){
     void back.offsetHeight; /* lay out the new back content before the flip (see npSolBtn) */
@@ -765,10 +905,11 @@ function flPick(j){
   }, 550);
   document.getElementById('flBackBtn').addEventListener('click', function(){
     card.classList.remove('flipped');
+    flRenderLsRow();
     requestAnimationFrame(function(){ flSyncHeight(); setTimeout(flSyncHeight, 150); });
   });
   document.getElementById('flNextBtn').addEventListener('click', function(){
-    if(last){ flDone(); } else { FLIP.idx++; flShow(FLIP.idx); }
+    if(nx.done){ flDone(); } else { flShow(nx.i); }
   });
 }
 function flDone(){
@@ -777,30 +918,40 @@ function flDone(){
   if(!fs || !fs.questions || !host) return;
   var pct = Math.round(FLIP.score / fs.questions.length * 100);
   var unansCount = fs.questions.filter(function(q){ return q.answer === null || q.answer === undefined; }).length;
+  var laterCount = FLIP.results.filter(function(r){ return r === 'later'; }).length;
+  var skipCount = FLIP.results.filter(function(r){ return r === 'skip'; }).length;
+  var untouchedCount = fs.questions.filter(function(_, i){ return !FLIP.results[i]; }).length;
+  var remaining = laterCount + skipCount + untouchedCount;
   host.innerHTML = '<div class="fl-deck"><div class="fl-done">' +
     '<div class="ring">🏆</div><h2>' + (CHAPMODE && CHAPSET ? 'অধ্যায় শেষ!' : 'সেট শেষ!') + '</h2><div class="big">' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</div>' +
     '<p>' + bn(pct) + '% সঠিক • ' + (CHAPMODE && CHAPSET ? esc(CHAPSET.title_bn) + ' — ' + esc(CHAPSET.title_en) : bnOrd(state.ed) + ' BdPhO Category ' + esc(state.cat) + ', ' + roundLabel(state.round) + ' Set ' + bn(state.set + 1)) +
     (unansCount ? '<br>এই সেটের ' + bn(unansCount) + 'টি প্রশ্নের ছাপা অপশনে সঠিক উত্তর নেই — সেগুলো স্কোরের বাইরে' : '') + '</p>' +
+    (remaining ? '<p>⏰ পরে রাখা: ' + bn(laterCount) + ' • ⏭ এড়িয়ে যাওয়া: ' + bn(skipCount) + (untouchedCount ? ' • বাকি: ' + bn(untouchedCount) : '') + '</p>' +
+    '<button type="button" class="fl-btn primary" id="flResumeBtn">বাকি প্রশ্নগুলো করো</button>' : '') +
     '<button type="button" class="fl-btn primary" id="flAgainBtn">আবার চেষ্টা করো</button></div></div>' +
     '<div class="fl-foot"><span>প্রশ্ন ' + bn(fs.questions.length) + ' / ' + bn(fs.questions.length) + '</span><span class="fl-bar"><i style="width:100%"></i></span><span class="fl-score">স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</span></div>';
+  var rb = document.getElementById('flResumeBtn');
+  if(rb) rb.addEventListener('click', function(){ flResume(); });
   document.getElementById('flAgainBtn').addEventListener('click', function(){
-    FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = [];
+    FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = []; FLIP.picks = [];
     flBuildDeck();
   });
 }
-function flBuildDeck(){
+function flBuildDeck(keep, startIdx){
   var fs = curFlipSet();
   var host = document.getElementById('flHost');
   if(!fs || !fs.questions || !host) return;
-  FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = [];
+  if(!keep){ FLIP.idx = 0; FLIP.score = 0; FLIP.answered = false; FLIP.results = []; FLIP.picks = []; }
   host.innerHTML = '<div class="fl-deck"><div class="fl-card" id="flCard">' +
     '<div class="fl-face front" id="flFront"></div><div class="fl-face back" id="flBack"></div>' +
     '</div></div>' +
+    '<div class="fl-lsrow" id="flLsRow"></div>' +
     '<div class="fl-dots" id="flDots"></div>' +
+    '<div class="fl-nums" id="flNums"></div>' +
     '<div class="fl-foot"><span id="flCnt">প্রশ্ন ১ / ' + bn(fs.questions.length) + '</span>' +
     '<span class="fl-bar"><i id="flBar" style="width:5%"></i></span>' +
-    '<span class="fl-score" id="flScore">স্কোর: ০ / ' + bn(fs.questions.length) + '</span></div>';
-  flShow(0);
+    '<span class="fl-score" id="flScore">স্কোর: ' + bn(FLIP.score) + ' / ' + bn(fs.questions.length) + '</span></div>';
+  flShow(startIdx || 0);
 }
 
 /* ---- national problems (problem/solution cards, no options/scoring) ---- */
