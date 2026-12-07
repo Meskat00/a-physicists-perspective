@@ -210,7 +210,6 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 .chap-diff .e{background:#0e9f63}
 .chap-diff .m{background:#ffc800}
 .chap-diff .h{background:#e0533d}
-.chap-book{display:block;font-size:12px;color:#8a94a8;margin-top:6px}
 @media(max-width:900px){.chap-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.chap-grid{grid-template-columns:1fr}}
 .fl-deck{perspective:1800px;max-width:680px;margin:0 auto}
@@ -1280,8 +1279,7 @@ function renderChapters(){
       '<span class="chap-en">' + esc(ch.title_en) + '</span>' +
       '<span class="chap-bn">' + esc(ch.title_bn) + '</span>' +
       '<span class="chap-meta"><b>' + bn(n) + 'টি প্রশ্ন</b> • ' + bn(e) + ' সহজ • ' + bn(m) + ' মাঝারি • ' + bn(h) + ' কঠিন</span>' +
-      bar +
-      '<span class="chap-book">' + esc(ch.book) + '</span></button>';
+      bar + '</button>';
   }).join('');
   var tot = document.getElementById('chapTotal');
   if(tot) tot.textContent = '📚 ' + bn(D.chapterWise.length) + 'টি অধ্যায় • ' + bn(total) + 'টি প্রশ্ন — সহজ থেকে কঠিন';
