@@ -317,7 +317,6 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 <section class="chap-sec" id="chapSec" aria-label="Chapter Wise">
   <div class="chap-head">
     <h2>📚 Chapter Wise <span>— অধ্যায় অনুযায়ী</span></h2>
-    <p>সব সংস্করণের সব প্রশ্ন একসাথে — ক্যাটাগরি (A–D) নয়, অধ্যায় অনুযায়ী সাজানো, <b>সহজ থেকে কঠিন</b>। অধ্যায় বেছে নাও, কার্ডে সমাধান করো। অধ্যায়ের নাম <b>HC Verma</b> ও <b>Halliday / Resnick / Walker</b>-এর বই থেকে নেওয়া।</p>
     <span class="chap-total" id="chapTotal"></span>
   </div>
   <div class="chap-grid" id="chapGrid"></div>
@@ -326,8 +325,6 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 <nav class="crumb" id="crumb" aria-label="ব্রেডক্রাম্ব"></nav>
 
 <div class="card">
-  <div class="srcnote"><span class="ic">📄</span><div><b>একটি জরুরি কথা:</b> <span id="srcNoteText">BdPhO-র অতীত প্রশ্নপত্র শুধু PDF আকারে পাওয়া যায় — bdpho.org-এ প্রশ্নভিত্তিক কোনো লেখা নেই, তাই এখানে পুরো সেটের PDF দেখানো হয়।</span></div></div>
-
   <div class="ol-step">
     <div class="ol-lab"><span class="n">১</span> কোন অলিম্পিয়াড? <span class="hint">— প্রথমে এটি বেছে নাও</span></div>
     <div class="ol-cards" id="olympCards"></div>
@@ -1055,10 +1052,6 @@ function renderChapterDeck(){
   head.className = 'set-head';
   head.innerHTML = '<span class="kind q">📚 Chapter Wise</span><h3>' + esc(ch.title_en) + ' — ' + esc(ch.title_bn) + '</h3>';
   inner.appendChild(head);
-  var meta = document.createElement('p');
-  meta.className = 'set-note';
-  meta.textContent = '📖 ' + ch.book + ' • ' + bn(res.questions.length + res.problems.length) + 'টি প্রশ্ন • সহজ থেকে কঠিন সাজানো';
-  inner.appendChild(meta);
   var hasQ = res.questions.length > 0, hasP = res.problems.length > 0;
   var deckHost = null, natHost = null, cardBtn = null, probBtn = null;
   function setChapMode(m){
@@ -1396,7 +1389,6 @@ function renderAll(){
   });
 })();
 
-if(D && D.meta && D.meta.sourceNote) document.getElementById('srcNoteText').textContent = D.meta.sourceNote;
 if(D) document.getElementById('stPdf').textContent = bn(totalVerified());
 if(!D){
   document.getElementById('stageHost').innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">⚠️ olympiads-data.js লোড হয়নি — পাতাটি রিফ্রেশ করে দেখুন।</p></div>';
