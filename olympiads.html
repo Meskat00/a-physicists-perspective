@@ -1174,17 +1174,29 @@ function flRenderBack(j){
       ? '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর</div><div class="txt">' + q.answer.map(function(a){ return FL_LETTERS[a]; }).join(', ') + ') ' + q.answer.map(function(a){ return q.options[a]; }).join(', ') + '</div></div>'
       : '<div class="fl-ansbox"><div class="lbl">সঠিক উত্তর</div><div class="txt">' + FL_LETTERS[q.answer] + ') ' + q.options[q.answer] + '</div></div>';
   }
+  var canRetry = !unans && !correct; /* wrong answer: offer a fresh attempt */
   back.innerHTML = verdictHtml + ansHtml +
     '<div class="fl-whybox"><div class="lbl">কেন?</div><div class="txt">' + q.why + '</div></div>' +
     (q.notes ? '<div class="fl-note">' + esc(q.notes) + '</div>' : '') +
-    '<div class="fl-btnrow"><button type="button" class="fl-btn ghost" id="flBackBtn">প্রশ্নটি আবার দেখো</button>' +
-    '<button type="button" class="fl-btn primary" id="flNextBtn">' + (nx.done ? 'ফলাফল দেখো' : nx.label) + '</button></div>';
+    '<div class="fl-btnrow">' + (canRetry ? '<button type="button" class="fl-btn primary" id="flRetryBtn">আবার চেষ্টা করো</button>' : '') +
+    '<button type="button" class="fl-btn ghost" id="flBackBtn">প্রশ্নটি আবার দেখো</button>' +
+    '<button type="button" class="fl-btn ' + (canRetry ? 'ghost' : 'primary') + '" id="flNextBtn">' + (nx.done ? 'ফলাফল দেখো' : nx.label) + '</button></div>';
   olMath(back);
   setTimeout(function(){
     void back.offsetHeight; /* lay out the new back content before the flip (see npSolBtn) */
     card.classList.add('flipped');
     requestAnimationFrame(function(){ flSyncHeight(); setTimeout(flSyncHeight, 150); });
   }, 550);
+  var retryBtn = document.getElementById('flRetryBtn');
+  if(retryBtn) retryBtn.addEventListener('click', function(){
+    /* fresh attempt: forget the wrong answer so flShow renders the front
+       with enabled options again; score counts only if the retry is right */
+    FLIP.results[FLIP.idx] = undefined;
+    FLIP.picks[FLIP.idx] = undefined;
+    FLIP.sel = [];
+    FLIP.answered = false;
+    flShow(FLIP.idx);
+  });
   document.getElementById('flBackBtn').addEventListener('click', function(){
     card.classList.remove('flipped');
     flRenderLsRow();
