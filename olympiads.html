@@ -1469,14 +1469,17 @@ function npShow(i){
     var last = i >= NP.problems.length - 1;
     back.innerHTML = npBackHtml(prob, last);
     olMath(back);
-    /* repaint fix (2026-12-07): the back face content is written while the
-       face is turned away; force it to lay out BEFORE the flip, or Chromium
-       can keep a stale empty raster of the face (blank solution in Chapter
-       Wise mode). The MCQ flip avoids this with its 550 ms delay; this
-       keeps the problem flip instant. */
-    void back.offsetHeight;
-    card.classList.add('flipped');
-    requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
+    /* repaint fix (2026-12-08): the back face content is written while the
+       face is turned away; the 2026-12-07 offsetHeight reflow alone did NOT
+       stop Chromium keeping a stale empty raster — live 2026-12-08 the
+       theory solution painted a blank white card (R2, IPhO, BdPhO national).
+       Mirror the MCQ flip: wait 550 ms so the back face is laid out and
+       rasterised BEFORE the flip. */
+    setTimeout(function(){
+      void back.offsetHeight;
+      card.classList.add('flipped');
+      requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
+    }, 550);
     document.getElementById('npBackBtn').addEventListener('click', function(){
       card.classList.remove('flipped');
       requestAnimationFrame(function(){ npSyncHeight(); setTimeout(npSyncHeight, 150); });
