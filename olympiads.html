@@ -834,6 +834,19 @@ function npPartsOf(prob){
 }
 function npMarksChip(m){ return (m === null || m === undefined) ? '' : '<span class="np-marks">' + bn(m) + ' নম্বর</span>'; }
 function npFigHtml(fig){ return fig ? '<a class="fl-figlink" href="' + esc(fig) + '" target="_blank" rel="noopener" title="বড় করে দেখতে ক্লিক করো"><img class="fl-fig" src="' + esc(fig) + '" alt="সমস্যার চিত্র"></a>' : ''; }
+/* IPhO/APhO problems may carry extra_figs beyond the main fig — render all
+   of them (main fig first); single-fig problems behave exactly as before. */
+function npFigsHtml(prob){
+  var h = npFigHtml(prob.fig);
+  (prob.extra_figs || []).forEach(function(f){ h += npFigHtml(f); });
+  return h;
+}
+/* source tag for the problem card: IPhO / APhO in Chapter Wise mode (from
+   the _olym stamp resolveChapter() puts on the copy), BdPhO everywhere else */
+function npSrcTag(prob){
+  if(CHAPMODE && prob && prob._olym) return prob._olym;
+  return 'BdPhO';
+}
 function npPartFront(p){
   return '<div class="np-part"><div class="np-ph"><span class="np-pl">(' + esc(p.label) + ')</span>' + npMarksChip(p.marks) + '</div>' +
     enDiv(p.q_en) +
@@ -860,7 +873,7 @@ function npRenderDots(){
 }
 function npBackHtml(prob, last){
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমাধান</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span></span></div>' +
+    '<span class="fl-tags"><span class="fl-tag">' + esc(npSrcTag(prob)) + '</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span></span></div>' +
     enDiv(prob.title_en) +
     bnDiv(prob.title_bn);
   var seenSecs = [];
@@ -883,12 +896,12 @@ function npShow(i){
   var prob = NP.problems[i];
   if(!prob) return;
   var html = '<div class="fl-toprow"><span class="fl-qnum">সমস্যা ' + bn(i + 1) + '</span>' +
-    '<span class="fl-tags"><span class="fl-tag">BdPhO</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span>' + npMarksChip(prob.marks) + '</span></div>' +
+    '<span class="fl-tags"><span class="fl-tag">' + esc(npSrcTag(prob)) + '</span>' + npMidTag(prob) + '<span class="fl-tag gold">' + esc(NP.label) + '</span>' + npMarksChip(prob.marks) + '</span></div>' +
     enDiv(prob.title_en) +
     bnDiv(prob.title_bn) +
     (prob.q_en ? '<div class="fl-q-en" style="margin-top:12px">' + prob.q_en + '</div>' : '') +
     bnDiv(prob.q_bn) +
-    npFigHtml(prob.fig);
+    npFigsHtml(prob);
   var seenSecs = [];
   npPartsOf(prob).forEach(function(sp){
     if(sp.sec && seenSecs.indexOf(sp.sec) < 0){
@@ -908,8 +921,9 @@ function npShow(i){
   if(bar) bar.style.width = (i / NP.problems.length * 100) + '%';
   npRenderDots();
   olMath(front);
-  var figImg = front.querySelector('.fl-fig');
-  if(figImg) figImg.addEventListener('load', function(){ npSyncHeight(); });
+  front.querySelectorAll('.fl-fig').forEach(function(img){
+    img.addEventListener('load', function(){ npSyncHeight(); });
+  });
   document.getElementById('npSolBtn').addEventListener('click', function(){
     var back = document.getElementById('npBack');
     var last = i >= NP.problems.length - 1;
@@ -988,6 +1002,7 @@ function npMidTag(prob){
 }
 function chapSourceLabel(ref){
   var p = ref.set.split('|');
+  if(p[0] === 'IPhO' || p[0] === 'APhO') return p[0] + ' ' + bn(parseInt(p[1], 10)) + ' • তত্ত্বীয়';
   if(p.length === 2) return bnOrd(parseInt(p[0], 10)) + ' • Category ' + p[1] + ' • জাতীয়';
   return bnOrd(parseInt(p[0], 10)) + ' • Category ' + p[1] + ' • ' + roundLabel(p[2]) + ' • Set ' + bn(parseInt(p[3], 10) + 1);
 }
@@ -1005,7 +1020,8 @@ function resolveChapter(ch){
       if(p.length === 4){ var fs2 = (D && D.flipSets) ? D.flipSets[it.set] : null; arr = fs2 ? fs2.problems : null; }
       else { var ns = (D && D.nationalSets) ? D.nationalSets[it.set] : null; arr = ns ? ns.problems : null; }
       var pb = arr ? arr[it.idx] : null;
-      if(pb) ps.push(Object.assign({}, pb, { _diff: it.difficulty, _src: src }));
+      var olymp = (p[0] === 'IPhO' || p[0] === 'APhO') ? p[0] : 'BdPhO';
+      if(pb) ps.push(Object.assign({}, pb, { _diff: it.difficulty, _src: src, _olym: olymp }));
     }
   });
   return { questions: qs, problems: ps };
