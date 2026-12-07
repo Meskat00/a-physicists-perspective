@@ -11,8 +11,19 @@ var auth=firebase.auth(), db=firebase.firestore();
 try{ var PVK="pv_"+(location.pathname.split("/").pop()||"index.html"); if(!sessionStorage.getItem(PVK)){ sessionStorage.setItem(PVK,"1"); db.collection("pageviews").add({page:PVK.slice(3),ts:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){}); } }catch(e){}
 var host=document.querySelector(".nav-links")||document.querySelector("nav.main");
 if(!host) return;
-var btn=document.createElement("button"); btn.type="button"; btn.className="lup-auth"; btn.textContent="Login";
-host.appendChild(btn);
+var G_SVG='<svg class="lup-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>';
+var wrap=document.createElement("span"); wrap.className="lup-wrap";
+var btn=document.createElement("button"); btn.type="button"; btn.className="lup-auth";
+btn.innerHTML=G_SVG+"<span>Login</span>";
+btn.title="Google দিয়ে login করলে তোমার record সব device-এ sync হবে";
+var menu=document.createElement("div"); menu.className="lup-menu";
+var mName=document.createElement("div"); mName.className="lup-m-name";
+var mMail=document.createElement("div"); mMail.className="lup-m-mail";
+var mSync=document.createElement("div"); mSync.className="lup-m-sync"; mSync.textContent="✓ তোমার record সব device-এ sync হচ্ছে";
+var out=document.createElement("button"); out.type="button"; out.className="lup-out"; out.textContent="লগ আউট";
+menu.appendChild(mName); menu.appendChild(mMail); menu.appendChild(mSync); menu.appendChild(out);
+wrap.appendChild(btn); wrap.appendChild(menu);
+host.appendChild(wrap);
 var tst=document.createElement("div"); tst.className="lup-toast"; document.body.appendChild(tst);
 function toast(m){ tst.textContent=m; tst.classList.add("on"); setTimeout(function(){tst.classList.remove("on")},3600); }
 function localDone(){ try{ return JSON.parse(localStorage.getItem("lup_done")||"[]"); }catch(e){ return []; } }
@@ -47,12 +58,29 @@ window.lupToggleLec=function(name){
   fireUser();
   return on;
 };
+function renderOut(){
+  wrap.classList.remove("open");
+  btn.className="lup-auth";
+  btn.innerHTML=G_SVG+"<span>Login</span>";
+  btn.title="Google দিয়ে login করলে তোমার record সব device-এ sync হবে";
+}
+function renderIn(u){
+  btn.classList.remove("busy");
+  btn.className="lup-chip";
+  var first=u.displayName?u.displayName.split(" ")[0]:"Account";
+  var av=u.photoURL?'<img class="lup-av" src="'+u.photoURL+'" alt="" referrerpolicy="no-referrer">':'<span class="lup-av-txt">'+(first.charAt(0)||"A")+'</span>';
+  btn.innerHTML=av+"<span>"+first+"</span>"+'<span class="lup-chev" aria-hidden="true"></span>';
+  btn.title="তোমার অ্যাকাউন্ট — মেনু খুলতে ক্লিক করো";
+  btn.setAttribute("aria-haspopup","true");
+  btn.setAttribute("aria-expanded","false");
+  mName.textContent=u.displayName||"Account";
+  mMail.textContent=u.email||"";
+}
 auth.getRedirectResult().catch(function(){});
 auth.onAuthStateChanged(function(u){
   user=u;
   if(u){
-    btn.className="lup-chip"; btn.title="Logout";
-    btn.innerHTML=(u.photoURL?'<img src="'+u.photoURL+'" alt="" referrerpolicy="no-referrer">':"")+"<span>"+(u.displayName?u.displayName.split(" ")[0]:"Account")+"</span>";
+    renderIn(u);
     db.collection("users").doc(u.uid).get().then(function(snap){
       var data=snap.exists?snap.data():{};
       var cloud=(data&&data.done)?data.done:[];
@@ -72,18 +100,37 @@ auth.onAuthStateChanged(function(u){
       if((changed||lecChanged)&&!sessionStorage.getItem("lup_merged")){ sessionStorage.setItem("lup_merged","1"); location.reload(); }
     }).catch(function(){ fireUser(); });
   }else{
-    btn.className="lup-auth"; btn.textContent="Login"; btn.title="Google দিয়ে login করলে তোমার record সব device-এ sync হবে";
+    renderOut();
     resArr=null;
     fireUser();
   }
 });
 btn.addEventListener("click",function(){
-  if(user){ auth.signOut().then(function(){ toast("Logout হয়েছে — এই device-এর record রয়ে গেছে।"); }); return; }
+  if(user){
+    var open=wrap.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    return;
+  }
+  btn.classList.add("busy");
+  btn.innerHTML='<span class="lup-spin" aria-hidden="true"></span><span>Login</span>';
   var prov=new firebase.auth.GoogleAuthProvider();
   auth.signInWithPopup(prov).catch(function(e){
+    btn.classList.remove("busy");
+    renderOut();
     if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"||e.code==="auth/cancelled-popup-request")){ auth.signInWithRedirect(prov); }
     else if(e&&e.code!=="auth/popup-closed-by-user"){ toast("Login হয়নি — আবার চেষ্টা করো।"); }
   });
+});
+out.addEventListener("click",function(){
+  wrap.classList.remove("open");
+  btn.setAttribute("aria-expanded","false");
+  auth.signOut().then(function(){ toast("Logout হয়েছে — এই device-এর record রয়ে গেছে।"); });
+});
+document.addEventListener("click",function(e){
+  if(wrap.classList.contains("open")&&!wrap.contains(e.target)){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&wrap.classList.contains("open")){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
 });
 setInterval(function(){ var now=snapOf(); if(user&&now!==lastSnap){ pushCloud(); } },4000);
 }catch(e){}})();
