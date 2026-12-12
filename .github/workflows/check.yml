@@ -11,5 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check the split data files are up to date
+        run: node tools/split-data.js --check
       - name: Run site integrity checks
         run: python3 tools/site-check.py
