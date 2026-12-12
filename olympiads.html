@@ -17,7 +17,7 @@
 <meta property="og:description" content="BdPhO, IPhO ও APhO-র অতীত প্রশ্নপত্র — আঞ্চলিক, বাছাই ও জাতীয় পর্বের PDF সেট, এক জায়গায়।">
 <meta property="og:url" content="https://meskat00.github.io/a-physicists-perspective/olympiads.html">
 <meta property="og:image" content="https://meskat00.github.io/a-physicists-perspective/og-image.png">
-<script src="olympiads-data.js"></script>
+<script src="olympiads-data.js?v=split1"></script>
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a2a20;color:#fff;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;text-decoration:none}.skip-link:focus{left:0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -492,6 +492,7 @@ footer{padding:32px 0 90px;text-align:center;color:#5b6b82;font-size:14.5px}
 <footer><div class="wrap">
 <p><b style="color:#141a2e">A PHYSICIST'S PERSPECTIVE</b> — by Meskat</p>
 <p class="fclock">🕙 বাংলাদেশ সময়: <span class="dhakaclock">—</span></p>
+<p class="fpriv"><a href="privacy.html" style="color:inherit;text-decoration:underline">🔒 গোপনীয়তা নীতি</a></p>
 </div></footer>
 
 <button type="button" class="scrollbtn" id="btnTop" aria-label="উপরে যান">↑</button>
@@ -514,6 +515,11 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 var D = window.OLYMPIAD_DATA || null;
 var B = D ? D.bdpho : null;
+/* Card sets arrive in two steps: olympiads-data.js holds a light stub per
+   set (title, PDF links, nq/np counts) and the questions/problems load on
+   demand from olympiads-data/ when a student opens the set (OLY_LOAD). */
+function qN(s){ return s ? (s.questions ? s.questions.length : (s.nq || 0)) : 0; }
+function pN(s){ return s ? (s.problems ? s.problems.length : (s.np || 0)) : 0; }
 var CATS = ['A','B','C','D'];
 var ROUNDS = [['regional','আঞ্চলিক পর্ব'],['national','জাতীয় পর্ব'],['selection','বাছাই পর্ব']];
 function roundLabel(r){
@@ -564,7 +570,7 @@ function olympYears(o){
       if(k.indexOf(prefix) === 0){
         var ns = D.nationalSets[k];
         var yr = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:String(yr), year:yr, n:ns.problems ? ns.problems.length : 0, title:ns.title || k, kind:'theory'});
+        out.push({key:k, ykey:String(yr), year:yr, n:pN(ns), title:ns.title || k, kind:'theory'});
       }
     });
   } else if(o === 'inpho'){
@@ -572,14 +578,14 @@ function olympYears(o){
       if(k.indexOf('INPhO|') === 0){
         var ns2 = D.nationalSets[k];
         var yr2 = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:String(yr2), year:yr2, n:ns2.problems ? ns2.problems.length : 0, title:ns2.title || k, kind:'theory'});
+        out.push({key:k, ykey:String(yr2), year:yr2, n:pN(ns2), title:ns2.title || k, kind:'theory'});
       }
     });
     Object.keys(D.flipSets || {}).forEach(function(k){
       if(k.indexOf('INPhO|') === 0 && k.slice(-4) === '-MCQ'){
         var fs2 = D.flipSets[k];
         var yr3 = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:String(yr3) + '-mcq', year:yr3, n:fs2.questions ? fs2.questions.length : 0, title:fs2.title || k, kind:'mcq'});
+        out.push({key:k, ykey:String(yr3) + '-mcq', year:yr3, n:qN(fs2), title:fs2.title || k, kind:'mcq'});
       }
     });
   } else if(o === 'nsep'){
@@ -587,11 +593,11 @@ function olympYears(o){
       if(k.indexOf('NSEP|') === 0){
         var fs3 = D.flipSets[k];
         var yr4 = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:String(yr4), year:yr4, n:fs3.questions ? fs3.questions.length : 0, title:fs3.title || k, kind:'mcq'});
+        out.push({key:k, ykey:String(yr4), year:yr4, n:qN(fs3), title:fs3.title || k, kind:'mcq'});
       } else if(k.indexOf('IOQP|') === 0){
         var fs4 = D.flipSets[k];
         var yr5 = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:'ioqp-' + yr5, year:yr5, n:fs4.questions ? fs4.questions.length : 0, title:fs4.title || k, kind:'mcq'});
+        out.push({key:k, ykey:'ioqp-' + yr5, year:yr5, n:qN(fs4), title:fs4.title || k, kind:'mcq'});
       }
     });
   } else if(o === 'bpho-r0'){
@@ -599,8 +605,8 @@ function olympYears(o){
       if(k.indexOf('BPhO-R0|') === 0){
         var fs5 = D.flipSets[k];
         var yk = k.split('|')[1];
-        if(yk === 'sample') out.push({key:k, ykey:'sample', year:0, n:fs5.questions ? fs5.questions.length : 0, title:fs5.title || k, kind:'mcq'});
-        else { var yr6 = parseInt(yk, 10); out.push({key:k, ykey:String(yr6), year:yr6, n:fs5.questions ? fs5.questions.length : 0, title:fs5.title || k, kind:'mcq'}); }
+        if(yk === 'sample') out.push({key:k, ykey:'sample', year:0, n:qN(fs5), title:fs5.title || k, kind:'mcq'});
+        else { var yr6 = parseInt(yk, 10); out.push({key:k, ykey:String(yr6), year:yr6, n:qN(fs5), title:fs5.title || k, kind:'mcq'}); }
       }
     });
   } else if(o === 'bpho-r1'){
@@ -611,8 +617,8 @@ function olympYears(o){
         var fs6 = D.flipSets[k];
         var ns6 = (D.nationalSets || {})[k];
         var yr7 = parseInt(k.split('|')[1], 10);
-        var nS1 = fs6.questions ? fs6.questions.length : 0;
-        var nS2 = ns6 && ns6.problems ? ns6.problems.length : 0;
+        var nS1 = qN(fs6);
+        var nS2 = pN(ns6);
         out.push({key:k, ykey:String(yr7), year:yr7, s1:nS1, s2:nS2, n:nS1 + nS2, title:fs6.title || k, kind:'mixed'});
       }
     });
@@ -621,7 +627,7 @@ function olympYears(o){
       if(k.indexOf('BPhO-R2|') === 0){
         var ns7 = D.nationalSets[k];
         var yr8 = parseInt(k.split('|')[1], 10);
-        out.push({key:k, ykey:String(yr8), year:yr8, n:ns7.problems ? ns7.problems.length : 0, title:ns7.title || k, kind:'theory'});
+        out.push({key:k, ykey:String(yr8), year:yr8, n:pN(ns7), title:ns7.title || k, kind:'theory'});
       }
     });
   } else if(o === 'fma'){
@@ -630,7 +636,7 @@ function olympYears(o){
         var fs7 = D.flipSets[k];
         var suffix = k.split('|')[1];
         var yr9 = parseInt(suffix, 10);
-        out.push({key:k, ykey:suffix, year:yr9, n:fs7.questions ? fs7.questions.length : 0, title:fs7.title || k, kind:'mcq'});
+        out.push({key:k, ykey:suffix, year:yr9, n:qN(fs7), title:fs7.title || k, kind:'mcq'});
       }
     });
   }
@@ -874,8 +880,8 @@ function renderSetChips(){
     b.type = 'button';
     b.className = 'ol-pick ghost' + (state.set === i ? ' on' : '');
     var fset = flipSetFor(state.ed, state.cat, state.round, i);
-    var hasCards = !!(fset && fset.questions && fset.questions.length);
-    var hasNat = (state.round === 'national' && s.kind === 'question' && !!natSetFor(state.ed, state.cat)) || !!(fset && fset.problems && fset.problems.length);
+    var hasCards = qN(fset) > 0;
+    var hasNat = (state.round === 'national' && s.kind === 'question' && !!natSetFor(state.ed, state.cat)) || pN(fset) > 0;
     b.innerHTML = '<span>' + esc(s.title) + '</span><small>' + (s.kind === 'solution' ? '✅ সমাধান' : '📝 প্রশ্নপত্র') + (hasCards ? ' • 🃏 কার্ড' : '') + (hasNat ? ' • 📖 সমাধান' : '') + '</small>';
     b.addEventListener('click', function(){ setState({set: i}, true); });
     host.appendChild(b);
@@ -1640,9 +1646,22 @@ function chapSourceLabel(ref){
 }
 function resolveChapter(ch){
   var qs = [], ps = [];
-  (ch.items || []).forEach(function(it){
+  /* pre: this chapter's questions/problems, in item order, from
+     olympiads-data/chap/ (loaded before the deck renders) */
+  var pre = (window.OLY_CHAP && window.OLY_CHAP[ch.id]) || null;
+  (ch.items || []).forEach(function(it, ii){
     var src = chapSourceLabel(it);
     var p = it.set.split('|');
+    if(pre){
+      var obj = pre[ii] || null;
+      if(!obj) return;
+      if(it.type === 'mcq') qs.push(Object.assign({}, obj, { _diff: it.difficulty, _src: src }));
+      else {
+        var olym0 = (p[0] === 'IPhO' || p[0] === 'APhO' || p[0] === 'INPhO') ? p[0] : (p[0] === 'BPhO-R1' || p[0] === 'BPhO-R2') ? 'BPhO' : 'BdPhO';
+        ps.push(Object.assign({}, obj, { _diff: it.difficulty, _src: src, _olym: olym0 }));
+      }
+      return;
+    }
     if(it.type === 'mcq'){
       var fs = (D && D.flipSets) ? D.flipSets[it.set] : null;
       var q = fs && fs.questions ? fs.questions[it.idx] : null;
@@ -1930,12 +1949,49 @@ function renderYearStage(){
   }
 }
 
+/* ---- on-demand data for the stage ---- */
+var STAGE_TOK = 0;
+function isYearOlymp(o){ return o === 'ipho' || o === 'apho' || o === 'inpho' || o === 'nsep' || o === 'bpho-r0' || o === 'bpho-r1' || o === 'bpho-r2' || o === 'fma'; }
+/* parts of olympiads-data/ the current stage needs */
+function stageNeeds(){
+  if(!D || !window.OLY_LOAD) return [];
+  if(state.chap) return ['chap:' + state.chap];
+  if(isYearOlymp(state.o)){
+    if(!state.yr) return [];
+    var y = null;
+    olympYears(state.o).forEach(function(v){ if(v.ykey === state.yr) y = v; });
+    if(!y) return [];
+    if(y.kind === 'mcq') return ['flip:' + y.key];
+    if(y.kind === 'theory') return ['nat:' + y.key];
+    return ['flip:' + y.key, 'nat:' + y.key];
+  }
+  if(state.o !== 'bdpho' || !state.round) return [];
+  var rd = roundData(state.ed, state.cat, state.round);
+  if(!rd || rd.status !== 'verified' || !rd.sets.length) return [];
+  var s = rd.sets[state.set] || rd.sets[0];
+  var out = ['flip:' + flipKey(state.ed, state.cat, state.round, rd.sets.indexOf(s))];
+  if(state.round === 'national') out.push('nat:' + natKey(state.ed, state.cat));
+  return out;
+}
+
 /* ---- PDF stage ---- */
 function renderStage(){
   var host = document.getElementById('stageHost');
   host.innerHTML = '';
+  var need = stageNeeds();
+  var tok = ++STAGE_TOK;
+  if(need.length && !window.OLY_READY(need)){
+    host.innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">⏳ প্রশ্ন লোড হচ্ছে…</p></div>';
+    window.OLY_LOAD(need, function(){ if(tok === STAGE_TOK) renderStage(); }, function(){
+      if(tok !== STAGE_TOK) return;
+      host.innerHTML = '<div class="card" style="margin-top:22px"><p style="text-align:center;color:#5b6b82">⚠️ প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।<br><button type="button" class="sbtn y" id="stageRetry" style="margin-top:10px">🔄 আবার চেষ্টা করো</button></p></div>';
+      var rb = document.getElementById('stageRetry');
+      if(rb) rb.addEventListener('click', function(){ renderStage(); });
+    });
+    return;
+  }
   if(state.chap){ renderChapterDeck(); return; }
-  if(state.o === 'ipho' || state.o === 'apho' || state.o === 'inpho' || state.o === 'nsep' || state.o === 'bpho-r0' || state.o === 'bpho-r1' || state.o === 'bpho-r2' || state.o === 'fma'){ renderYearStage(); return; }
+  if(isYearOlymp(state.o)){ renderYearStage(); return; }
   if(state.o !== 'bdpho' || !state.round) return;
   var rd = roundData(state.ed, state.cat, state.round);
   if(!rd) return;

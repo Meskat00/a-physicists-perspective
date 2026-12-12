@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script defer src="flip-data.js"></script>
+<script defer src="flip-data.js?v=split1"></script>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a2a20;color:#fff;padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;text-decoration:none}.skip-link:focus{left:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#eef3ef;color:#12211a;line-height:1.6}
@@ -266,12 +266,23 @@ function chapterOf(tp){ var pre = (tp.split(' — ')[0] || tp); if(pre.indexOf('
 function shortTopic(tp){ if(chapterMode()){ var p = tp.split(' — '); return p.length > 1 ? p.slice(1).join(' — ') : tp; } return tp; }
 function topicsOf2(c, chn){ return (FQD[c] && FQD[c].topics[chn]) || []; }
 function qOf2(c, chn){ return (FQD[c] && FQD[c].questions[chn]) || {}; }
+/* question counts come from the index (FQ_DATA[c].counts), so the menus work
+   before a chapter's questions have loaded from flip-data/ */
+function nOf2(c, chn, tp){ if(window.FQ_COUNT && FQD[c] && FQD[c].counts) return FQ_COUNT(c, chn, tp); return ((qOf2(c, chn)[tp]) || []).length; }
+function refNeed(ref){
+  var m = /^([sapd])(\d+):(\d+):(\d+)$/.exec(ref || '');
+  if(!m) return null;
+  var c = CODE_REV[m[1]]; if(!c || !FQD || !FQD[c]) return null;
+  var chn = (FQD[c].chapters || [])[+m[2]]; if(!chn) return null;
+  var tp = (FQD[c].topics[chn] || [])[+m[3]]; if(!tp) return null;
+  return [c, chn, tp];
+}
 function chapterGroups2(c, chn){
   var tps = topicsOf2(c, chn), QQ = qOf2(c, chn), groups = [], byName = {};
   tps.forEach(function(tp, ti){
     var cn = chapterOf(tp), g = byName[cn];
     if(!g){ g = {name: cn, topics: [], n: 0}; byName[cn] = g; groups.push(g); }
-    g.topics.push({tp: tp, ti: ti}); g.n += (QQ[tp] || []).length;
+    g.topics.push({tp: tp, ti: ti}); g.n += nOf2(c, chn, tp);
   });
   var order = {}; NCTB.forEach(function(nm, i){ order[nm] = i; });
   groups.sort(function(a, b){
@@ -291,7 +302,7 @@ function boardGroups2(c, chn){
   var tps = topicsOf2(c, chn), QQ = qOf2(c, chn), boards = [], byName = {}, leaves = [];
   tps.forEach(function(tp, ti){
     var m = /^(.+? বোর্ড)\s+([০-৯]{4})$/.exec(tp);
-    var n = (QQ[tp] || []).length;
+    var n = nOf2(c, chn, tp);
     if(!m){ leaves.push({tp: tp, ti: ti, n: n}); return; }
     var g = byName[m[1]];
     if(!g){ g = {name: m[1], years: [], n: 0}; byName[m[1]] = g; boards.push(g); }
@@ -303,7 +314,7 @@ function uniGroups2(c, chn){
   var tps = topicsOf2(c, chn), QQ = qOf2(c, chn), unis = [], byName = {}, leaves = [];
   tps.forEach(function(tp, ti){
     var m = /^(.+?)\s+([০-৯]{4}-[০-৯]{2})(.*)$/.exec(tp);
-    var n = (QQ[tp] || []).length;
+    var n = nOf2(c, chn, tp);
     if(!m){ leaves.push({tp: tp, ti: ti, n: n}); return; }
     var g = byName[m[1]];
     if(!g){ g = {name: m[1], sessions: [], n: 0}; byName[m[1]] = g; unis.push(g); }
@@ -311,8 +322,8 @@ function uniGroups2(c, chn){
   });
   return {unis: unis, leaves: leaves};
 }
-function chTotal2(c, chn){ var QQ = qOf2(c, chn), n = 0; Object.keys(QQ).forEach(function(tp){ n += (QQ[tp] || []).length; }); return n; }
-function topicCount2(c, chn, ti){ var tp = topicsOf2(c, chn)[ti]; return ((qOf2(c, chn)[tp]) || []).length; }
+function chTotal2(c, chn){ var C = FQD[c] && FQD[c].counts && FQD[c].counts[chn]; var QQ = C || qOf2(c, chn), n = 0; Object.keys(QQ).forEach(function(tp){ n += C ? (C[tp] || 0) : (QQ[tp] || []).length; }); return n; }
+function topicCount2(c, chn, ti){ var tp = topicsOf2(c, chn)[ti]; return nOf2(c, chn, tp); }
 function allItems(){
   var out = [], tps = topicsOf(), QQ = qOf();
   tps.forEach(function(tp, ti){ (QQ[tp] || []).forEach(function(item, qi){ out.push({t: ti, i: qi, q: item}); }); });
@@ -338,7 +349,7 @@ try{
     if(saved.mins) document.getElementById('minsIn').value = saved.mins;
     if(saved.mark) document.getElementById('markIn').value = saved.mark;
     if(saved.neg !== undefined) document.getElementById('negSel').value = saved.neg;
-    if(saved.sel) saved.sel.forEach(function(k){ if(resolve(k)) sel.set(k, true); });
+    if(saved.sel) saved.sel.forEach(function(k){ if(refNeed(k)) sel.set(k, true); });
   }
 }catch(e){}
 if(!ch){ var c0 = chapters(); ch = c0.length ? c0[0] : null; }
@@ -353,7 +364,7 @@ function settings(){
 function heroLine(){
   var n = 0, label = cls + ' • ' + ch;
   if(fSet){ fSet.forEach(function(ti){ n += topicCount2(cls, ch, ti); }); if(fLabel) label += ' • ' + fLabel; }
-  else n = allItems().length;
+  else n = chTotal2(cls, ch);
   document.getElementById('heroLine').textContent = label + ' • ' + bn(n) + 'টি প্রশ্ন থেকে বেছে নিন';
 }
 function casBlock(clsName, label, sub, expandable, on, open, onClick){
@@ -384,7 +395,7 @@ function subItemsFor(vCls, vCh){
     return {label: 'অধ্যায় (NCTB ক্রমে)', items: gs.map(function(g){
       return {key: 'ch:' + g.name, kind: 'chapter', label: g.name, sub: chapterLabel(g) + ' • ' + bn(g.topics.length) + 'টি টপিক', n: g.n,
         topics: g.topics.map(function(t){ return t.ti; }),
-        children: g.topics.map(function(t){ var s = shortTopic2(t.tp, vCls, vCh); return {label: s, full: s, ti: t.ti, n: (QQ[t.tp] || []).length}; })};
+        children: g.topics.map(function(t){ var s = shortTopic2(t.tp, vCls, vCh); return {label: s, full: s, ti: t.ti, n: nOf2(vCls, vCh, t.tp)}; })};
     })};
   }
   if(vCh === '🏫 বোর্ড প্রশ্ন'){
@@ -408,7 +419,7 @@ function subItemsFor(vCls, vCh){
     return {label: 'বিশ্ববিদ্যালয়', items: items2};
   }
   return {label: 'টপিক', items: tps.map(function(tp, ti){
-    return {key: 't' + ti, kind: 'topic', label: tp, ti: ti, n: (QQ[tp] || []).length};
+    return {key: 't' + ti, kind: 'topic', label: tp, ti: ti, n: nOf2(vCls, vCh, tp)};
   })};
 }
 function leafLabelFor(sub){
@@ -514,8 +525,23 @@ function itemEl(key, r){
   hd.appendChild(cb); hd.appendChild(tx); div.appendChild(hd);
   return div;
 }
+/* topics the question list needs right now (loaded on demand) */
+function listNeeds(){
+  var out = [];
+  if(selOnly){ sel.forEach(function(_, k){ var r = refNeed(k); if(r) out.push(r); }); return out; }
+  if(fSet){ var tps = topicsOf(); fSet.forEach(function(ti){ if(tps[ti]) out.push([cls, ch, tps[ti]]); }); return out; }
+  return ch ? [[cls, ch]] : [];
+}
 function renderList(){
   var host = document.getElementById('qList'); host.innerHTML = '';
+  var need = listNeeds();
+  if(window.FQ_LOAD && !FQ_READY(need)){
+    var c0 = cls, h0 = ch, f0 = fSet, s0 = selOnly;
+    function same(){ return cls === c0 && ch === h0 && fSet === f0 && selOnly === s0; }
+    host.innerHTML = '<p class="empty">⏳ প্রশ্ন লোড হচ্ছে…</p>';
+    FQ_LOAD(need, function(){ if(same()) renderList(); }, function(){ if(same()) host.innerHTML = '<p class="empty">⚠️ প্রশ্ন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>'; });
+    return;
+  }
   curVis = visible(); shown = 0;
   if(!curVis.length){ host.innerHTML = '<p class="empty">এই ফিল্টারে কোনো প্রশ্ন নেই।</p>'; }
   else appendBatch();
@@ -626,7 +652,17 @@ function autoPreview(){
 if('IntersectionObserver' in window){
   new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) autoPreview(); }); }, {rootMargin: '200px'}).observe(document.getElementById('printPaper'));
 }
-renderCascade(); renderList();
+/* saved selections: load their topics first, then drop any that no longer exist */
+var selNeed = [];
+sel.forEach(function(_, k){ var r = refNeed(k); if(r) selNeed.push(r); });
+renderCascade();
+if(window.FQ_LOAD && selNeed.length && !FQ_READY(selNeed)){
+  document.getElementById('qList').innerHTML = '<p class="empty">⏳ প্রশ্ন লোড হচ্ছে…</p>';
+  FQ_LOAD(selNeed, function(){ sel.forEach(function(_, k){ if(!resolve(k)) sel.delete(k); }); renderList(); }, function(){ renderList(); });
+} else {
+  sel.forEach(function(_, k){ if(!resolve(k)) sel.delete(k); });
+  renderList();
+}
 });
 </script>
 </body>
