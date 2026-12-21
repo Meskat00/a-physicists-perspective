@@ -257,7 +257,7 @@ function loadCustom(){
   var raw=(CUSTOM_QP.get("cq")||"").split(",").filter(function(x){ return !!x; });
   var isOld=CUSTOM_QP.get("csrc")==="ssc-motion";
   if(isOld) CUSTOM_ID="custom-ssc-motion";
-  var s=document.createElement("script"); s.src="flip-data.js?v=spf20";
+  var s=document.createElement("script"); s.src="flip-data.js?v=spf21";
   s.onload=function(){
     if(!window.FQ_LOAD){ build(); return; }
     /* load only the topics this custom exam uses (flip-data/ parts) */
